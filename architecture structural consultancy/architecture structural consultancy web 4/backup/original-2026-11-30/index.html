@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datum Structural Consultants | Structural Engineering for Architects, Mumbai</title>
+<meta name="description" content="Structural design, peer review, audits and retrofits for architects and developers in Mumbai. High-rise RCC, post-tensioned and steel structures. Licensed structural engineers since 2004.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Martian+Mono:wght@300;400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.rv,.dr').forEach(function(e){e.classList.add('in')})},4500);</script>
+<style>
+:root{--c60:#F4F1EA;--c30:#1C3664;--c30d:#142A4F;--c10:#D9481E;--c10h:#BD3A14;--paper2:#ECE7DC;--line:#D9D2C3;--grid:rgba(28,54,100,.06);--card:#FBF9F4;--ink:#16233D;--mut:#5D6474}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Schibsted Grotesk',sans-serif;background:var(--c60);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(2.2rem,4.6vw,3.9rem)}
+h2 i,h1 i{font-style:normal;color:var(--c30)}
+.mono{font-family:'Martian Mono',monospace}
+.pt0{padding-top:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+section{padding:120px 0;position:relative}
+.paper{background-color:var(--c60);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.tag{font-family:'Martian Mono';font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--c10);display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.tag span{color:var(--mut)}
+.tag::before{content:'';width:26px;height:1px;background:var(--c10)}
+.sh{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:60px}
+.sh p{color:var(--mut);font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;font-family:inherit;font-weight:600;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn svg{width:18px;height:18px;transition:transform .3s}
+.btn:hover svg{transform:translateX(5px)}
+.btn-b{background:var(--c30);color:#fff}.btn-b:hover{background:var(--c10)}
+.btn-o{border-color:var(--c30);color:var(--c30)}.btn-o:hover{background:var(--c30);color:#fff}
+.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s,transform .5s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(244,241,234,.94);backdrop-filter:blur(10px);border-color:var(--line)}
+nav.hid{transform:translateY(-100%)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:78px;gap:30px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.logo svg{width:40px;height:40px}
+.logo small{display:block;font-family:'Martian Mono';font-weight:300;font-size:.58rem;letter-spacing:.04em;color:var(--mut)}
+.nl{display:flex;gap:30px;font-size:.92rem;font-weight:500}
+.nl a{position:relative;color:var(--mut);transition:color .25s}
+.nl a:hover{color:var(--ink)}
+.nl a::before{content:attr(data-n);font-family:'Martian Mono';font-size:.56rem;color:var(--c10);position:absolute;top:-10px;left:0;opacity:0;transition:opacity .25s}
+.nl a:hover::before{opacity:1}
+.nv .btn{padding:12px 20px}
+.burg{display:none;background:none;border:1.5px solid var(--c30);width:46px;height:46px;cursor:pointer;place-items:center;color:var(--c30)}
+.burg svg{width:22px;height:22px}
+.mnav{display:none}
+
+/* HERO */
+.hero{min-height:100vh;padding:120px 0 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hg{display:grid;grid-template-columns:.82fr 1.18fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,5.6vw,5.2rem)}
+.hero h1 b{font-weight:700;color:var(--c10);font-family:'Caveat',cursive;font-size:1.12em;letter-spacing:0}
+.hero .sub{color:var(--mut);font-size:1.1rem;margin:24px 0 34px;max-width:500px}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.cred{display:flex;gap:26px;margin-top:44px;font-family:'Martian Mono';font-size:.68rem;color:var(--mut);flex-wrap:wrap}
+.cred b{display:block;font-family:'Schibsted Grotesk';font-size:1.9rem;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.sheet{position:relative;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(22,35,61,.45);padding:14px}
+.sheet::before{content:'';position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none}
+.dwg{width:100%;height:auto;display:block}
+.dwg .dl,.dwg .sl,.dwg .tb{fill:none;stroke:var(--c30);stroke-width:1.1}
+.dwg .sl{stroke-width:1.3}
+.dwg .tb{stroke:var(--c30);stroke-width:1.6}
+.dwg .gl{fill:none;stroke:var(--c30);stroke-width:.6;stroke-dasharray:10 3 2 3;opacity:.45}
+.dwg .lv{fill:none;stroke:var(--c30);stroke-width:.5;opacity:.35}
+.dwg .dm{fill:none;stroke:var(--c10);stroke-width:.7}
+.dwg .ht{fill:none;stroke:var(--c30);stroke-width:.5;opacity:.55}
+.dwg .rl{fill:none;stroke:var(--c10);stroke-width:1.8;stroke-linecap:round}
+.dwg text{font-family:'Martian Mono';fill:var(--c30)}
+.dwg .gb{font-size:12px;font-weight:400}
+.dwg .dt{font-size:7.5px;fill:var(--c10)}
+.dwg .dt2{font-size:6.5px;fill:var(--mut)}
+.dwg .tx{font-size:8px}
+.dwg .tbr{fill:none;stroke:var(--c30);stroke-width:.9}
+.dwg .tb1{font-size:10px;font-weight:400}
+.dwg .hw{font-family:'Caveat',cursive;font-size:19px;fill:var(--c10);font-weight:600}
+.js .dwg [pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.js .dwg .gl{opacity:0;transition:opacity 1.6s .2s}.js .dwg.go .gl{opacity:.45}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drawgl{to{stroke-dashoffset:0;stroke-dasharray:10 3 2 3}}
+.js .dwg .txts,.js .dwg .tbk{opacity:0;transition:opacity 1.2s 2.2s}
+.js .dwg.go .txts,.js .dwg.go .tbk{opacity:1}
+.js .dwg .mk{opacity:0}
+.js .dwg.go .mk{opacity:1;transition:opacity .2s 3.4s}
+
+.js .dwg .hw{opacity:0;transition:opacity .8s 4.2s}
+.js .dwg.go .hw{opacity:1}
+.cad{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden}
+.sheet:hover .cad{opacity:1}
+.cad i{position:absolute;background:rgba(217,72,30,.55)}
+.cad .h{left:0;right:0;height:1px}.cad .v{top:0;bottom:0;width:1px}
+.cad span{position:absolute;font-family:'Martian Mono';font-size:.62rem;background:var(--c30);color:#fff;padding:4px 7px;white-space:nowrap}
+.hpic{position:absolute;left:-40px;top:-34px;width:230px;margin:0;background:#fff;padding:8px 8px 10px;box-shadow:0 24px 44px -22px rgba(22,35,61,.5);transform:rotate(-3deg);z-index:3;animation:hp 1s cubic-bezier(.2,.7,.2,1) 1.2s both}
+.hpic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hpic figcaption{font-family:'Martian Mono';font-size:.58rem;color:var(--mut);margin-top:7px}
+@keyframes hp{from{opacity:0;transform:translateY(30px) rotate(-8deg)}}
+.stamp{position:absolute;left:-26px;bottom:60px;background:var(--c10);color:#fff;padding:14px 18px;font-family:'Martian Mono';font-size:.66rem;line-height:1.5;transform:rotate(-4deg);box-shadow:0 14px 30px -12px rgba(217,72,30,.6)}
+.stamp b{display:block;font-family:'Schibsted Grotesk';font-size:1rem;letter-spacing:-.01em}
+
+/* CODES STRIP */
+.codes{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);overflow:hidden;padding:18px 0}
+.codes-in{display:flex;gap:46px;width:max-content;animation:mq 46s linear infinite;font-family:'Martian Mono';font-size:.78rem;color:var(--mut)}
+.codes-in span{white-space:nowrap;display:flex;gap:46px;align-items:center}
+.codes-in span::after{content:'+';color:var(--c10)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SERVICES as sheets */
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sc{background:var(--card);border:1px solid var(--line);position:relative;padding:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;overflow:hidden}
+.sc:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 30px 50px -30px rgba(22,35,61,.45)}
+.sc .art{height:210px;border-bottom:1px solid var(--line);overflow:hidden;position:relative}.sc .art img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.sc:hover .art img{transform:scale(1.07)}
+.sc .art svg{width:150px;height:110px}
+.sc .art path,.sc .art rect,.sc .art circle{fill:none;stroke:var(--c30);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sc .art .r{stroke:var(--c10)}
+.js .dr path,.js .dr rect,.js .dr circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+.js .dr.in path,.js .dr.in rect,.js .dr.in circle{stroke-dashoffset:0}
+.sc .no{position:absolute;top:12px;left:14px;z-index:2;font-family:'Martian Mono';font-size:.62rem;color:#fff;background:var(--c30);padding:4px 8px}
+.sc .bd{padding:26px}
+.sc h3{font-size:1.4rem;margin-bottom:8px}
+.sc p{color:var(--mut);font-size:.93rem}
+.sc ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.sc li{font-family:'Martian Mono';font-size:.62rem;border:1px solid var(--line);padding:5px 8px;color:var(--mut)}
+
+/* DESIGN INTENT */
+.di{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.diimg{position:relative;overflow:hidden;aspect-ratio:4/5}
+.diimg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.dlead{color:#C4CFE3;font-size:1.06rem;margin:22px 0 34px;max-width:520px}
+.dpts{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.16)}
+.dpts div{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:170px 1fr;gap:20px}
+.dpts b{font-size:1.15rem}
+.dpts span{color:#C4CFE3;font-size:.95rem}
+/* SPAN TOOL (unused) */
+.span{background:var(--c30);color:#fff}
+.span .tag{color:#FF9B7A}.span .tag::before{background:#FF9B7A}.span .tag span{color:#AFC0DD}
+.span h2 i{color:#FF9B7A}
+.span .sh p{color:#C4CFE3}
+.tool{display:grid;grid-template-columns:.8fr 1.2fr;gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
+.tl{background:var(--c30d);padding:40px}
+.tl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:14px}
+.tl output{font-family:'Martian Mono';font-size:1.3rem;color:#FF9B7A}
+.tl input{width:100%;accent-color:var(--c10)}
+.tl .sc2{display:flex;justify-content:space-between;font-family:'Martian Mono';font-size:.66rem;color:#AFC0DD;margin-top:6px}
+.tl .note{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);font-size:.93rem;color:#C4CFE3}
+.tl .note b{color:#fff;font-size:1.6rem;display:block;letter-spacing:-.02em}
+.tv{background:var(--c30d);padding:34px 40px;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:20px 20px}
+.bm{display:grid;grid-template-columns:150px 1fr 90px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.bm:last-child{border-bottom:0}
+.bm b{font-size:1rem;display:block}
+.bm small{font-family:'Martian Mono';font-size:.62rem;color:#AFC0DD}
+.bm .vis{position:relative;height:110px;border-top:2px solid #AFC0DD}
+.bm .beam{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(45deg,rgba(255,155,122,.25) 0 4px,transparent 4px 9px);border:1.5px solid #FF9B7A;border-top:0;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.bm .beam.best{background:repeating-linear-gradient(45deg,rgba(143,224,170,.25) 0 4px,transparent 4px 9px);border-color:#8FE0AA}
+.bm .val{font-family:'Martian Mono';font-size:1rem;text-align:right}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.pj{position:relative;overflow:hidden;background:var(--c30);color:#fff;min-height:420px}
+.pj img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .5s;opacity:.92}
+.pj:hover img{transform:scale(1.06);opacity:.55}
+.pj::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(14,26,48,.88))}
+.pj .in2{position:absolute;inset:auto 0 0 0;padding:26px;z-index:2}
+.pj .ty{font-family:'Martian Mono';font-size:.62rem;color:#FF9B7A;text-transform:uppercase}
+.pj h3{font-size:1.6rem;margin:6px 0 4px}
+.pj .sp{display:flex;gap:18px;font-family:'Martian Mono';font-size:.66rem;color:#C4CFE3;max-height:0;overflow:hidden;transition:max-height .5s,margin .5s}
+.pj:hover .sp{max-height:60px;margin-top:12px}
+.pj .sp b{display:block;font-family:'Schibsted Grotesk';font-size:1.1rem;color:#fff}
+.w7{grid-column:span 7}.w5{grid-column:span 5}.w4{grid-column:span 4}.w8{grid-column:span 8}
+
+/* AUDIT */
+.audit{background:var(--paper2)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.aimg{position:relative}
+.aimg img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.aimg .cl{position:absolute;inset:0;pointer-events:none}
+.aimg .cl svg{width:100%;height:100%}
+.aimg .cl path,.aimg .cl circle{fill:none;stroke:var(--c10);stroke-width:2.5;stroke-linecap:round}
+.aimg .cl text{font-family:'Caveat';font-size:30px;fill:#fff;font-weight:600}
+.alert{background:var(--c10);color:#fff;padding:20px 24px;margin-top:-40px;position:relative;margin-left:30px;margin-right:-10px;font-size:.93rem}
+.alert b{display:block;font-size:1.1rem}
+.steps{margin-top:30px;border-top:1px solid var(--line)}
+.st{display:grid;grid-template-columns:54px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .3s}
+.st:hover{padding-left:8px}
+.st .n{font-family:'Martian Mono';color:var(--c10);font-size:.8rem;padding-top:3px}
+.st h3{font-size:1.15rem;margin-bottom:4px}
+.st p{color:var(--mut);font-size:.92rem}
+.st .d{font-family:'Martian Mono';font-size:.66rem;color:var(--mut);white-space:nowrap;padding-top:4px}
+.af{display:flex;gap:30px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.af .pr{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.af .pr small{display:block;font-family:'Martian Mono';font-size:.62rem;font-weight:300;color:var(--mut);letter-spacing:0;margin-top:6px}
+
+/* DELIVERABLES */
+.dv{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:var(--card)}
+.dc{padding:30px 24px;border-right:1px solid var(--line);position:relative;transition:background .35s}
+.dc:last-child{border-right:0}
+.dc:hover{background:#fff}
+.dc .sn{font-family:'Martian Mono';font-size:.66rem;color:var(--c10)}
+.dc h3{font-size:1.2rem;margin:14px 0 8px}
+.dc p{font-size:.88rem;color:var(--mut)}
+.dc .wk{position:absolute;top:30px;right:24px;font-family:'Martian Mono';font-size:.6rem;color:var(--mut)}
+.prog{height:3px;background:var(--line);margin-top:-1px;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c10);transition:width 2.4s cubic-bezier(.6,0,.2,1)}
+.prog.in i{width:100%}
+
+/* VOICES */
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vc{border:1px solid var(--line);background:var(--card);padding:34px;display:flex;flex-direction:column}
+.vc .q{font-size:1.06rem;flex:1}
+.vc .q::before{content:'"';font-family:'Caveat';color:var(--c10);font-size:3.4rem;line-height:.3;display:block;height:22px}
+.vc .who{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);font-size:.88rem}
+.vc .who b{display:block;font-size:1rem}
+.vc .who span{font-family:'Martian Mono';font-size:.62rem;color:var(--mut)}
+
+/* BAND */
+.band{position:relative;height:72vh;min-height:440px;overflow:hidden;color:#fff;display:flex;align-items:center;padding:0}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+.band::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,48,.88),rgba(14,26,48,.25));z-index:1}
+.band .wrap{position:relative;z-index:2;width:100%}
+.band h2{max-width:14ch}
+.band h2 i{color:#FF9B7A}
+.bn{display:flex;gap:50px;margin-top:40px;flex-wrap:wrap}
+.bn b{display:block;font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.bn span{font-family:'Martian Mono';font-size:.66rem;color:#C4CFE3;text-transform:uppercase}
+
+/* FAQ */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.12rem;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:'Martian Mono';font-size:1.2rem;color:var(--c10);transition:transform .35s;flex-shrink:0}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px;max-width:660px}
+
+/* CONTACT */
+.ct{background:var(--c30);color:#fff}
+.ct .tag{color:#FF9B7A}.ct .tag::before{background:#FF9B7A}.ct .tag span{color:#AFC0DD}
+.ct h2 i{color:#FF9B7A}
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.ct .lead{color:#C4CFE3;margin-top:18px;font-size:1.05rem;max-width:460px}
+.cl2{margin-top:36px;border-top:1px solid rgba(255,255,255,.16)}
+.cl2 a,.cl2 div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:.96rem;transition:color .2s}
+.cl2 a:hover{color:#FF9B7A}
+.cl2 span{font-family:'Martian Mono';font-size:.64rem;color:#AFC0DD;text-transform:uppercase}
+form{background:var(--c60);color:var(--ink);padding:36px;position:relative}
+form::before{content:'RFP · FORM S-00';position:absolute;top:12px;right:16px;font-family:'Martian Mono';font-size:.58rem;color:var(--mut)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{margin-bottom:16px}
+.f label{display:block;font-family:'Martian Mono';font-size:.62rem;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--card);font-family:inherit;font-size:.96rem;color:var(--ink);border-radius:0;transition:border-color .2s}
+.f textarea{min-height:80px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--c30)}
+.f.err input{border-color:var(--c10)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative;cursor:pointer;margin:0;text-transform:none;font-family:inherit}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;border:1px solid var(--line);padding:8px 12px;font-size:.84rem;background:var(--card);color:var(--ink);transition:.2s}
+.chips input:checked+span{background:var(--c30);color:#fff;border-color:var(--c30)}
+.chips input:focus-visible+span{outline:2px solid var(--c10)}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+form .nt{font-family:'Martian Mono';font-size:.62rem;color:var(--mut);margin-top:12px;text-align:center}
+
+/* FOOTER */
+footer{padding:0 0 30px}
+.ftb{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border:1px solid var(--c30);margin-top:70px}
+.ftb>div{padding:24px;border-right:1px solid var(--c30)}
+.ftb>div:last-child{border-right:0}
+.ftb small{display:block;font-family:'Martian Mono';font-size:.58rem;color:var(--mut);text-transform:uppercase;margin-bottom:10px}
+.ftb ul{list-style:none;display:grid;gap:6px;font-size:.9rem}
+.ftb a:hover{color:var(--c10)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px;font-family:'Martian Mono';font-size:.62rem;color:var(--mut)}
+.wa{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:70;box-shadow:0 10px 26px rgba(0,0,0,.2);transition:transform .3s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+@media(max-width:1100px){.nl{display:none}.burg{display:grid}.nv>.btn{display:none}
+.mnav{position:fixed;top:78px;left:0;right:0;background:var(--c60);border-bottom:1px solid var(--line);z-index:59;flex-direction:column;padding:20px 32px;gap:14px;font-weight:600}
+.mnav.on{display:flex}
+.sv,.vg{grid-template-columns:1fr 1fr}.dv{grid-template-columns:1fr 1fr}.dc{border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.hpic{left:-6px;top:-40px;width:180px}.di,.hg,.sh,.tool,.ag,.fq,.cg{grid-template-columns:1fr;gap:40px}.hero{padding-top:110px}.stamp{left:10px;bottom:-20px}
+.w7,.w5,.w4,.w8{grid-column:span 12}.pj{min-height:340px}.pj .sp{max-height:60px;margin-top:12px}
+.bm{grid-template-columns:110px 1fr 70px}.tl,.tv{padding:28px 22px}.ftb{grid-template-columns:1fr 1fr}.ftb>div{border-bottom:1px solid var(--c30)}section{padding:90px 0}.alert{margin:0}}
+@media(max-width:560px){.hpic{width:150px;left:-6px;top:-50px}.wrap{padding:0 20px}.sv,.vg,.dv,.fr{grid-template-columns:1fr}.cred{gap:18px}.bm{grid-template-columns:1fr;gap:8px}.bm .val{text-align:left}form{padding:26px 20px}.ftb{grid-template-columns:1fr}.st{grid-template-columns:40px 1fr}.st .d{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.js .dwg [pathLength],.js .dr path,.js .dr rect,.js .dr circle{stroke-dashoffset:0;animation:none;transition:none}.js .dwg .gl{stroke-dasharray:10 3 2 3;stroke-dashoffset:0}.js .dwg .txts,.js .dwg .tbk,.js .dwg .mk,.js .dwg .hw{opacity:1;transition:none}.codes-in{animation:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+<div class="wrap nv">
+<a href="#top" class="logo" aria-label="Datum Structural Consultants home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" fill="#1C3664"/><path d="M14 48h36M20 48V22M44 48V22M14 22h36" stroke="#F4F1EA" stroke-width="3.5" fill="none"/><path d="M26 34l6-6 6 6-6 6z" fill="#D9481E"/></svg><div>DATUM<small>STRUCTURAL CONSULTANTS · MUMBAI</small></div></a>
+<div class="nl"><a href="#services" data-n="S-01">Services</a><a href="#span" data-n="S-02">Design intent</a><a href="#projects" data-n="S-03">Projects</a><a href="#audit" data-n="S-04">Audits</a><a href="#faq" data-n="S-05">FAQ</a></div>
+<a href="#contact" class="btn btn-b">Send drawings for review <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="burg" id="burg" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</nav>
+<div class="mnav" id="mnav"><a href="#services">Services</a><a href="#span">Design intent</a><a href="#projects">Projects</a><a href="#audit">Audits</a><a href="#faq">FAQ</a><a href="#contact">Send drawings for review</a></div>
+
+<header class="hero paper" id="top">
+<div class="wrap hg">
+<div>
+<div class="tag rv">Structural engineering <span>· for architects &amp; developers</span></div>
+<h1 class="rv d1">Your design, <b>standing</b> exactly as you drew it.</h1>
+<p class="sub rv d2">We engineer high-rise towers, long-span studios, heritage buildings and steel structures across Mumbai, keeping your columns slim, your spans open and your facade untouched.</p>
+<div class="hb rv d2"><a href="#contact" class="btn btn-b">Send drawings for review <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#projects" class="btn btn-o">View projects</a></div>
+<div class="cred rv d3"><div><b data-c="22">22</b>Years practising</div><div><b data-c="610" data-s="+">610+</b>Structures designed</div><div><b data-c="48">48</b>Floors, tallest tower</div></div>
+</div>
+<div class="sheet rv d1" id="sheet">
+<svg class="dwg" viewBox="0 0 760 690" role="img" aria-label="Animated structural section drawing of a twelve-storey tower with grid lines, levels, raft and pile foundation, a transfer beam and engineer markups"><g class="lines"><path class="gl" d="M110 58L110 612"/><circle class="dl" pathLength="1" cx="110" cy="42" r="14"/><path class="gl" d="M250 58L250 612"/><circle class="dl" pathLength="1" cx="250" cy="42" r="14"/><path class="gl" d="M390 58L390 612"/><circle class="dl" pathLength="1" cx="390" cy="42" r="14"/><path class="gl" d="M530 58L530 612"/><circle class="dl" pathLength="1" cx="530" cy="42" r="14"/><path class="gl" d="M670 58L670 612"/><circle class="dl" pathLength="1" cx="670" cy="42" r="14"/><path class="dm" pathLength="1" d="M110 596L250 596"/><path class="dm" pathLength="1" d="M110 590L110 602"/><path class="dm" pathLength="1" d="M250 590L250 602"/><path class="dm" pathLength="1" d="M250 596L390 596"/><path class="dm" pathLength="1" d="M250 590L250 602"/><path class="dm" pathLength="1" d="M390 590L390 602"/><path class="dm" pathLength="1" d="M390 596L530 596"/><path class="dm" pathLength="1" d="M390 590L390 602"/><path class="dm" pathLength="1" d="M530 590L530 602"/><path class="dm" pathLength="1" d="M530 596L670 596"/><path class="dm" pathLength="1" d="M530 590L530 602"/><path class="dm" pathLength="1" d="M670 590L670 602"/><path class="lv" pathLength="1" d="M70 520L690 520"/><path class="dl" pathLength="1" d="M700 520l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 490L690 490"/><path class="dl" pathLength="1" d="M700 490l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 455L690 455"/><path class="dl" pathLength="1" d="M700 455l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 420L690 420"/><path class="dl" pathLength="1" d="M700 420l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 390L690 390"/><path class="dl" pathLength="1" d="M700 390l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 360L690 360"/><path class="dl" pathLength="1" d="M700 360l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 330L690 330"/><path class="dl" pathLength="1" d="M700 330l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 300L690 300"/><path class="dl" pathLength="1" d="M700 300l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 270L690 270"/><path class="dl" pathLength="1" d="M700 270l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 240L690 240"/><path class="dl" pathLength="1" d="M700 240l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 210L690 210"/><path class="dl" pathLength="1" d="M700 210l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 180L690 180"/><path class="dl" pathLength="1" d="M700 180l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 150L690 150"/><path class="dl" pathLength="1" d="M700 150l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 120L690 120"/><path class="dl" pathLength="1" d="M700 120l8 -8h-16z"/><path class="lv" pathLength="1" d="M70 86L690 86"/><path class="dl" pathLength="1" d="M700 86l8 -8h-16z"/><path class="sl" pathLength="1" d="M110 455h560v6h-560z"/><path class="sl" pathLength="1" d="M110 420h560v6h-560z"/><path class="sl" pathLength="1" d="M250 390h280v5h-280z"/><path class="sl" pathLength="1" d="M250 360h280v5h-280z"/><path class="sl" pathLength="1" d="M250 330h280v5h-280z"/><path class="sl" pathLength="1" d="M250 300h280v5h-280z"/><path class="sl" pathLength="1" d="M250 270h280v5h-280z"/><path class="sl" pathLength="1" d="M250 240h280v5h-280z"/><path class="sl" pathLength="1" d="M250 210h280v5h-280z"/><path class="sl" pathLength="1" d="M250 180h280v5h-280z"/><path class="sl" pathLength="1" d="M250 150h280v5h-280z"/><path class="sl" pathLength="1" d="M250 120h280v5h-280z"/><path class="sl" pathLength="1" d="M250 86h280v5h-280z"/><path class="dl" pathLength="1" d="M105 490L105 420"/><path class="dl" pathLength="1" d="M115 490L115 420"/><path class="dl" pathLength="1" d="M665 490L665 420"/><path class="dl" pathLength="1" d="M675 490L675 420"/><path class="dl" pathLength="1" d="M244 490L244 86"/><path class="dl" pathLength="1" d="M256 490L256 86"/><path class="dl" pathLength="1" d="M384 490L384 86"/><path class="dl" pathLength="1" d="M396 490L396 86"/><path class="dl" pathLength="1" d="M524 490L524 86"/><path class="dl" pathLength="1" d="M536 490L536 86"/><path class="dl" pathLength="1" d="M360 86h60v404h-60z"/><path class="ht" pathLength="1" d="M360 100L374 86M360 114L374 100M360 128L374 114M360 142L374 128M360 156L374 142M360 170L374 156M360 184L374 170M360 198L374 184M360 212L374 198M360 226L374 212M360 240L374 226M360 254L374 240M360 268L374 254M360 282L374 268M360 296L374 282M360 310L374 296M360 324L374 310M360 338L374 324M360 352L374 338M360 366L374 352M360 380L374 366M360 394L374 380M360 408L374 394M360 422L374 408M360 436L374 422M360 450L374 436M360 464L374 450M360 478L374 464"/><path class="tb" pathLength="1" d="M240 412h300v14h-300z"/><path class="dl" pathLength="1" d="M90 490h600v30h-600z"/><path class="ht" pathLength="1" d="M90 520L110 490M110 520L130 490M130 520L150 490M150 520L170 490M170 520L190 490M190 520L210 490M210 520L230 490M230 520L250 490M250 520L270 490M270 520L290 490M290 520L310 490M310 520L330 490M330 520L350 490M350 520L370 490M370 520L390 490M390 520L410 490M410 520L430 490M430 520L450 490M450 520L470 490M470 520L490 490M490 520L510 490M510 520L530 490M530 520L550 490M550 520L570 490M570 520L590 490M590 520L610 490M610 520L630 490M630 520L650 490M650 520L670 490M670 520L690 490"/><path class="dl" pathLength="1" d="M121 520h18v62h-18z"/><path class="dl" pathLength="1" d="M121 582L130 592"/><path class="dl" pathLength="1" d="M139 582L130 592"/><path class="dl" pathLength="1" d="M241 520h18v62h-18z"/><path class="dl" pathLength="1" d="M241 582L250 592"/><path class="dl" pathLength="1" d="M259 582L250 592"/><path class="dl" pathLength="1" d="M381 520h18v62h-18z"/><path class="dl" pathLength="1" d="M381 582L390 592"/><path class="dl" pathLength="1" d="M399 582L390 592"/><path class="dl" pathLength="1" d="M521 520h18v62h-18z"/><path class="dl" pathLength="1" d="M521 582L530 592"/><path class="dl" pathLength="1" d="M539 582L530 592"/><path class="dl" pathLength="1" d="M641 520h18v62h-18z"/><path class="dl" pathLength="1" d="M641 582L650 592"/><path class="dl" pathLength="1" d="M659 582L650 592"/><path class="dl" pathLength="1" d="M30 490L90 490" stroke-width="1.6"/><path class="dl" pathLength="1" d="M690 490L750 490" stroke-width="1.6"/><path class="ht" pathLength="1" d="M30 500L38 490M40 500L48 490M50 500L58 490M60 500L68 490M70 500L78 490M80 500L88 490M690 500L698 490M700 500L708 490M710 500L718 490M720 500L728 490M730 500L738 490M740 500L748 490"/><path class="dm" pathLength="1" d="M40 86L40 490"/><path class="dm" pathLength="1" d="M34 86L46 86"/><path class="dm" pathLength="1" d="M34 490L46 490"/><path class="lv" pathLength="1" d="M560 612h190v0.01h-190z"/></g><g class="txts"><text class="gb" x="110" y="47" text-anchor="middle">A</text><text class="gb" x="250" y="47" text-anchor="middle">B</text><text class="gb" x="390" y="47" text-anchor="middle">C</text><text class="gb" x="530" y="47" text-anchor="middle">D</text><text class="gb" x="670" y="47" text-anchor="middle">E</text><text class="dt" x="180.0" y="590" text-anchor="middle">8400</text><text class="dt" x="320.0" y="590" text-anchor="middle">8400</text><text class="dt" x="460.0" y="590" text-anchor="middle">8400</text><text class="dt" x="600.0" y="590" text-anchor="middle">8400</text><text class="dt" x="714" y="518" text-anchor="start">RL -3.000</text><text class="dt2" x="714" y="529" text-anchor="start">RAFT</text><text class="dt" x="714" y="488" text-anchor="start">RL ±0.000</text><text class="dt2" x="714" y="499" text-anchor="start">GL</text><text class="dt" x="714" y="453" text-anchor="start">RL +4.500</text><text class="dt2" x="714" y="464" text-anchor="start">PODIUM 1</text><text class="dt" x="714" y="418" text-anchor="start">RL +9.000</text><text class="dt2" x="714" y="429" text-anchor="start">PODIUM 2</text><text class="dt" x="714" y="388" text-anchor="start">RL +12.150</text><text class="dt2" x="714" y="399" text-anchor="start">LVL 03</text><text class="dt" x="714" y="358" text-anchor="start">RL +15.300</text><text class="dt2" x="714" y="369" text-anchor="start">LVL 04</text><text class="dt" x="714" y="328" text-anchor="start">RL +18.450</text><text class="dt2" x="714" y="339" text-anchor="start">LVL 05</text><text class="dt" x="714" y="298" text-anchor="start">RL +21.600</text><text class="dt2" x="714" y="309" text-anchor="start">LVL 06</text><text class="dt" x="714" y="268" text-anchor="start">RL +24.750</text><text class="dt2" x="714" y="279" text-anchor="start">LVL 07</text><text class="dt" x="714" y="238" text-anchor="start">RL +27.900</text><text class="dt2" x="714" y="249" text-anchor="start">LVL 08</text><text class="dt" x="714" y="208" text-anchor="start">RL +31.050</text><text class="dt2" x="714" y="219" text-anchor="start">LVL 09</text><text class="dt" x="714" y="178" text-anchor="start">RL +34.200</text><text class="dt2" x="714" y="189" text-anchor="start">LVL 10</text><text class="dt" x="714" y="148" text-anchor="start">RL +37.350</text><text class="dt2" x="714" y="159" text-anchor="start">LVL 11</text><text class="dt" x="714" y="118" text-anchor="start">RL +40.500</text><text class="dt2" x="714" y="129" text-anchor="start">LVL 12</text><text class="dt" x="714" y="84" text-anchor="start">RL +44.100</text><text class="dt2" x="714" y="95" text-anchor="start">TERRACE</text><text class="dt" x="32" y="288.0" text-anchor="middle" transform="rotate(-90 32 288.0)">OVERALL HT. 44.70 m</text></g><g class="tbk"><rect x="520" y="618" width="230" height="64" class="tbr"/><path d="M520 640h230M640 618v64M640 661h110" class="tbr"/>
+<text class="tb1" x="530" y="634">DATUM STRUCTURAL</text><text class="dt2" x="530" y="655">SECTION A-A · G+12 RESI.</text><text class="dt2" x="530" y="672">CLIENT: ARCH. MEHTA &amp; ROY</text>
+<text class="dt2" x="648" y="633">DRG NO.</text><text class="tb1" x="648" y="654">S-201</text><text class="dt2" x="648" y="676">1:200 · REV C</text></g><g class="mk"><path class="rl" pathLength="1" d="M226 404c10-14 40-12 60-6c20-8 60-8 84 0c22-6 64-8 84 2c24-4 48 4 46 18c4 14-20 22-40 18c-22 8-62 6-84 0c-22 6-62 6-84 0c-24 6-56 4-64-10c-12-6-10-16-2-22z"/>
+<path class="rl" pathLength="1" d="M548 404c14-18 30-32 50-42M590 356l9 5-7 9"/>
+<text class="hw" x="572" y="304">transfer beam</text><text class="hw" x="572" y="322">1200 deep, check</text><text class="hw" x="572" y="340">deflection</text>
+<path class="rl" pathLength="1" d="M430 210c30-6 60-20 90-44"/><text class="hw" x="518" y="160">core walls 300 thk ok</text></g></svg>
+<div class="cad" aria-hidden="true"><i class="h" id="ch"></i><i class="v" id="cv"></i><span id="cxy">X 0.00 Y 0.00</span></div>
+<figure class="hpic"><img src="https://images.pexels.com/photos/8961134/pexels-photo-8961134.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Two engineers on a construction site examining blueprints" fetchpriority="high"><figcaption>On site, Worli · weekly inspections</figcaption></figure>
+<div class="stamp"><b>Approved for construction</b>Lic. Str. Engr. MCGM/STR/1147</div>
+</div>
+</div>
+</header>
+
+<div class="codes" aria-hidden="true"><div class="codes-in"><span>IS 456 : 2000</span><span>IS 1893 : 2016</span><span>IS 13920 : 2016</span><span>IS 800 : 2007</span><span>IS 16700 : 2023 Tall buildings</span><span>ETABS</span><span>SAFE</span><span>Tekla Structures</span><span>Revit BIM</span><span>IS 456 : 2000</span><span>IS 1893 : 2016</span><span>IS 13920 : 2016</span><span>IS 800 : 2007</span><span>IS 16700 : 2023 Tall buildings</span><span>ETABS</span><span>SAFE</span><span>Tekla Structures</span><span>Revit BIM</span></div></div>
+
+<section id="services">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="tag">S-01 <span>· Services</span></div><h2>Six sheets in <i>every</i> structural set.</h2></div><p class="rv d1">One licensed team for design, review and site. Every service is delivered as drawings you can build from, coordinated with your architectural set.</p></div>
+<div class="sv">
+<div class="sc rv"><span class="no">S-101</span><div class="art"><img src="https://images.pexels.com/photos/17393371/pexels-photo-17393371.jpeg?auto=compress&cs=tinysrgb&w=700" alt="High-rise building under construction with cranes" loading="lazy"></div><div class="bd"><h3>High-rise &amp; RCC design</h3><p>Towers up to 60 floors with shear-wall cores, transfer systems and wind-tunnel coordinated design.</p><ul><li>ETABS</li><li>IS 16700</li><li>Wind &amp; seismic</li></ul></div></div>
+<div class="sc rv d1"><span class="no">S-102</span><div class="art"><img src="https://images.pexels.com/photos/21912668/pexels-photo-21912668.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Concrete building frame under construction against a blue sky" loading="lazy"></div><div class="bd"><h3>Post-tensioned &amp; long-span</h3><p>Flat slabs, PT beams and column-free halls up to 18 m, so ceilings stay high and services run free.</p><ul><li>PT slabs</li><li>SAFE</li><li>Flat plates</li></ul></div></div>
+<div class="sc rv d2"><span class="no">S-103</span><div class="art"><img src="https://images.pexels.com/photos/32239084/pexels-photo-32239084.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Steel framework structure against a blue sky" loading="lazy"></div><div class="bd"><h3>Steel &amp; PEB structures</h3><p>Warehouses, roofs, mezzanines and feature canopies with connection design and shop-drawing review.</p><ul><li>IS 800</li><li>Tekla</li><li>Connections</li></ul></div></div>
+<div class="sc rv"><span class="no">S-104</span><div class="art"><img src="https://images.pexels.com/photos/37733179/pexels-photo-37733179.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Two workers inspecting a rebar grid for a foundation" loading="lazy"></div><div class="bd"><h3>Foundations &amp; basements</h3><p>Piles, rafts and multi-level basements with retaining walls designed for Mumbai's water table.</p><ul><li>Pile design</li><li>Raft</li><li>Shoring</li></ul></div></div>
+<div class="sc rv d1"><span class="no">S-105</span><div class="art"><img src="https://images.pexels.com/photos/13212107/pexels-photo-13212107.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Weathered and cracked concrete wall" loading="lazy"></div><div class="bd"><h3>Audit, repair &amp; retrofit</h3><p>Structural audits under MCGM 353B, NDT testing, repair specifications and seismic strengthening.</p><ul><li>NDT</li><li>Jacketing</li><li>Carbon wrap</li></ul></div></div>
+<div class="sc rv d2"><span class="no">S-106</span><div class="art"><img src="https://images.pexels.com/photos/4134179/pexels-photo-4134179.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Architectural blueprints with a scale ruler" loading="lazy"></div><div class="bd"><h3>Peer review &amp; proof check</h3><p>Independent review of another consultant's design for developers, lenders and tall-building committees.</p><ul><li>Proof check</li><li>Value engineering</li><li>HRC</li></ul></div></div>
+</div>
+</div>
+</section>
+
+<section class="span" id="span">
+<div class="wrap di">
+<div class="diimg rv"><img data-par="40" src="https://images.pexels.com/photos/8961146/pexels-photo-8961146.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Male and female engineers discussing blueprints at a construction site" loading="lazy"></div>
+<div>
+<div class="tag rv">S-02 <span>· Design intent, engineered</span></div>
+<h2 class="rv d1">We protect your <i>design,</i> not just the load.</h2>
+<p class="dlead rv d2">Most architects have seen it: the design gets approved, then the structure arrives with thick columns and deep beams that ruin the ceiling. We work the other way round.</p>
+<div class="dpts">
+<div class="rv"><b>Slimmer columns</b><span>Placed on your grid, hidden in walls wherever possible.</span></div>
+<div class="rv d1"><b>Higher ceilings</b><span>Beam-free flat slabs give up to 450 mm more headroom on every floor.</span></div>
+<div class="rv d2"><b>Open spans</b><span>Column-free halls and cantilevers up to 18 m.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="tag">S-03 <span>· Selected projects</span></div><h2>Built in the <i>Mumbai</i> Metropolitan Region.</h2></div><p class="rv d1">Hover any project for its structural data. Architects named with permission.</p></div>
+<div class="pg">
+<div class="pj w7 rv"><img data-par="40" src="https://images.pexels.com/photos/18162494/pexels-photo-18162494.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="High-rise building under construction with tower cranes" loading="lazy"><div class="in2"><span class="ty">Residential tower · Worli</span><h3>Aranya Heights</h3><div class="sp"><div><b>48</b>Floors</div><div><b>168 m</b>Height</div><div><b>Outrigger</b>System</div></div></div></div>
+<div class="pj w5 rv d1"><img data-par="40" src="https://images.pexels.com/photos/31197870/pexels-photo-31197870.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern steel framework structure against a clear sky" loading="lazy"><div class="in2"><span class="ty">Steel roof · BKC</span><h3>The Atrium Pavilion</h3><div class="sp"><div><b>32 m</b>Clear span</div><div><b>84 t</b>Steel</div><div><b>Space frame</b>System</div></div></div></div>
+<div class="pj w4 rv"><img data-par="40" src="https://images.pexels.com/photos/2093640/pexels-photo-2093640.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Concrete building skeleton under construction with visible beams" loading="lazy"><div class="in2"><span class="ty">Commercial · Andheri East</span><h3>Kinetic Business Park</h3><div class="sp"><div><b>14</b>Floors</div><div><b>11 m</b>PT spans</div><div><b>Flat slab</b>System</div></div></div></div>
+<div class="pj w4 rv d1"><img data-par="40" src="https://images.pexels.com/photos/29152268/pexels-photo-29152268.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Construction site with large concrete columns and earthwork" loading="lazy"><div class="in2"><span class="ty">Podium &amp; basement · Thane</span><h3>Lakeshore Podium</h3><div class="sp"><div><b>3</b>Basements</div><div><b>420</b>Piles</div><div><b>Top-down</b>Method</div></div></div></div>
+<div class="pj w4 rv d2"><img data-par="40" src="https://images.pexels.com/photos/10682523/pexels-photo-10682523.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Industrial steel structure under construction against a blue sky" loading="lazy"><div class="in2"><span class="ty">Industrial · Bhiwandi</span><h3>Logistics Hub 4</h3><div class="sp"><div><b>2.1 L</b>Sq ft</div><div><b>36 m</b>Bays</div><div><b>PEB</b>System</div></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" aria-label="Practice in numbers">
+<img data-par="90" src="https://images.pexels.com/photos/37898660/pexels-photo-37898660.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Mumbai skyline with modern skyscrapers under a dramatic sky" loading="lazy">
+<div class="wrap">
+<div class="tag rv">Since 2004</div>
+<h2 class="rv d1">Engineering <i>a skyline,</i> one drawing at a time.</h2>
+<div class="bn"><div class="rv d1"><b data-c="27" data-s="M">27M</b><span>Sq ft designed</span></div><div class="rv d2"><b data-c="140" data-s="+">140+</b><span>Architect partners</span></div><div class="rv d3"><b data-c="0">0</b><span>Structural failures</span></div></div>
+</div>
+</section>
+
+<section class="audit" id="audit">
+<div class="wrap ag">
+<div>
+<div class="aimg rv"><img src="https://images.pexels.com/photos/11849379/pexels-photo-11849379.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Damaged concrete structure with exposed and corroded rebar" loading="lazy"></div>
+<div class="alert rv"><b>Received a 353B notice?</b>Buildings over 30 years old in Mumbai need a structural audit from a licensed engineer. We submit it in the MCGM format.</div>
+</div>
+<div>
+<div class="tag rv">S-04 <span>· Structural audits for housing societies</span></div>
+<h2 class="rv d1">Cracks, leaks, <i>notices.</i> We give you a clear answer.</h2>
+<div class="steps">
+<div class="st rv"><span class="n">01</span><div><h3>Visual survey</h3><p>Every flat, staircase, terrace and parking level photographed and mapped.</p></div><span class="d">Week 1</span></div>
+<div class="st rv"><span class="n">02</span><div><h3>NDT testing</h3><p>Rebound hammer, UPV, core and carbonation tests by an NABL lab.</p></div><span class="d">Week 2</span></div>
+<div class="st rv"><span class="n">03</span><div><h3>Report &amp; classification</h3><p>C1 to C3 classification, repair scope and a cost estimate, explained at your society meeting.</p></div><span class="d">Week 3</span></div>
+<div class="st rv"><span class="n">04</span><div><h3>Repair supervision</h3><p>Tender documents, contractor selection and stage-wise checks until the stability certificate.</p></div><span class="d">Optional</span></div>
+</div>
+<div class="af rv"><div class="pr">from &#8377;45,000<small>Audit fee, up to 24 flats, incl. NDT</small></div><a href="#contact" class="btn btn-b" data-svc="Structural audit">Book an audit <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="tag">S-05 <span>· Deliverables</span></div><h2>What lands in your inbox, <i>and when.</i></h2></div><p class="rv d1">For a typical G+12 residential building. Every issue goes out as a stamped PDF set plus native CAD and Revit files.</p></div>
+<div class="dv rv">
+<div class="dc"><span class="sn">ISSUE 01</span><span class="wk">WK 1</span><h3>Scheme options</h3><p>Two or three framing options with column grid, sizes and cost per sq ft.</p></div>
+<div class="dc"><span class="sn">ISSUE 02</span><span class="wk">WK 3</span><h3>Design basis report</h3><p>Loads, codes, wind and seismic parameters, signed off before analysis.</p></div>
+<div class="dc"><span class="sn">ISSUE 03</span><span class="wk">WK 6</span><h3>Tender drawings</h3><p>GA plans and sections with quantities for contractor pricing.</p></div>
+<div class="dc"><span class="sn">ISSUE 04</span><span class="wk">WK 9</span><h3>GFC drawings</h3><p>Good-for-construction reinforcement details, floor by floor ahead of site.</p></div>
+<div class="dc"><span class="sn">ISSUE 05</span><span class="wk">ONGOING</span><h3>Site &amp; stability</h3><p>Slab-cast inspections, RFI replies in 48 hours and the stability certificate.</p></div>
+</div>
+<div class="prog rv"><i></i></div>
+</div>
+</section>
+
+<section class="pt0">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="tag">Architects on Datum</div><h2>Trusted by the people who <i>draw first.</i></h2></div></div>
+<div class="vg">
+<div class="vc rv"><p class="q">They found a way to keep our 14 m cantilever without a single visible column. Most engineers just said no.</p><div class="who"><b>Ar. Kavya Mehta</b><span>Principal, Mehta &amp; Roy Architects</span></div></div>
+<div class="vc rv d1"><p class="q">RFIs answered within a day, drawings issued ahead of every slab. Our site never waited for structure.</p><div class="who"><b>Rohan Desai</b><span>Project Director, Aranya Developers</span></div></div>
+<div class="vc rv d2"><p class="q">Their audit report was the first one our society members actually understood. The repairs came in under the estimate.</p><div class="who"><b>S. Iyer</b><span>Secretary, Shanti Kunj CHS, Dadar</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="pt0">
+<div class="wrap fq">
+<div><div class="tag rv">FAQ</div><h2 class="rv d1">Before you <i>appoint</i> us.</h2></div>
+<div class="rv">
+<details open><summary>How are your fees calculated?</summary><p>For new buildings, usually 0.8% to 1.5% of structural construction cost, or a per sq ft rate agreed upfront. Audits and peer reviews are fixed fees. Every proposal lists deliverables and visits.</p></details>
+<details><summary>Can you work from our early sketches?</summary><p>Yes, and it's the best time to involve us. We join at concept stage, suggest a column grid that suits your plan, and keep the structure inside your design intent.</p></details>
+<details><summary>Are you licensed to sign MCGM and MMRDA submissions?</summary><p>Our principals are licensed structural engineers with MCGM and registered with the IStructE. We sign structural stability and audit certificates for all MMR authorities.</p></details>
+<details><summary>Do you work outside Mumbai?</summary><p>Yes, across Maharashtra, Goa and Gujarat, and on select projects nationally. Site visits outside MMR are billed at actual travel cost.</p></details>
+<details><summary>Which software and formats do you deliver?</summary><p>Analysis in ETABS, SAFE and STAAD; detailing in AutoCAD and Tekla; BIM coordination in Revit. You receive stamped PDFs plus native files.</p></details>
+</div>
+</div>
+</section>
+
+<section class="ct" id="contact">
+<div class="wrap cg">
+<div>
+<div class="tag rv">RFP <span>· Request for proposal</span></div>
+<h2 class="rv d1">Send us your <i>drawings.</i></h2>
+<p class="lead rv d2">Share the project brief. A principal engineer reviews it and replies with a scheme note and fee proposal within 48 hours.</p>
+<div class="cl2 rv d2">
+<a href="tel:+919820061447"><span>Call</span>+91 98200 61447</a>
+<a href="mailto:projects@datumstructures.in"><span>Drawings &amp; RFPs</span>projects@datumstructures.in</a>
+<div><span>Studio</span>404, Solitaire Corporate Park, Andheri East, Mumbai 400093</div>
+</div>
+</div>
+<form id="rf" class="rv d1" novalidate>
+<div class="fr"><div class="f"><label for="rn">Name</label><input id="rn" required autocomplete="name"></div><div class="f"><label for="ro">Firm</label><input id="ro" autocomplete="organization" placeholder="Architect / developer / society"></div></div>
+<div class="fr"><div class="f"><label for="rp">Mobile (WhatsApp)</label><input id="rp" type="tel" required autocomplete="tel" placeholder="10-digit mobile"></div><div class="f"><label for="rl">Project location</label><input id="rl" placeholder="e.g. Worli, Thane"></div></div>
+<div class="f"><label>Service</label><div class="chips">
+<label><input type="radio" name="sv" value="New building design" checked><span>New building</span></label>
+<label><input type="radio" name="sv" value="Long-span / PT"><span>Long-span / PT</span></label>
+<label><input type="radio" name="sv" value="Steel / PEB"><span>Steel / PEB</span></label>
+<label><input type="radio" name="sv" value="Structural audit"><span>Audit</span></label>
+<label><input type="radio" name="sv" value="Peer review"><span>Peer review</span></label>
+</div></div>
+<div class="fr"><div class="f"><label for="ra">Built-up area (sq ft)</label><input id="ra" inputmode="numeric" placeholder="e.g. 85,000"></div><div class="f"><label for="rs">Stage</label><select id="rs"><option>Concept</option><option>Design development</option><option>Approved, need structure</option><option>Under construction</option><option>Existing building</option></select></div></div>
+<div class="f"><label for="rm">Brief</label><textarea id="rm" placeholder="Floors, structure type, special spans or constraints"></textarea></div>
+<button class="btn btn-b" type="submit">Send RFP on WhatsApp <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="nt">Large files? Email DWG / PDF sets to projects@datumstructures.in</p>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="ftb">
+<div><small>Practice</small><a href="#top" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" fill="#1C3664"/><path d="M14 48h36M20 48V22M44 48V22M14 22h36" stroke="#F4F1EA" stroke-width="3.5" fill="none"/><path d="M26 34l6-6 6 6-6 6z" fill="#D9481E"/></svg><div>DATUM<small>STRUCTURAL CONSULTANTS · MUMBAI</small></div></a></div>
+<div><small>Sheets</small><ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#audit">Audits</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><small>Contact</small><ul><li><a href="tel:+919820061447">+91 98200 61447</a></li><li><a href="mailto:projects@datumstructures.in">projects@datumstructures.in</a></li><li>Andheri East, Mumbai</li></ul></div>
+<div><small>Credentials</small><ul><li>MCGM Lic. STR/1147</li><li>IStructE member</li><li>ISO 9001:2015</li></ul></div>
+</div>
+<div class="fb"><span>&copy; <span id="yr">2026</span> Datum Structural Consultants LLP · DRG S-000 · REV <span id="rev">K</span></span><span>All dimensions in mm unless noted</span></div>
+</div>
+</footer>
+
+<a class="wa" href="https://wa.me/919820061447?text=Hi%20Datum%2C%20I%20would%20like%20to%20discuss%20a%20structural%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg></a>
+
+<script>
+(function(){
+var WA='919820061447',$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+/* menu */
+var mn=$('#mnav'),bg=$('#burg');bg.onclick=function(){var o=mn.classList.toggle('on');bg.setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(function(a){a.onclick=function(){mn.classList.remove('on');bg.setAttribute('aria-expanded','false')}});
+
+/* hero drawing: stagger every stroke, then draw */
+var dwg=$('.dwg'),paths=dwg.querySelectorAll('.lines path, .lines circle'),marks=dwg.querySelectorAll('.mk path');
+setTimeout(function(){dwg.classList.add('go');if(reduce||!dwg.animate)return;
+Array.prototype.forEach.call(paths,function(p,i){if(!p.getAttribute('pathLength'))return;p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1600,delay:Math.min(i*12,2000),easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})});
+Array.prototype.forEach.call(marks,function(p,i){p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1100,delay:3500+i*250,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'})})},350);
+
+/* CAD crosshair readout */
+var sh=$('#sheet'),ch=$('#ch'),cv=$('#cv'),cxy=$('#cxy');
+if(!touch)sh.addEventListener('mousemove',function(e){var r=sh.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ch.style.top=y+'px';cv.style.left=x+'px';cxy.style.left=Math.min(x+12,r.width-150)+'px';cxy.style.top=Math.max(y-28,4)+'px';var mmx=(x/r.width*52.4).toFixed(2),mmy=((1-y/r.height)*47.6).toFixed(2);cxy.textContent='X '+mmx+' m   Y '+mmy+' m'});
+
+/* reveals, counters, line drawings */
+function count(b){var to=+b.dataset.c,s=b.dataset.s||'',t0=null;if(reduce||!to)return;(function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1);b.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(st)})(performance.now())}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');Array.prototype.forEach.call(e.target.querySelectorAll('[data-c]'),count);io.unobserve(e.target)})},{threshold:0,rootMargin:'0px 0px -12% 0px'});$$('.rv,.dr').forEach(function(e){io.observe(e)})}else $$('.rv,.dr').forEach(function(e){e.classList.add('in')});
+
+/* nav + parallax */
+var nav=$('#nav'),ly=0,par=$$('[data-par]'),tk=false;
+function onScroll(){var y=scrollY;nav.classList.toggle('sc',y>40);if(y>500&&y>ly+4)nav.classList.add('hid');else if(y<ly-4)nav.classList.remove('hid');ly=y;
+if(!reduce)par.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<-100||r.top>innerHeight+100)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform='translateY('+(p*-(+el.dataset.par))+'px)'});tk=false}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+
+/* service buttons prefill form */
+$$('[data-svc]').forEach(function(b){b.addEventListener('click',function(){var r=document.querySelector('input[name=sv][value="'+b.dataset.svc+'"]');if(r)r.checked=true;$('#rs').value='Existing building'})});
+
+/* RFP -> WhatsApp */
+$('#rf').addEventListener('submit',function(e){e.preventDefault();var n=$('#rn'),p=$('#rp'),ph=p.value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,''),ok=true;
+[[n,n.value.trim().length>1],[p,/^[6-9]\d{9}$/.test(ph)]].forEach(function(c){c[0].parentNode.classList.toggle('err',!c[1]);if(!c[1]&&ok){c[0].focus();ok=false}});if(!ok)return;
+var v=function(id){return $('#'+id).value.trim()},sv=document.querySelector('input[name=sv]:checked').value;
+var m='RFP for Datum Structural\nName: '+v('rn')+(v('ro')?'\nFirm: '+v('ro'):'')+'\nMobile: '+ph+(v('rl')?'\nLocation: '+v('rl'):'')+'\nService: '+sv+(v('ra')?'\nArea: '+v('ra')+' sq ft':'')+'\nStage: '+v('rs')+(v('rm')?'\nBrief: '+v('rm'):'');
+open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')});
+$$('#rn,#rp').forEach(function(i){i.addEventListener('input',function(){i.parentNode.classList.remove('err')})});
+})();
+</script>
+</body>
+</html>

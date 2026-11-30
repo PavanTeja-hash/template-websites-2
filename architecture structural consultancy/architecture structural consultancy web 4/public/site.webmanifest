@@ -1,0 +1,9 @@
+{
+  "name": "Datum Structural Consultants",
+  "short_name": "Datum",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F4F1EA",
+  "theme_color": "#1C3664",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
