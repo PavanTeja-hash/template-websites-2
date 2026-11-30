@@ -48,10 +48,10 @@
 
   /* rooms */
   var RM = [
-    { n: 'Solo Room', t: 'MOST PRIVATE', f: 'For working women who want a door of their own.', p: 15900, img: 'images/room-solo.jpg', alt: 'Private room with a cushioned sofa beside a large window, sheer curtains and potted plants', li: ['Attached washroom', 'AC with separate meter', 'Queen bed, study desk', 'Full-length wardrobe', '3 meals daily', 'Window with grills'] },
+    { n: 'Solo Room', t: 'MOST PRIVATE', f: 'For working women who want a door of their own.', p: 15900, img: '/images/room-solo.jpg', alt: 'Private room with a cushioned sofa beside a large window, sheer curtains and potted plants', li: ['Attached washroom', 'AC with separate meter', 'Queen bed, study desk', 'Full-length wardrobe', '3 meals daily', 'Window with grills'] },
     { n: 'Twin Sharing', t: 'MOST BOOKED', f: 'Split the rent with one roommate matched by work hours.', p: 10900, img: null, li: ['Two separate beds', 'Personal wardrobe each', 'Roommate matched by shift', 'Attached washroom', '3 meals daily', 'Reading lamp per bed'] },
-    { n: 'Triple Sharing', t: 'BEST VALUE', f: 'For students and interns watching every rupee.', p: 8200, img: 'images/room-triple.jpg', alt: 'Young woman reading on the lower bunk of a blue metal bunk bed in a bright room', li: ['Locker per resident', 'Shared washroom (1 per 3)', 'Study table each', 'Cooler or ceiling fan', '3 meals daily', 'Curtained bunks'] },
-    { n: 'Studio', t: 'FOR LONG STAYS', f: 'Your own small apartment inside a safe, staffed home.', p: 19500, img: 'images/room-studio.jpg', alt: 'Bright modern bedroom with a double bed, wooden accent wall and floor-length curtains', li: ['Double bed, sofa chair', 'Kitchenette with fridge', 'Attached washroom', 'AC and smart TV', 'Meals optional', 'Weekly linen change'] }
+    { n: 'Triple Sharing', t: 'BEST VALUE', f: 'For students and interns watching every rupee.', p: 8200, img: '/images/room-triple.jpg', alt: 'Young woman reading on the lower bunk of a blue metal bunk bed in a bright room', li: ['Locker per resident', 'Shared washroom (1 per 3)', 'Study table each', 'Cooler or ceiling fan', '3 meals daily', 'Curtained bunks'] },
+    { n: 'Studio', t: 'FOR LONG STAYS', f: 'Your own small apartment inside a safe, staffed home.', p: 19500, img: '/images/room-studio.jpg', alt: 'Bright modern bedroom with a double bed, wooden accent wall and floor-length curtains', li: ['Double bed, sofa chair', 'Kitchenette with fridge', 'Attached washroom', 'AC and smart TV', 'Meals optional', 'Weekly linen change'] }
   ];
   var rpI = 0, roomAnim = false;
   var rimg = $('#rimg'), ric = $('#ric'), frSel = $('#fr');
