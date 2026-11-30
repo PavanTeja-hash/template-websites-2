@@ -1,0 +1,9 @@
+{
+  "name": "Laterite Studio",
+  "short_name": "Laterite",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#13110E",
+  "theme_color": "#13110E",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
