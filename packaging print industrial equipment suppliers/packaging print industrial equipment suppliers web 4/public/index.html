@@ -277,9 +277,46 @@ footer ul a:hover{color:var(--c10)}
 .ub .hide{display:none}.fg{grid-template-columns:1fr 1fr}section{padding:80px 0}.cs .mono{display:none}}
 @media(max-width:560px){.pane,.inc,.fr,.mx{grid-template-columns:1fr}.ind{grid-template-columns:1fr 1fr}.sg{grid-template-columns:1fr 1fr 1fr}.sg b{font-size:1.05rem}.tli{grid-template-columns:1fr;gap:4px}.cm{grid-template-columns:1fr 1fr 1fr}.cm b{font-size:1.4rem}.nr .btn{display:none}.coa{position:static;width:auto;border-radius:0}form{padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.mq-in,.ub i{animation:none}}
+
+/* MOTION + NEW BLOCKS */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--c10);transform-origin:0 50%;transform:scaleX(0);z-index:100}
+.js .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.js .wipe.in{clip-path:inset(0 0 0 0)}
+.js .wipe img{transform:scale(1.18);transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.js .wipe.in img{transform:scale(1)}
+.hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hw>span{display:inline-block}
+.js .hw>span{transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .ld .hw>span{transform:none}
+.js .stock{opacity:0;transform:translateY(30px);transition:opacity .8s 1s,transform .8s 1s}
+.js .wipe.in .stock{opacity:1;transform:none}
+.pane.on .pc{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.pane.on .pc:nth-child(2){animation-delay:.07s}.pane.on .pc:nth-child(3){animation-delay:.14s}.pane.on .pc:nth-child(4){animation-delay:.21s}.pane.on .pc:nth-child(5){animation-delay:.28s}.pane.on .pc:nth-child(6){animation-delay:.35s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.pc{position:relative;transition:background .3s,box-shadow .35s}
+.pc:hover{z-index:2;box-shadow:0 26px 50px -24px rgba(0,0,0,.35)}
+.lbl::before{transition:transform .6s}
+.rv.in .lbl::before,.lbl.in::before{transform:rotate(45deg)}
+.band{position:relative;height:78vh;min-height:480px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:0}
+.band>img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.band::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,26,.15),rgba(20,23,26,.85));z-index:1}
+.band .wrap{position:relative;z-index:2;padding-bottom:64px;width:100%}
+.band .lbl{color:#9DB7FF}.band .lbl::before{background:#9DB7FF}
+.band h2{max-width:15ch;color:#fff}.band h2 span{color:#C9D6FF}
+.bst{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border-top:1px solid rgba(255,255,255,.25)}
+.bst div{padding:20px 20px 0 0}
+.bst b{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.bst span{font-family:'IBM Plex Mono';font-size:.72rem;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.sph{position:relative;border-radius:var(--r);overflow:hidden;height:340px;margin-bottom:20px}
+.sph img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+.sph span{position:absolute;left:20px;bottom:20px;background:rgba(36,40,43,.88);color:#fff;font-size:.74rem;padding:8px 12px;border-radius:4px}
+.js [data-par]{transition:none!important}.case .img img{top:-10%;bottom:auto;height:120%}
+@media(max-width:860px){.bst{grid-template-columns:1fr 1fr}.bst b{font-size:1.8rem}.band{height:auto;padding:120px 0 0}.sph{height:240px}}
+@media(prefers-reduced-motion:reduce){.js .wipe,.js .wipe img,.js .hw>span,.js .stock{clip-path:none;transform:none;opacity:1;transition:none}.pane.on .pc{animation:none}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 
 <div class="ub"><div class="wrap"><span><i></i>Same-day dispatch on orders before <b>2:00 pm</b> from Changodar stock</span><span class="hide">ISO 9001:2015 · GSTIN 24AAKCM6638Q1ZT · Mon to Sat, 8:30 am to 8 pm</span></div></div>
 <nav id="nav">
@@ -297,13 +334,13 @@ footer ul a:hover{color:var(--c10)}
 <div class="hg">
 <div>
 <div class="lbl rv">Industrial packaging supplies &amp; machines</div>
-<h1 class="rv d1">Your line never waits for <em>packaging.</em></h1>
+<h1 id="h1">Your line never waits for <em>packaging.</em></h1>
 <p class="sub rv d2">Cartons, stretch film, tapes, strapping and the machines that apply them, supplied to 900+ factories and warehouses across Gujarat and western India. Tested before dispatch. Serviced within 4 hours.</p>
 <div class="hb rv d2"><a href="#rfq" class="btn btn-b">Request a quote <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#audit" class="btn btn-o">Estimate your savings</a></div>
 <div class="chk rv d3"><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Lab report with every batch</span><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Free machine trial at your plant</span><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>30-day credit for regular buyers</span></div>
 </div>
-<div class="himg rv d1">
-<img src="https://images.pexels.com/photos/11432049/pexels-photo-11432049.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Large industrial warehouse with stacked goods wrapped in stretch film" fetchpriority="high">
+<div class="himg wipe">
+<img src="https://images.pexels.com/photos/11432049/pexels-photo-11432049.png?auto=compress&cs=tinysrgb&w=1000" alt="Large industrial warehouse with stacked goods wrapped in stretch film" fetchpriority="high">
 <div class="stock"><div class="t"><span>Changodar warehouse · live stock</span><b>Ready to ship</b></div>
 <div class="sg"><div><b data-c="1.2" data-d="1" data-s="M">1.2M</b><span>Cartons</span></div><div><b data-c="38" data-s=" t">38 t</b><span>Stretch film</span></div><div><b data-c="64" data-s="k">64k</b><span>Tape rolls</span></div></div></div>
 </div>
@@ -327,18 +364,18 @@ footer ul a:hover{color:var(--c10)}
 <div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/5025503/pexels-photo-5025503.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Stacked corrugated cardboard boxes ready for shipping in a warehouse" loading="lazy"><span class="no">C-01</span></div><div class="bd"><h3>Corrugated cartons</h3><p>Made-to-size shipper boxes, printed up to 3 colours.</p><div class="spec"><div><span>Ply</span><span>3 / 5 / 7</span></div><div><span>Bursting factor</span><span>BF 16 to 28</span></div><div><span>MOQ</span><span>500 pcs</span></div></div><div class="ft"><div class="pr">from &#8377;14<small>per 3-ply carton</small></div><button class="ad" data-p="Corrugated cartons">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
 <div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/6169019/pexels-photo-6169019.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Person sealing a cardboard box with a tape dispenser" loading="lazy"><span class="no">C-02</span></div><div class="bd"><h3>BOPP &amp; printed tapes</h3><p>Hot-melt and acrylic tapes, plain or printed with your logo.</p><div class="spec"><div><span>Thickness</span><span>40 to 65 micron</span></div><div><span>Width</span><span>48 / 72 mm</span></div><div><span>Length</span><span>65 to 1,000 m</span></div></div><div class="ft"><div class="pr">from &#8377;38<small>per 65 m roll</small></div><button class="ad" data-p="BOPP tapes">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
 <div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/17229385/pexels-photo-17229385.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Forklift operator moving stacked pallets in a busy warehouse" loading="lazy"><span class="no">C-03</span></div><div class="bd"><h3>Stretch film</h3><p>Hand and machine grade, including pre-stretched nano film.</p><div class="spec"><div><span>Gauge</span><span>12 to 23 micron</span></div><div><span>Pre-stretch</span><span>up to 300%</span></div><div><span>Roll weight</span><span>2.5 to 16 kg</span></div></div><div class="ft"><div class="pr">from &#8377;148<small>per kg</small></div><button class="ad" data-p="Stretch film">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
-<div class="pc"><div class="icn"><svg viewBox="0 0 64 64" class="ic"><rect x="10" y="16" width="44" height="34" rx="2"/><path d="M10 26h44M10 40h44M24 16v34M40 16v34"/></svg><span class="no">C-04</span></div><div class="bd"><h3>PP &amp; PET strapping</h3><p>Machine and hand strapping with seals and buckles.</p><div class="spec"><div><span>Width</span><span>9 to 19 mm</span></div><div><span>Break load</span><span>150 to 600 kg</span></div><div><span>Colours</span><span>White, black, green</span></div></div><div class="ft"><div class="pr">from &#8377;112<small>per kg (PP)</small></div><button class="ad" data-p="Strapping">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
-<div class="pc"><div class="icn"><svg viewBox="0 0 64 64" class="ic"><path d="M14 22c6-6 30-6 36 0v20c-6 6-30 6-36 0z"/><path d="M14 22c6 6 30 6 36 0"/></svg><span class="no">C-05</span></div><div class="bd"><h3>Shrink film &amp; POF</h3><p>Centre-fold and tube film for bundling and multipacks.</p><div class="spec"><div><span>Gauge</span><span>15 to 100 micron</span></div><div><span>Type</span><span>LDPE / POF</span></div><div><span>Width</span><span>200 to 1,500 mm</span></div></div><div class="ft"><div class="pr">from &#8377;132<small>per kg</small></div><button class="ad" data-p="Shrink film">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
-<div class="pc"><div class="icn"><svg viewBox="0 0 64 64" class="ic"><rect x="12" y="14" width="18" height="14" rx="5"/><rect x="34" y="14" width="18" height="14" rx="5"/><rect x="12" y="34" width="18" height="14" rx="5"/><rect x="34" y="34" width="18" height="14" rx="5"/></svg><span class="no">C-06</span></div><div class="bd"><h3>Void fill &amp; protection</h3><p>Air pillows, bubble rolls, edge guards and honeycomb pads.</p><div class="spec"><div><span>Air pillow</span><span>200 x 100 mm</span></div><div><span>Edge guard</span><span>35 to 50 mm</span></div><div><span>Bubble</span><span>10 / 25 mm</span></div></div><div class="ft"><div class="pr">from &#8377;0.90<small>per air pillow</small></div><button class="ad" data-p="Void fill">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/5498025/pexels-photo-5498025.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Pallet truck in an industrial warehouse beside stacked goods ready for strapping" loading="lazy"><span class="no">C-04</span></div><div class="bd"><h3>PP &amp; PET strapping</h3><p>Machine and hand strapping with seals and buckles.</p><div class="spec"><div><span>Width</span><span>9 to 19 mm</span></div><div><span>Break load</span><span>150 to 600 kg</span></div><div><span>Colours</span><span>White, black, green</span></div></div><div class="ft"><div class="pr">from &#8377;112<small>per kg (PP)</small></div><button class="ad" data-p="Strapping">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/6994945/pexels-photo-6994945.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Plastic-wrapped food items and bottled water organised in storage" loading="lazy"><span class="no">C-05</span></div><div class="bd"><h3>Shrink film &amp; POF</h3><p>Centre-fold and tube film for bundling and multipacks.</p><div class="spec"><div><span>Gauge</span><span>15 to 100 micron</span></div><div><span>Type</span><span>LDPE / POF</span></div><div><span>Width</span><span>200 to 1,500 mm</span></div></div><div class="ft"><div class="pr">from &#8377;132<small>per kg</small></div><button class="ad" data-p="Shrink film">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/6144421/pexels-photo-6144421.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Close-up of transparent bubble wrap used for protective packaging" loading="lazy"><span class="no">C-06</span></div><div class="bd"><h3>Void fill &amp; protection</h3><p>Air pillows, bubble rolls, edge guards and honeycomb pads.</p><div class="spec"><div><span>Air pillow</span><span>200 x 100 mm</span></div><div><span>Edge guard</span><span>35 to 50 mm</span></div><div><span>Bubble</span><span>10 / 25 mm</span></div></div><div class="ft"><div class="pr">from &#8377;0.90<small>per air pillow</small></div><button class="ad" data-p="Void fill">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
 </div>
 
 <div class="pane" id="pm" role="tabpanel">
 <div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/39351224/pexels-photo-39351224.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Factory worker overseeing a conveyor belt carrying materials" loading="lazy"><span class="no">M-01</span></div><div class="bd"><h3>Automatic carton sealer</h3><p>Top and bottom taping for uniform or random box sizes.</p><div class="spec"><div><span>Speed</span><span>20 m/min</span></div><div><span>Box width</span><span>150 to 500 mm</span></div><div><span>Power</span><span>230 V, 0.4 kW</span></div></div><div class="ft"><div class="pr">&#8377;1.85 L<small>or &#8377;6,900 / month rent</small></div><button class="ad" data-p="Carton sealer">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
 <div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/39839941/pexels-photo-39839941.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Warehouse worker sealing a labelled cardboard carton with tape" loading="lazy"><span class="no">M-02</span></div><div class="bd"><h3>Semi-auto strapping machine</h3><p>Table-top strapper for cartons, bundles and corrugated stacks.</p><div class="spec"><div><span>Cycle</span><span>1.5 sec / strap</span></div><div><span>Strap</span><span>PP 9 to 15 mm</span></div><div><span>Heat-up</span><span>under 60 sec</span></div></div><div class="ft"><div class="pr">&#8377;42,500<small>or &#8377;1,900 / month rent</small></div><button class="ad" data-p="Strapping machine">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
 <div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/5775099/pexels-photo-5775099.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Long warehouse aisle with organised stacks of cartons" loading="lazy"><span class="no">M-03</span></div><div class="bd"><h3>Pallet stretch wrapper</h3><p>Turntable wrapper with power pre-stretch that cuts film use by a third.</p><div class="spec"><div><span>Load</span><span>up to 2,000 kg</span></div><div><span>Height</span><span>2,400 mm</span></div><div><span>Pre-stretch</span><span>250%</span></div></div><div class="ft"><div class="pr">&#8377;4.6 L<small>or &#8377;15,500 / month rent</small></div><button class="ad" data-p="Pallet wrapper">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
-<div class="pc"><div class="icn"><svg viewBox="0 0 64 64" class="ic"><rect x="6" y="22" width="52" height="22" rx="2"/><path d="M6 50h52M14 44v6M50 44v6M20 22v-6h24v6M22 33h20"/></svg><span class="no">M-04</span></div><div class="bd"><h3>Shrink tunnel &amp; L-sealer</h3><p>Compact combo for bottles, boxes and multipacks.</p><div class="spec"><div><span>Output</span><span>8 to 12 packs/min</span></div><div><span>Tunnel</span><span>450 x 250 mm</span></div><div><span>Power</span><span>415 V, 9 kW</span></div></div><div class="ft"><div class="pr">&#8377;2.9 L<small>or &#8377;9,800 / month rent</small></div><button class="ad" data-p="Shrink tunnel">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
-<div class="pc"><div class="icn"><svg viewBox="0 0 64 64" class="ic"><circle cx="22" cy="32" r="12"/><circle cx="22" cy="32" r="4"/><path d="M34 32h22M44 24v16"/></svg><span class="no">M-05</span></div><div class="bd"><h3>Air-pillow machine</h3><p>On-demand void fill for e-commerce packing benches.</p><div class="spec"><div><span>Output</span><span>15 m/min</span></div><div><span>Footprint</span><span>Desktop</span></div><div><span>Film</span><span>HDPE, recyclable</span></div></div><div class="ft"><div class="pr">&#8377;68,000<small>free with film contract</small></div><button class="ad" data-p="Air-pillow machine">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
-<div class="pc"><div class="icn"><svg viewBox="0 0 64 64" class="ic"><path d="M36 10 44 18 26 36l-8-8z"/><path d="M18 28 8 54l26-10M40 30l8 8M48 14l6-6"/></svg><span class="no">M-06</span></div><div class="bd"><h3>Spares &amp; AMC</h3><p>Heaters, cutters, belts and annual contracts for any brand.</p><div class="spec"><div><span>Brands</span><span>All major makes</span></div><div><span>Visits</span><span>4 per year</span></div><div><span>Spares</span><span>Stocked locally</span></div></div><div class="ft"><div class="pr">from &#8377;6,500<small>per machine per year</small></div><button class="ad" data-p="AMC">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/36423819/pexels-photo-36423819.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Warehouse interior with a shrink film machine" loading="lazy"><span class="no">M-04</span></div><div class="bd"><h3>Shrink tunnel &amp; L-sealer</h3><p>Compact combo for bottles, boxes and multipacks.</p><div class="spec"><div><span>Output</span><span>8 to 12 packs/min</span></div><div><span>Tunnel</span><span>450 x 250 mm</span></div><div><span>Power</span><span>415 V, 9 kW</span></div></div><div class="ft"><div class="pr">&#8377;2.9 L<small>or &#8377;9,800 / month rent</small></div><button class="ad" data-p="Shrink tunnel">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/4820843/pexels-photo-4820843.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Operator running a packaging machine in a modern workspace" loading="lazy"><span class="no">M-05</span></div><div class="bd"><h3>Air-pillow machine</h3><p>On-demand void fill for e-commerce packing benches.</p><div class="spec"><div><span>Output</span><span>15 m/min</span></div><div><span>Footprint</span><span>Desktop</span></div><div><span>Film</span><span>HDPE, recyclable</span></div></div><div class="ft"><div class="pr">&#8377;68,000<small>free with film contract</small></div><button class="ad" data-p="Air-pillow machine">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
+<div class="pc"><div class="ph"><img src="https://images.pexels.com/photos/34054471/pexels-photo-34054471.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Technician crouching to repair industrial machinery" loading="lazy"><span class="no">M-06</span></div><div class="bd"><h3>Spares &amp; AMC</h3><p>Heaters, cutters, belts and annual contracts for any brand.</p><div class="spec"><div><span>Brands</span><span>All major makes</span></div><div><span>Visits</span><span>4 per year</span></div><div><span>Spares</span><span>Stocked locally</span></div></div><div class="ft"><div class="pr">from &#8377;6,500<small>per machine per year</small></div><button class="ad" data-p="AMC">Add to RFQ <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button></div></div></div>
 </div>
 </div>
 </section>
@@ -372,7 +409,7 @@ footer ul a:hover{color:var(--c10)}
 
 <section id="quality">
 <div class="wrap qg">
-<div class="qimg rv"><img src="https://images.pexels.com/photos/18920790/pexels-photo-18920790.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Busy industrial factory floor in Ahmedabad, India" loading="lazy">
+<div class="qimg wipe"><img src="https://images.pexels.com/photos/18920790/pexels-photo-18920790.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Busy industrial factory floor in Ahmedabad, India" loading="lazy">
 <div class="coa"><b>Batch report #MP-24117</b><div><span>Bursting strength</span><span class="ok">14.2 kg/cm² ✓</span></div><div><span>Box compression</span><span class="ok">412 kgf ✓</span></div><div><span>Edge crush</span><span class="ok">7.1 kN/m ✓</span></div><div><span>Moisture</span><span class="ok">7.8% ✓</span></div></div></div>
 <div>
 <div class="lbl rv">03 / Quality</div>
@@ -388,9 +425,24 @@ footer ul a:hover{color:var(--c10)}
 </div>
 </section>
 
+<section class="band" aria-label="Delivery fleet">
+<img data-par="90" src="https://images.pexels.com/photos/27490857/pexels-photo-27490857.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Loader transferring materials onto a truck inside a large warehouse" loading="lazy">
+<div class="wrap">
+<div class="lbl rv">Logistics</div>
+<h2 class="rv d1">Our own trucks. <span>Your dock, on schedule.</span></h2>
+<div class="bst">
+<div class="rv d1"><b data-c="14">14</b><span>Delivery trucks</span></div>
+<div class="rv d2"><b data-c="4">4</b><span>Stocking warehouses</span></div>
+<div class="rv d3"><b data-c="62" data-s="k">62k</b><span>Sq ft under roof</span></div>
+<div class="rv d3"><b data-c="2" data-s=" pm">2 pm</b><span>Same-day cut-off</span></div>
+</div>
+</div>
+</section>
+
 <section class="svc" id="service">
 <div class="wrap">
 <div class="sh"><div class="rv"><div class="lbl">04 / Machine service</div><h2>A stopped line costs more than the machine. <span>So we come fast.</span></h2></div><p class="rv d1">Our own service engineers, not a third-party dealer. Response times are written into every AMC, with penalties on us if we miss them.</p></div>
+<div class="sph wipe"><img data-par="40" src="https://images.pexels.com/photos/33118659/pexels-photo-33118659.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Technician repairing machine parts in a busy workshop" loading="lazy"><span class="mono">Ahmedabad service centre · 11 engineers on call</span></div>
 <div class="sl">
 <div class="slc hot rv"><span class="mono">Ahmedabad &amp; Sanand</span><b data-c="4">4<small>hours</small></b><h3>On-site response</h3><p>Engineer at your plant within 4 working hours of the call.</p></div>
 <div class="slc rv d1"><span class="mono">Rest of Gujarat</span><b data-c="24">24<small>hours</small></b><h3>Next-day visit</h3><p>Covered from our Vadodara, Rajkot and Vapi service points.</p></div>
@@ -419,7 +471,7 @@ footer ul a:hover{color:var(--c10)}
 <section class="pt0">
 <div class="wrap">
 <div class="case rv">
-<div class="img"><img src="https://images.pexels.com/photos/39351270/pexels-photo-39351270.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Industrial workers packing goods on a busy factory floor" loading="lazy"></div>
+<div class="img wipe"><img data-par="40" src="https://images.pexels.com/photos/39351270/pexels-photo-39351270.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Industrial workers packing goods on a busy factory floor" loading="lazy"></div>
 <div class="tx">
 <div class="lbl">Case study · Auto components, Sanand</div>
 <h3>An auto parts maker was hand-wrapping 140 pallets a day and losing cartons in transit.</h3>
@@ -520,6 +572,17 @@ var mn=$('#mnav'),bg=$('#burg');bg.onclick=function(){var o=mn.classList.toggle(
 function count(b){var to=+b.dataset.c,d=+(b.dataset.d||0),s=b.dataset.s||'',sm=b.querySelector('small'),t0=null;if(reduce||!to)return;
 function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1),v=to*(1-Math.pow(1-p,3));var txt=d?v.toFixed(d):(to>=1000&&to<2100&&!s?Math.round(v):Math.round(v).toLocaleString('en-IN'));if(sm){b.firstChild.nodeValue=txt}else b.textContent=txt+s;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');(e.target.matches('[data-c]')?[e.target]:Array.prototype.slice.call(e.target.querySelectorAll('[data-c]'))).forEach(count);io.unobserve(e.target)})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});$$('.rv').forEach(function(e){io.observe(e)})}else $$('.rv').forEach(function(e){e.classList.add('in')});
+
+
+/* hero words + motion */
+var h1=$('#h1');(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}var o=document.createElement('span'),i=document.createElement('span');o.className='hw';i.textContent=t;o.appendChild(i);f.appendChild(o)});n.replaceChild(f,c)}else walk(c)})})(h1);
+$$('#h1 .hw>span').forEach(function(w,i){w.style.transitionDelay=(.1+i*.07)+'s'});
+requestAnimationFrame(function(){requestAnimationFrame(function(){h1.classList.add('ld')})});
+if('IntersectionObserver' in window){var wo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var c=e.target.querySelectorAll('[data-c]');Array.prototype.forEach.call(c,count);wo.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -12% 0px'});$$('.wipe').forEach(function(e){wo.observe(e)})}else $$('.wipe').forEach(function(e){e.classList.add('in')});
+var prog=$('#prog'),par=$$('[data-par]'),tk=false;
+function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+if(!reduce)par.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform='translateY('+(p*-(+el.dataset.par))+'px)'});tk=false}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 /* catalogue tabs */
 $$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});$('#pc').classList.toggle('on',b.dataset.t==='c');$('#pm').classList.toggle('on',b.dataset.t==='m')}});
