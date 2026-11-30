@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facilis | Integrated Facility Management, Gurugram &amp; Delhi NCR</title>
+<meta name="description" content="Housekeeping, facade cleaning, hygiene and pest control, security and front office for offices, hospitals, hotels and housing societies across Delhi NCR. Compliant staff, live dashboards, 30-day mobilisation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},4000);</script>
+<style>
+:root{--c60:#F4F1EA;--c30:#13343B;--c30l:#1D4650;--c10:#C8E45A;--c10h:#B5D140;--sand:#EAE5DA;--line:#DAD3C4;--card:#FBFAF6;--ink:#13262B;--mut:#5C6A6D;--r:20px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--c60);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Sora',sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.04}
+h2{font-size:clamp(2.1rem,4.3vw,3.5rem)}
+.hl{background:linear-gradient(transparent 62%,var(--c10) 62%,var(--c10) 92%,transparent 92%);padding:0 .08em}
+.wrap{max-width:1300px;margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+.pt0{padding-top:0}
+.eb{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.eb i{width:8px;height:8px;border-radius:50%;background:var(--c10);box-shadow:0 0 0 4px rgba(200,228,90,.25)}
+.sh{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:54px}
+.sh p{color:var(--mut);font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-family:inherit;font-weight:600;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.btn svg{width:18px;height:18px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-l{background:var(--c10);color:var(--ink)}.btn-l:hover{background:var(--c10h)}
+.btn-d{background:var(--c30);color:#fff}.btn-d:hover{background:var(--ink)}
+.btn-o{border-color:var(--c30);color:var(--c30)}.btn-o:hover{background:var(--c30);color:#fff}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s!important}.d2{transition-delay:.2s!important}.d3{transition-delay:.3s!important}
+
+/* NAV */
+.top{background:var(--c30);color:#C9D7D9;font-size:.82rem}
+.top .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:9px;padding-bottom:9px}
+.top b{color:var(--c10);font-weight:600}
+nav{position:sticky;top:0;z-index:60;background:rgba(244,241,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.sc{border-color:var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Sora';font-weight:700;font-size:1.35rem;letter-spacing:-.04em}
+.logo svg{width:38px;height:38px}
+.logo small{display:block;font-family:'DM Sans';font-weight:500;font-size:.64rem;letter-spacing:.08em;color:var(--mut);margin-top:-2px}
+.nl{display:flex;gap:28px;font-weight:500;font-size:.94rem}
+.nl a{color:var(--mut);transition:color .2s}.nl a:hover{color:var(--ink)}
+.nr{display:flex;gap:10px;align-items:center}
+.nr .btn{padding:11px 20px}
+.burg{display:none;background:var(--c30);color:#fff;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;place-items:center}
+.burg svg{width:20px;height:20px}
+.mnav{display:none}
+
+/* HERO */
+.hero{padding:56px 0 40px}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.7rem)}
+.hero .sub{font-size:1.12rem;color:var(--mut);margin:22px 0 32px;max-width:540px}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:.9rem;color:var(--mut)}
+.trust .st{display:flex;gap:2px;color:#E2A72E}
+.trust .st svg{width:16px;height:16px;fill:currentColor}
+.trust b{color:var(--ink)}
+.hv{position:relative;height:600px}
+.hv .p1{position:absolute;right:0;top:0;width:82%;height:84%;border-radius:28px;overflow:hidden}
+.hv .p2{position:absolute;right:-16px;bottom:0;width:38%;height:38%;border-radius:22px;overflow:hidden;border:8px solid var(--c60)}
+.hv img{width:100%;height:100%;object-fit:cover}
+.ops{position:absolute;left:0;bottom:40px;width:330px;background:var(--card);border-radius:22px;padding:20px;box-shadow:0 30px 60px -28px rgba(19,38,43,.45);z-index:2}
+.ops .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ops .hd b{font-family:'Sora';font-size:.92rem}
+.live{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:#2E8A4F;background:#E5F4E9;padding:4px 9px;border-radius:999px}
+.live i{width:7px;height:7px;border-radius:50%;background:#2EA05A;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kg div{background:var(--c60);border-radius:14px;padding:12px}
+.kg b{font-family:'Sora';font-size:1.4rem;display:block;line-height:1.1}
+.kg span{font-size:.72rem;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px;margin:14px 0 12px}
+.bars i{flex:1;background:var(--c30);border-radius:4px 4px 0 0;height:10%;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.bars i:last-child{background:var(--c10)}
+.tick{height:22px;overflow:hidden;font-size:.78rem;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;box-sizing:content-box}
+.tick div{display:flex;gap:8px;align-items:center;height:22px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tick svg{width:14px;height:14px;color:#2EA05A;flex-shrink:0}
+
+/* MARQUEE */
+.mq{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.mq .wrap{display:flex;align-items:center;gap:40px}
+.mq small{white-space:nowrap;font-size:.8rem;color:var(--mut)}
+.mqv{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-in{display:flex;gap:60px;width:max-content;animation:mq 42s linear infinite;font-family:'Sora';font-weight:600;font-size:1.15rem;color:#8C9799;letter-spacing:-.02em}
+.mq-in span{white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SERVICES TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs button{border:1.5px solid var(--line);background:var(--card);padding:11px 18px;border-radius:999px;font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--mut);transition:.25s;display:flex;gap:8px;align-items:center}
+.tabs button svg{width:18px;height:18px}
+.tabs button:hover{border-color:var(--c30);color:var(--ink)}
+.tabs button.on{background:var(--c30);border-color:var(--c30);color:#fff}
+.panel{display:grid;grid-template-columns:1.05fr .95fr;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:480px}
+.panel .ph{position:relative;overflow:hidden}
+.panel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.panel .ph .sla{position:absolute;left:20px;bottom:20px;background:var(--c10);color:var(--ink);border-radius:16px;padding:14px 18px}
+.panel .ph .sla b{font-family:'Sora';font-size:1.5rem;display:block;line-height:1}
+.panel .ph .sla span{font-size:.78rem;font-weight:600}
+.panel .tx{padding:44px;display:flex;flex-direction:column}
+.panel .tx>*{transition:opacity .35s,transform .45s}
+.panel.sw .tx>*,.panel.sw .ph img{opacity:0;transform:translateY(12px)}
+.panel h3{font-size:2rem}
+.panel .ds{color:var(--mut);margin:12px 0 22px}
+.panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-bottom:28px}
+.panel li{display:flex;gap:10px;font-size:.93rem}
+.panel li svg{width:20px;height:20px;flex-shrink:0;color:var(--c30);background:var(--c10);border-radius:50%;padding:3px}
+.panel .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.panel .ft small{color:var(--mut);font-size:.84rem}
+.panel .ft b{font-family:'Sora';color:var(--ink)}
+
+/* INDUSTRIES accordion */
+.ind{background:var(--c30);color:#fff}
+.ind .eb{color:#9FB6BA}
+.ind .sh p{color:#B9CACD}
+.ind h2 .hl{color:var(--ink)}
+.acc{display:flex;gap:12px;height:520px}
+.ac{flex:1;position:relative;border-radius:24px;overflow:hidden;cursor:pointer;transition:flex .7s cubic-bezier(.2,.7,.2,1);min-width:0}
+.ac.on{flex:4}
+.ac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.ac.on img{transform:scale(1.04)}
+.ac::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,35,.1),rgba(10,30,35,.85))}
+.ac .lb{position:absolute;left:0;right:0;bottom:0;padding:24px;z-index:2}
+.ac h3{font-size:1.25rem;white-space:nowrap}
+.ac .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s .15s}
+.ac.on .more{max-height:200px;opacity:1}
+.ac .more p{color:#D3DFE1;font-size:.94rem;margin:10px 0 14px;max-width:460px}
+.ac .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ac .chips span{font-size:.76rem;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
+.ac .vt{position:absolute;top:22px;left:22px;z-index:2;font-family:'Sora';font-size:.8rem;background:var(--c10);color:var(--ink);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+
+/* CALCULATOR */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card)}
+.cf{padding:40px}
+.cf .row{margin-bottom:26px}
+.cf label,.cf .lb{display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px;font-size:.95rem}
+.cf output{font-family:'Sora';color:var(--c30)}
+.cf input[type=range]{width:100%;accent-color:var(--c30)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--c60);padding:9px 14px;border-radius:999px;font-family:inherit;font-size:.86rem;font-weight:500;cursor:pointer;color:var(--ink);transition:.2s}
+.seg button.on{background:var(--c30);color:#fff;border-color:var(--c30)}
+.cr{background:var(--c30);color:#fff;padding:40px;display:flex;flex-direction:column}
+.cr .lbx{font-size:.8rem;color:#9FB6BA;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.cr .big{font-family:'Sora';font-size:clamp(2.6rem,5vw,3.8rem);font-weight:600;letter-spacing:-.04em;line-height:1;margin:10px 0 4px;color:var(--c10)}
+.cr .sm{color:#B9CACD;font-size:.9rem}
+.team{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 6px;min-height:34px}
+.team i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;animation:pop .35s cubic-bezier(.2,.7,.2,1.4) both}
+.team i svg{width:15px;height:15px;color:#fff}
+.team i.sup{background:var(--c10)}.team i.sup svg{color:var(--ink)}
+@keyframes pop{from{transform:scale(0)}}
+.cr dl{margin:16px 0 26px;border-top:1px solid rgba(255,255,255,.14)}
+.cr dl div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem}
+.cr dd{font-weight:600}
+.cr .btn{margin-top:auto;align-self:flex-start}
+
+/* TECH */
+.tech{background:var(--sand)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tc{background:var(--card);border-radius:24px;padding:30px;border:1px solid var(--line);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.tc:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(19,38,43,.35)}
+.tc h3{font-size:1.3rem;margin:22px 0 8px}
+.tc p{color:var(--mut);font-size:.93rem}
+.mock{background:var(--c60);border-radius:18px;padding:18px;height:200px;position:relative;overflow:hidden}
+.qr{display:flex;gap:14px;align-items:center}
+.qr .code{width:74px;height:74px;background:conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/18px 18px;border:6px solid #fff;outline:2px solid var(--ink);border-radius:6px}
+.qr p{font-size:.82rem;color:var(--ink);font-weight:600}
+.faces{display:flex;gap:8px;margin-top:18px}
+.faces span{flex:1;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:600;color:var(--mut);transition:.3s}
+.faces span.on{background:var(--c10);color:var(--ink);transform:translateY(-4px)}
+.mock .row2{display:flex;justify-content:space-between;font-size:.8rem;padding:9px 0;border-bottom:1px solid var(--line)}
+.mock .row2 b{font-family:'Sora';font-size:.85rem}
+.mock .ok{color:#2E8A4F}
+.mbars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+.mbars i{flex:1;border-radius:6px 6px 0 0;background:var(--c30);height:8%;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.mbars i:nth-child(even){background:var(--c10)}
+.mlab{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mut);margin-top:6px}
+
+/* COMPLIANCE */
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cg div{background:var(--card);padding:28px 24px;transition:background .3s}
+.cg div:hover{background:#fff}
+.cg svg{width:30px;height:30px;color:var(--c30);margin-bottom:14px}
+.cg b{display:block;font-family:'Sora';font-size:1.02rem;margin-bottom:4px}
+.cg span{font-size:.86rem;color:var(--mut)}
+
+/* MOBILISATION */
+.mob{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:20px}
+.mob::before{content:'';position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
+.mob .fill{position:absolute;left:0;top:22px;height:2px;background:var(--c30);width:0;transition:width 2.4s cubic-bezier(.6,0,.2,1)}
+.mob.in .fill{width:100%}
+.ms{position:relative;padding-top:60px}
+.ms .dot{position:absolute;top:10px;left:0;width:26px;height:26px;border-radius:50%;background:var(--c60);border:2px solid var(--c30);transition:background .4s}
+.mob.in .ms .dot{background:var(--c10)}
+.mob.in .ms:nth-child(3) .dot{transition-delay:.6s}.mob.in .ms:nth-child(4) .dot{transition-delay:1.2s}.mob.in .ms:nth-child(5) .dot{transition-delay:1.8s}
+.ms small{font-size:.78rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.ms h3{font-size:1.25rem;margin:6px 0 8px}
+.ms p{color:var(--mut);font-size:.92rem}
+
+/* BAND + CASE */
+.band{position:relative;height:70vh;min-height:440px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:0}
+.band>img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+.band::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,35,.2),rgba(10,30,35,.88));z-index:1}
+.band .wrap{position:relative;z-index:2;width:100%;padding-bottom:60px}
+.band blockquote{font-family:'Sora';font-size:clamp(1.6rem,3vw,2.5rem);letter-spacing:-.03em;line-height:1.2;max-width:900px}
+.band cite{display:block;font-style:normal;margin-top:18px;color:#C9D7D9;font-size:.95rem}
+.band .nums{display:flex;gap:50px;margin-top:34px;flex-wrap:wrap}
+.band .nums b{font-family:'Sora';font-size:2.4rem;color:var(--c10);display:block;line-height:1;letter-spacing:-.04em}
+.band .nums span{font-size:.84rem;color:#C9D7D9}
+
+/* FAQ */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:10px;transition:border-color .3s}
+details[open]{border-color:var(--c30)}
+summary{list-style:none;cursor:pointer;font-family:'Sora';font-weight:600;font-size:1.05rem;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--c10) linear-gradient(var(--ink),var(--ink)) center/10px 2px no-repeat;transition:transform .3s}
+details:not([open]) summary::after{background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:10px 2px,2px 10px;background-position:center;background-repeat:no-repeat}
+details p{color:var(--mut);margin-top:10px;font-size:.95rem}
+
+/* RFP */
+.rfp{background:var(--c30);color:#fff;border-radius:34px;padding:64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.rfp .eb{color:#9FB6BA}
+.rfp h2 .hl{color:var(--ink)}
+.rfp .lead{color:#B9CACD;margin-top:18px}
+.rc{margin-top:30px;display:grid;gap:12px}
+.rc a,.rc div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);padding:14px 18px;border-radius:16px;font-size:.95rem;transition:background .2s}
+.rc a:hover{background:rgba(255,255,255,.14)}
+.rc svg{width:20px;height:20px;color:var(--c10);flex-shrink:0}
+form{background:var(--c60);color:var(--ink);border-radius:24px;padding:32px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:.8rem;font-weight:600;color:var(--mut);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-family:inherit;font-size:.95rem;color:var(--ink);transition:border-color .2s}
+.f textarea{min-height:76px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--c30)}
+.f.err input{border-color:#C0392B}
+form .btn{width:100%;justify-content:center}
+form .nt{font-size:.78rem;color:var(--mut);text-align:center;margin-top:10px}
+
+footer{padding:70px 0 30px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
+footer h4{font-family:'Sora';font-size:.95rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.93rem;color:var(--mut)}
+footer a:hover{color:var(--ink)}
+.fdesc{color:var(--mut);font-size:.93rem;margin-top:14px;max-width:320px}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:50px;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.wa{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:70;box-shadow:0 10px 26px rgba(0,0,0,.2);transition:transform .3s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+@media(max-width:1100px){.nl{display:none}.burg{display:grid}.nr .btn{display:none}
+.mnav{position:fixed;top:76px;left:0;right:0;background:var(--c60);border-bottom:1px solid var(--line);z-index:59;flex-direction:column;padding:20px 28px;gap:14px;font-weight:600}
+.mnav.on{display:flex}.cg{grid-template-columns:1fr 1fr}.tg{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hg,.sh,.panel,.calc,.fq,.rfp{grid-template-columns:1fr;gap:36px}.sh{gap:14px}.hv{height:520px}.panel .ph{min-height:280px}.panel .tx,.cf,.cr{padding:28px}
+.acc{flex-direction:column;height:auto}.ac{flex:none;height:90px}.ac.on{flex:none;height:380px}
+.mob{grid-template-columns:1fr 1fr;row-gap:10px}.mob::before,.mob .fill{display:none}.ms{padding-top:44px}
+.rfp{padding:36px 22px}.fg{grid-template-columns:1fr 1fr}section{padding:80px 0}.top .hide{display:none}}
+@media(max-width:560px){.wrap{padding:0 18px}.hv{height:460px}.hv .p1{width:100%;height:70%}.hv .p2{display:none}.ops{width:auto;right:12px;left:12px;bottom:0}.panel ul,.fr,.tg,.cg,.mob{grid-template-columns:1fr}.mq small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.mq-in,.live i{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span>Now managing <b>4.2 million sq ft</b> across Delhi NCR</span><span class="hide">24x7 helpdesk · +91 98110 47215</span></div></div>
+<nav id="nav">
+<div class="wrap nv">
+<a href="#top" class="logo" aria-label="Facilis home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#13343B"/><path d="M20 46V18h24M20 32h18" fill="none" stroke="#F4F1EA" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="44" r="6" fill="#C8E45A"/></svg><div>Facilis<small>INTEGRATED FACILITY SERVICES</small></div></a>
+<div class="nl"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#estimate">Cost estimator</a><a href="#tech">Technology</a><a href="#faq">FAQ</a></div>
+<div class="nr"><a href="#rfp" class="btn btn-d">Request a site survey <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="burg" id="burg" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button></div>
+</div>
+</nav>
+<div class="mnav" id="mnav"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#estimate">Cost estimator</a><a href="#tech">Technology</a><a href="#faq">FAQ</a><a href="#rfp">Request a site survey</a></div>
+
+<header class="hero" id="top">
+<div class="wrap hg">
+<div>
+<div class="eb rv"><i></i>Facility management · Delhi NCR</div>
+<h1 class="rv d1">Clean, safe buildings. <span class="hl">Zero</span> follow-up calls.</h1>
+<p class="sub rv d2">Housekeeping, facade care, hygiene, pest control and security for offices, hospitals, hotels and housing societies. One contract, compliant staff and a live dashboard that shows you every task.</p>
+<div class="hb rv d2"><a href="#rfp" class="btn btn-l">Request a free site survey <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="#estimate" class="btn btn-o">Estimate monthly cost</a></div>
+<div class="trust rv d3"><div class="st"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span><b>96% contract renewal</b> across 180+ sites</span></div>
+</div>
+<div class="hv rv d1">
+<div class="p1"><img src="https://images.pexels.com/photos/34516670/pexels-photo-34516670.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Janitorial staff member pushing a cleaning cart through a spacious indoor hallway" fetchpriority="high"></div>
+<div class="p2"><img src="https://images.pexels.com/photos/34668154/pexels-photo-34668154.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Two workers cleaning windows on a glass building facade from a suspended platform"></div>
+<div class="ops" aria-label="Sample live operations dashboard">
+<div class="hd"><b>Today, all sites</b><span class="live"><i></i>LIVE</span></div>
+<div class="kg"><div><b id="k1">0</b><span>Staff on duty</span></div><div><b id="k2">0%</b><span>SLA met</span></div><div><b id="k3">0</b><span>Tasks closed</span></div><div><b id="k4">0</b><span>Open tickets</span></div></div>
+<div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tick" id="tick"></div>
+</div>
+</div>
+</div>
+</header>
+
+<div class="mq"><div class="wrap"><small>Trusted at</small><div class="mqv"><div class="mq-in" aria-hidden="true"><span>Cyber City offices</span><span>Golf Course Road towers</span><span>Medanta-area clinics</span><span>Aerocity hotels</span><span>Noida Sector 62 IT parks</span><span>DLF Phase 5 societies</span><span>Manesar plants</span><span>Cyber City offices</span><span>Golf Course Road towers</span><span>Medanta-area clinics</span><span>Aerocity hotels</span><span>Noida Sector 62 IT parks</span><span>DLF Phase 5 societies</span><span>Manesar plants</span></div></div></div></div>
+
+<section id="services">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="eb"><i></i>Services</div><h2>Every soft service. <span class="hl">One</span> accountable team.</h2></div><p class="rv d1">Pick a service to see what's included and the response time we commit to in the contract.</p></div>
+<div class="tabs rv" role="tablist" id="tabs">
+<button class="on" data-i="0"><svg viewBox="0 0 24 24" class="ic"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg>Housekeeping</button>
+<button data-i="1"><svg viewBox="0 0 24 24" class="ic"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M4 8h16M4 14h16M12 2v20"/></svg>Facade &amp; high-rise</button>
+<button data-i="2"><svg viewBox="0 0 24 24" class="ic"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Hygiene &amp; pest control</button>
+<button data-i="3"><svg viewBox="0 0 24 24" class="ic"><path d="M8 2v4M16 2v4M3 10h18M12 14v4M10 16h4"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>Healthcare cleaning</button>
+<button data-i="4"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>Security &amp; front office</button>
+<button data-i="5"><svg viewBox="0 0 24 24" class="ic"><path d="M2 20h20M4 20V10h16v10M8 10V6a4 4 0 0 1 8 0v4"/></svg>Hospitality</button>
+</div>
+<div class="panel rv" id="panel">
+<div class="ph"><img id="pimg" src="https://images.pexels.com/photos/38767972/pexels-photo-38767972.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Housekeeping staff member in uniform cleaning an office" loading="lazy"><div class="sla"><b id="psla">30 min</b><span id="pslal">Spill and washroom response</span></div></div>
+<div class="tx">
+<h3 id="pt">Office &amp; common-area housekeeping</h3>
+<p class="ds" id="pd">Trained, uniformed teams on fixed shifts with a supervisor on every floor cluster. Washrooms checked every hour and logged by QR.</p>
+<ul id="pl"></ul>
+<div class="ft"><small>Starting from <b id="pp">&#8377;19,500</b> per staff per month, all statutory costs included</small><a href="#rfp" class="btn btn-d" data-svc>Get a quote <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ind" id="industries">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="eb"><i></i>Industries</div><h2>Built for how <span class="hl">your</span> building works.</h2></div><p class="rv d1">A hospital ward and a co-working floor need different chemicals, shifts and checklists. Tap an industry.</p></div>
+<div class="acc rv" id="acc">
+<div class="ac on" tabindex="0"><span class="vt">01</span><img src="https://images.pexels.com/photos/36631701/pexels-photo-36631701.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Bright open-plan office with cubicles and plants" loading="lazy"><div class="lb"><h3>Corporate offices</h3><div class="more"><p>Day and night shifts timed around your team, pantry and meeting-room resets, and desk sanitisation without disturbing work.</p><div class="chips"><span>Pantry staff</span><span>Meeting-room resets</span><span>Night deep clean</span></div></div></div></div>
+<div class="ac" tabindex="0"><span class="vt">02</span><img src="https://images.pexels.com/photos/12081340/pexels-photo-12081340.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Clean modern hospital room with an adjustable bed" loading="lazy"><div class="lb"><h3>Hospitals &amp; clinics</h3><div class="more"><p>NABH-aligned infection control, colour-coded mops, biomedical waste segregation and terminal cleaning of OTs and ICUs.</p><div class="chips"><span>NABH protocols</span><span>Terminal cleaning</span><span>BMW handling</span></div></div></div></div>
+<div class="ac" tabindex="0"><span class="vt">03</span><img src="https://images.pexels.com/photos/6466234/pexels-photo-6466234.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Hotel housekeeper stacking fresh towels in a luxurious room" loading="lazy"><div class="lb"><h3>Hotels &amp; serviced stays</h3><div class="more"><p>Room attendants, public-area teams and linen management trained to hotel standards, with occupancy-linked staffing.</p><div class="chips"><span>Room attendants</span><span>Linen control</span><span>Flexible staffing</span></div></div></div></div>
+<div class="ac" tabindex="0"><span class="vt">04</span><img src="https://images.pexels.com/photos/36392046/pexels-photo-36392046.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="High-rise residential apartment towers in an Indian city" loading="lazy"><div class="lb"><h3>Housing societies</h3><div class="more"><p>Common-area cleaning, garbage segregation, security, water-tank cleaning and quarterly pest control under one RWA contract.</p><div class="chips"><span>RWA contracts</span><span>Tank cleaning</span><span>Garbage segregation</span></div></div></div></div>
+<div class="ac" tabindex="0"><span class="vt">05</span><img src="https://images.pexels.com/photos/11765539/pexels-photo-11765539.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Workers operating machinery in an industrial factory" loading="lazy"><div class="lb"><h3>Plants &amp; warehouses</h3><div class="more"><p>Shop-floor and canteen cleaning, scrubber-drier operators, and safety-trained crews for Manesar and Bawal plants.</p><div class="chips"><span>Scrubber-driers</span><span>Canteen hygiene</span><span>Safety trained</span></div></div></div></div>
+</div>
+</div>
+</section>
+
+<section id="estimate">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="eb"><i></i>Cost estimator</div><h2>How many staff <span class="hl">do you</span> really need?</h2></div><p class="rv d1">Most buildings are either under-staffed and dirty, or over-staffed and expensive. Our staffing norms come from 180+ live sites.</p></div>
+<div class="calc rv">
+<div class="cf">
+<div class="row"><label for="ar">Carpet area <output id="arv">60,000 sq ft</output></label><input type="range" id="ar" min="5000" max="500000" step="5000" value="60000"></div>
+<div class="row"><span class="lb">Building type</span><div class="seg" data-g="type"><button class="on" data-v="8000">Office</button><button data-v="2600">Hospital</button><button data-v="5000">Hotel</button><button data-v="12000">Society</button><button data-v="10000">Plant</button></div></div>
+<div class="row"><span class="lb">Shifts per day</span><div class="seg" data-g="shift"><button class="on" data-v="1">1 shift</button><button data-v="2">2 shifts</button><button data-v="3">24x7</button></div></div>
+<div class="row"><span class="lb">Add security guards</span><div class="seg" data-g="sec"><button class="on" data-v="0">None</button><button data-v="2">2 posts</button><button data-v="4">4 posts</button></div></div>
+</div>
+<div class="cr" aria-live="polite">
+<span class="lbx">Estimated monthly cost</span>
+<div class="big" id="tot">&#8377;1.6 L</div>
+<span class="sm" id="tsm">Includes PF, ESI, bonus, uniforms and consumables</span>
+<div class="team" id="team" aria-hidden="true"></div>
+<dl>
+<div><dt>Housekeeping staff</dt><dd id="d1">8</dd></div>
+<div><dt>Supervisors</dt><dd id="d2">1</dd></div>
+<div><dt>Security guards</dt><dd id="d3">0</dd></div>
+<div><dt>Consumables &amp; machines</dt><dd id="d4">&#8377;72,000</dd></div>
+</dl>
+<a href="#rfp" class="btn btn-l" id="ebtn">Lock this estimate after a site survey <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="tech" id="tech">
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="eb"><i></i>Technology</div><h2>You see the work. <span class="hl">Not</span> just the invoice.</h2></div><p class="rv d1">The biggest complaint about facility vendors is that nobody can prove the work was done. We log it all.</p></div>
+<div class="tg">
+<div class="tc rv"><div class="mock"><div class="qr"><div class="code" aria-hidden="true"></div><p>Scan to rate this washroom<br><span class="ok">Last cleaned 10:42 am</span></p></div><div class="faces" id="faces" aria-hidden="true"><span>Poor</span><span>Okay</span><span class="on">Good</span><span>Great</span></div></div><h3>QR feedback in every washroom</h3><p>Occupants rate cleanliness in two taps. A poor rating raises a ticket and alerts the supervisor instantly.</p></div>
+<div class="tc rv d1"><div class="mock"><div class="row2"><span>Ravi K. · Tower A, L4</span><b class="ok">In 08:02</b></div><div class="row2"><span>Sunita D. · Lobby</span><b class="ok">In 07:58</b></div><div class="row2"><span>Imran S. · Pantry</span><b class="ok">In 08:05</b></div><div class="row2"><span>Night relief · Basement</span><b>Out 07:00</b></div><div class="row2"><span>Attendance today</span><b class="ok">42 / 42</b></div></div><h3>Geo-fenced attendance</h3><p>Face and location check-in on site, so you only pay for staff who actually turned up.</p></div>
+<div class="tc rv d2"><div class="mock"><div class="mbars" id="mbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mlab"><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div><h3>Monthly MIS report</h3><p>SLA scores, audit photos, consumable use and complaints closed, sent before the invoice every month.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="eb"><i></i>Compliance</div><h2>Audit-ready, <span class="hl">every</span> month.</h2></div><p class="rv d1">Labour compliance is the risk nobody sees until an inspector does. Every document is in your shared folder.</p></div>
+<div class="cg rv">
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg><b>PF &amp; ESI challans</b><span>Shared monthly with every invoice</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>Police verification</b><span>For 100% of deployed staff</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg><b>ISO 41001 &amp; 9001</b><span>Facility management certified</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M9 3h6v4l4 13H5L9 7z"/><path d="M7 14h10"/></svg><b>Green chemicals</b><span>Dilution-controlled, MSDS on site</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><b>40-hour induction</b><span>Plus monthly refresher training</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><b>Minimum wage +10%</b><span>Lower attrition, steadier teams</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg><b>Relievers in 2 hours</b><span>No vacant posts, ever</span></div>
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><b>&#8377;5 Cr liability cover</b><span>Insurance for your premises</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" aria-label="Client story">
+<img data-par="90" src="https://images.pexels.com/photos/16898979/pexels-photo-16898979.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Two window cleaners on ropes working on a modern skyscraper" loading="lazy">
+<div class="wrap">
+<blockquote class="rv">"We moved 11 office floors and two cafeterias to Facilis in 28 days. Complaints dropped by two-thirds in the first quarter, and for the first time I get proof of work before the invoice."</blockquote>
+<cite class="rv d1">Admin Head, IT services company, Cyber City, Gurugram</cite>
+<div class="nums"><div class="rv d1"><b data-c="68" data-s="%">68%</b><span>Fewer complaints</span></div><div class="rv d2"><b data-c="28">28</b><span>Days to full takeover</span></div><div class="rv d3"><b data-c="12" data-s="%">12%</b><span>Lower monthly cost</span></div></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sh"><div class="rv"><div class="eb"><i></i>Switching vendors</div><h2>Takeover in <span class="hl">30 days,</span> without a messy week.</h2></div><p class="rv d1">We can absorb your existing staff where it makes sense, so the handover is invisible to your occupants.</p></div>
+<div class="mob" id="mob">
+<i class="fill"></i>
+<div class="ms rv"><span class="dot"></span><small>Days 1 to 5</small><h3>Site survey</h3><p>Area mapping, staffing norms, checklists and a fixed quote.</p></div>
+<div class="ms rv d1"><span class="dot"></span><small>Days 6 to 15</small><h3>Hiring &amp; training</h3><p>Recruitment, verification and 40-hour induction for your site.</p></div>
+<div class="ms rv d2"><span class="dot"></span><small>Days 16 to 25</small><h3>Shadow running</h3><p>Our team works alongside the outgoing vendor for a clean handover.</p></div>
+<div class="ms rv d3"><span class="dot"></span><small>Days 26 to 30</small><h3>Go live</h3><p>Dashboards on, QR codes up, first weekly review with your admin team.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="pt0">
+<div class="wrap fq">
+<div><div class="eb rv"><i></i>FAQ</div><h2 class="rv d1">Questions admin teams <span class="hl">ask</span> us.</h2></div>
+<div class="rv">
+<details open><summary>What is the minimum contract size?</summary><p>We take sites from about 5,000 sq ft or 3 staff. Contracts are usually 12 months with a 30-day exit clause after the first quarter.</p></details>
+<details><summary>Is the price fixed for the year?</summary><p>Yes, except for government minimum-wage revisions, which we pass on at actuals with the official notification attached. No other mid-year increases.</p></details>
+<details><summary>What happens if a staff member is absent?</summary><p>A trained reliever reaches your site within 2 hours. If a post stays vacant, it is deducted from the invoice automatically.</p></details>
+<details><summary>Do you provide machines and chemicals?</summary><p>Yes. Scrubber-driers, vacuums, single-disc machines and dilution-controlled green chemicals are included in the monthly fee, with their maintenance.</p></details>
+<details><summary>Can we include pest control and tank cleaning?</summary><p>Yes. Quarterly pest control, half-yearly water tank cleaning and annual facade cleaning can all be added to the same contract and invoice.</p></details>
+</div>
+</div>
+</section>
+
+<section id="rfp" class="pt0">
+<div class="wrap">
+<div class="rfp">
+<div>
+<div class="eb rv"><i></i>Request a site survey</div>
+<h2 class="rv d1">Get a fixed quote in <span class="hl">72 hours.</span></h2>
+<p class="lead rv d2">A facility manager visits your site, maps every area and sends a staffing plan with a fixed monthly price. Free and without obligation.</p>
+<div class="rc rv d2">
+<a href="tel:+919811047215"><svg viewBox="0 0 24 24" class="ic"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 98110 47215 · 24x7 helpdesk</a>
+<a href="mailto:rfp@facilisfm.in"><svg viewBox="0 0 24 24" class="ic"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>rfp@facilisfm.in</a>
+<div><svg viewBox="0 0 24 24" class="ic"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Unit 1204, Tower B, Unitech Cyber Park, Sector 39, Gurugram 122002</div>
+</div>
+</div>
+<form id="rf" class="rv d1" novalidate>
+<div class="fr"><div class="f"><label for="fn">Your name</label><input id="fn" required autocomplete="name"></div><div class="f"><label for="fo">Company / society</label><input id="fo" required autocomplete="organization"></div></div>
+<div class="fr"><div class="f"><label for="fp">Mobile (WhatsApp)</label><input id="fp" type="tel" required autocomplete="tel" placeholder="10-digit mobile"></div><div class="f"><label for="fl">Site location</label><input id="fl" placeholder="e.g. Cyber City, Noida 62"></div></div>
+<div class="fr"><div class="f"><label for="ft">Building type</label><select id="ft"><option>Office</option><option>Hospital / clinic</option><option>Hotel</option><option>Housing society</option><option>Plant / warehouse</option><option>Mall / retail</option></select></div><div class="f"><label for="fa">Area (sq ft)</label><input id="fa" inputmode="numeric" placeholder="e.g. 60,000"></div></div>
+<div class="f"><label for="fs">Services needed</label><input id="fs" placeholder="Housekeeping, security, pest control..."></div>
+<div class="f"><label for="fm">Anything else</label><textarea id="fm" placeholder="Current vendor issues, start date, shifts"></textarea></div>
+<button class="btn btn-d" type="submit">Request survey on WhatsApp <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="nt">Your details go only to our NCR sales team. No spam.</p>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="fg">
+<div><a href="#top" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#13343B"/><path d="M20 46V18h24M20 32h18" fill="none" stroke="#F4F1EA" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="44" r="6" fill="#C8E45A"/></svg><div>Facilis<small>INTEGRATED FACILITY SERVICES</small></div></a><p class="fdesc">Housekeeping, facade, hygiene, security and front-office services for 180+ sites across Delhi NCR since 2012.</p></div>
+<div><h4>Services</h4><ul><li><a href="#services">Housekeeping</a></li><li><a href="#services">Facade cleaning</a></li><li><a href="#services">Pest control</a></li><li><a href="#services">Security</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="#industries">Industries</a></li><li><a href="#tech">Technology</a></li><li><a href="#estimate">Cost estimator</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+919811047215">+91 98110 47215</a></li><li><a href="mailto:rfp@facilisfm.in">rfp@facilisfm.in</a></li><li>Sector 39, Gurugram 122002</li><li>Helpdesk open 24x7</li></ul></div>
+</div>
+<div class="fb"><span>&copy; <span id="yr">2026</span> Facilis Integrated Services Pvt. Ltd. · ISO 41001 · PSARA licensed</span><span>Gurugram · Noida · Delhi · Faridabad</span></div>
+</div>
+</footer>
+
+<a class="wa" href="https://wa.me/919811047215?text=Hi%20Facilis%2C%20I%20would%20like%20a%20site%20survey." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.5-3.4-1.5-5.2 0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg></a>
+
+<script>
+(function(){
+var WA='919811047215',$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')},lakh=function(n){return '₹'+(n/1e5).toFixed(n<1e6?2:1)+' L'};
+var CK='<svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>';
+$('#yr').textContent=new Date().getFullYear();
+function anim(from,to,ms,fn){if(reduce){fn(to);return}var t0=null;(function s(t){if(!t0)t0=t;var p=Math.min((t-t0)/ms,1);fn(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(performance.now())}
+
+/* menu + nav border */
+var mn=$('#mnav'),bg=$('#burg');bg.onclick=function(){var o=mn.classList.toggle('on');bg.setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(function(a){a.onclick=function(){mn.classList.remove('on');bg.setAttribute('aria-expanded','false')}});
+var nav=$('#nav'),par=$$('[data-par]'),tk=false;
+function onScroll(){nav.classList.toggle('sc',scrollY>10);if(!reduce)par.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<-100||r.top>innerHeight+100)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform='translateY('+(p*-(+el.dataset.par))+'px)'});tk=false}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* hero live dashboard */
+anim(0,412,1800,function(v){$('#k1').textContent=Math.round(v)});anim(0,98.4,1800,function(v){$('#k2').textContent=v.toFixed(1)+'%'});anim(0,1286,1800,function(v){$('#k3').textContent=Math.round(v).toLocaleString('en-IN')});anim(0,7,1800,function(v){$('#k4').textContent=Math.round(v)});
+var bars=$$('#bars i'),H=[42,55,48,63,70,58,76,82,74,90];setTimeout(function(){bars.forEach(function(b,i){b.style.height=H[i]+'%'})},300);
+var T=['Washroom audit · Tower B L3 · 10:42','Spill cleared · Cafeteria · 10:44','Pest check · Kitchen store · 10:47','Glass cleaning · Lobby · 10:51','Reliever deployed · Gate 2 · 10:55','Pantry reset · Conf room 6 · 10:58'],ti=0,tick=$('#tick');
+tick.innerHTML=T.map(function(t){return '<div>'+CK+'<span>'+t+'</span></div>'}).join('');
+if(!reduce)setInterval(function(){ti=(ti+1)%T.length;tick.querySelectorAll('div').forEach(function(d){d.style.transform='translateY('+(-22*ti)+'px)'});var k=$('#k3');k.textContent=(+k.textContent.replace(/,/g,'')+1).toLocaleString('en-IN');bars.forEach(function(b){b.style.height=(40+Math.random()*55)+'%'})},2600);
+
+/* reveal + counters */
+function count(b){var to=+b.dataset.c,s=b.dataset.s||'';anim(0,to,1500,function(v){b.textContent=Math.round(v)+s})}
+var mb=$$('#mbars i'),MB=[52,61,58,72,80,91];
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');Array.prototype.forEach.call(e.target.querySelectorAll('[data-c]'),count);if(e.target.querySelector('#mbars'))mb.forEach(function(b,i){b.style.height=MB[i]+'%'});io.unobserve(e.target)})},{threshold:0,rootMargin:'0px 0px -12% 0px'});$$('.rv,#mob').forEach(function(e){io.observe(e)})}
+else{$$('.rv,#mob').forEach(function(e){e.classList.add('in')});mb.forEach(function(b,i){b.style.height=MB[i]+'%'})}
+var fc=$$('#faces span'),fi=2;if(!reduce)setInterval(function(){fi=(fi+1)%4;if(fi<2)fi=2;fc.forEach(function(f,i){f.classList.toggle('on',i===fi)})},1800);
+
+/* service tabs */
+var SV=[
+{t:'Office & common-area housekeeping',d:'Trained, uniformed teams on fixed shifts with a supervisor on every floor cluster. Washrooms checked every hour and logged by QR.',img:'38767972',alt:'Housekeeping staff member in uniform cleaning an office',sla:'30 min',sl:'Spill and washroom response',p:'₹19,500',u:'per staff per month, all statutory costs included',li:['Hourly washroom checks','Desk and pantry upkeep','Floor scrubbing and buffing','Night deep cleaning','Garbage segregation','Supervisor per floor cluster']},
+{t:'Facade & high-rise glass',d:'IRATA-trained rope access and gondola teams for glass facades, ACP cladding and skylights up to 40 floors.',img:'38921234',alt:'Two window cleaners suspended on ropes cleaning a skyscraper facade',sla:'Quarterly',sl:'Standard cleaning cycle',p:'₹3.5',u:'per sq ft of facade per cleaning',li:['Rope access and gondola','Hard-water stain removal','ACP and cladding wash','Skylight cleaning','Method statement and permits','₹5 Cr insurance cover']},
+{t:'Hygiene, sanitisation & pest control',d:'Licensed pest control and fogging programmes for kitchens, stores and common areas, with odourless gel and herbal options.',img:'16851694',alt:'Worker in safety gear spraying disinfectant outside a building',sla:'4 hrs',sl:'Emergency pest response',p:'₹1.2',u:'per sq ft per year for commercial AMC',li:['Cockroach and rodent control','Termite treatment','Mosquito fogging','Washroom sanitisation','Water tank cleaning','Pest audit reports']},
+{t:'Healthcare & clinical cleaning',d:'Infection-control cleaning for hospitals, diagnostic labs and clinics, run to NABH guidelines with documented checklists.',img:'8413089',alt:'Healthcare worker wearing gloves sanitising a surface with a spray bottle',sla:'15 min',sl:'Ward spill response',p:'₹22,000',u:'per staff per month, clinical-trained',li:['Colour-coded mop systems','OT and ICU terminal cleaning','Biomedical waste segregation','Hospital-grade disinfectants','Daily infection-control log','NABH audit support']},
+{t:'Security & front office',d:'PSARA-licensed guards, reception and mailroom staff with visitor management and CCTV monitoring.',img:'35562107',ext:'png',alt:'Security guard in uniform standing alert at a building entrance',sla:'24x7',sl:'Control-room monitoring',p:'₹22,000',u:'per guard per month, 12-hour shift',li:['PSARA-licensed guards','Visitor management','CCTV monitoring','Reception and mailroom','Night patrol logs','Fire-safety trained']},
+{t:'Hospitality housekeeping',d:'Room attendants and public-area teams for hotels and serviced apartments, trained on brand standards and linen control.',img:'9462745',alt:'Two housekeepers in uniform making a hotel bed with fresh linen',sla:'25 min',sl:'Room turnaround',p:'₹20,500',u:'per attendant per month',li:['Room attendants','Public-area cleaning','Linen and minibar control','Turndown service','Occupancy-linked staffing','Brand-standard training']}];
+var panel=$('#panel');
+function setSv(i){var s=SV[i];var go=function(){$('#pt').textContent=s.t;$('#pd').textContent=s.d;$('#psla').textContent=s.sla;$('#pslal').textContent=s.sl;$('#pp').textContent=s.p;$('#pp').parentNode.lastChild.nodeValue=' '+s.u;var im=$('#pimg');im.src='https://images.pexels.com/photos/'+s.img+'/pexels-photo-'+s.img+'.'+(s.ext||'jpeg')+'?auto=compress&cs=tinysrgb&w=1000';im.alt=s.alt;$('#pl').innerHTML=s.li.map(function(x){return '<li>'+CK+x+'</li>'}).join('');panel.dataset.svc=s.t};
+if(reduce||!panel.dataset.svc){go();return}panel.classList.add('sw');setTimeout(function(){go();panel.classList.remove('sw')},300)}
+$$('#tabs button').forEach(function(b){b.onclick=function(){$$('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});setSv(+b.dataset.i)}});setSv(0);
+$$('[data-svc]').forEach(function(b){b.addEventListener('click',function(){$('#fs').value=panel.dataset.svc})});
+
+/* industry accordion */
+var acs=$$('.ac');acs.forEach(function(a){var go=function(){acs.forEach(function(x){x.classList.toggle('on',x===a)})};a.addEventListener('click',go);a.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)go()});a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+/* cost estimator */
+var st={type:8000,shift:1,sec:0},ar=$('#ar'),shown=0,lastN=0;
+var PERSON='<svg viewBox="0 0 24 24" class="ic" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>';
+$$('.seg').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});st[g.dataset.g]=+b.dataset.v;calc()}})});
+ar.oninput=calc;
+function calc(){var a=+ar.value,hk=Math.max(1,Math.ceil(a/st.type))*st.shift,sup=Math.max(1,Math.ceil(hk/10)),sec=st.sec*(st.shift===3?3:st.shift===2?2:1),cons=a*1.2,cost=(hk*19500+sup*28000+sec*22000+cons)*1.08;
+$('#arv').textContent=a.toLocaleString('en-IN')+' sq ft';$('#d1').textContent=hk;$('#d2').textContent=sup;$('#d3').textContent=sec;$('#d4').textContent=inr(cons);
+var from=shown;shown=cost;anim(from,cost,600,function(v){$('#tot').textContent=lakh(v)});
+var n=Math.min(hk+sup+sec,60),team=$('#team');if(n!==lastN){var h='';for(var i=0;i<n;i++)h+='<i class="'+(i<sup?'sup':'')+'">'+PERSON+'</i>';team.innerHTML=h;Array.prototype.forEach.call(team.children,function(c,i){c.style.animationDelay=(i*.015)+'s'});lastN=n}
+$('#tsm').textContent=(hk+sup+sec>60?(hk+sup+sec)+' people · ':'')+'Includes PF, ESI, bonus, uniforms, consumables and 8% management fee'}
+calc();
+$('#ebtn').addEventListener('click',function(){$('#fa').value=(+ar.value).toLocaleString('en-IN');$('#fm').value='Estimator: '+$('#d1').textContent+' housekeeping staff, '+$('#d3').textContent+' guards, about '+$('#tot').textContent+' a month.'});
+
+/* RFP -> WhatsApp */
+$('#rf').addEventListener('submit',function(e){e.preventDefault();var ok=true,ph=$('#fp').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+[['fn',$('#fn').value.trim().length>1],['fo',$('#fo').value.trim().length>1],['fp',/^[6-9]\d{9}$/.test(ph)]].forEach(function(c){var el=$('#'+c[0]);el.parentNode.classList.toggle('err',!c[1]);if(!c[1]&&ok){el.focus();ok=false}});if(!ok)return;
+var v=function(id){return $('#'+id).value.trim()};
+var m='Site survey request\nName: '+v('fn')+'\nCompany: '+v('fo')+'\nMobile: '+ph+(v('fl')?'\nLocation: '+v('fl'):'')+'\nBuilding: '+v('ft')+(v('fa')?'\nArea: '+v('fa')+' sq ft':'')+(v('fs')?'\nServices: '+v('fs'):'')+(v('fm')?'\nNotes: '+v('fm'):'');
+open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')});
+$$('#fn,#fo,#fp').forEach(function(i){i.addEventListener('input',function(){i.parentNode.classList.remove('err')})});
+})();
+</script>
+</body>
+</html>
