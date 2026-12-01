@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haulmark Fleet Leasing | Commercial Truck Leasing, Nagpur</title>
+<meta name="description" content="Haulmark leases commercial trucks to manufacturers, transporters and contractors from Nagpur. Dry lease, wet lease with drivers, and dedicated contract logistics across central India.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c60:#F5F2EA;--c30:#183A2E;--c10:#F2B21B;--ink:#1A2420;--mut:#5D6762;--line:#E1DCCF;--card:#FFFDF8;--soft:#ECE7DA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--c60);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:1.02rem}
+img{display:block;max-width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1;letter-spacing:.005em;color:var(--c30);text-transform:uppercase}
+h2{font-size:clamp(2.3rem,4.4vw,3.6rem)}
+h3{font-weight:600}
+.y{white-space:nowrap;background:linear-gradient(transparent 62%,var(--c10) 62%,var(--c10) 92%,transparent 92%);padding:0 .08em}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+section{padding:100px 0}
+.ey{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c30);margin-bottom:14px}
+.ey::before{content:'';width:22px;height:4px;background:var(--c10)}
+.lead{color:var(--mut);font-size:1.08rem;max-width:540px;margin-top:14px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:6px;font-family:inherit;font-weight:600;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:translate .3s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,box-shadow .25s}
+.btn-y{background:var(--c10);color:var(--ink)}.btn-y:hover{box-shadow:0 12px 26px -12px rgba(242,178,27,.9)}
+.btn-g{background:var(--c30);color:#fff}.btn-g:hover{background:#22503F}
+.btn-o{border-color:var(--c30);color:var(--c30)}.btn-o:hover{background:var(--c30);color:#fff}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--c10);outline-offset:2px}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px}
+
+/* NAV */
+.ut{background:var(--c30);color:#CFE0D6;font-size:.86rem}
+.ut .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+.ut b{color:var(--c10);font-weight:600}
+nav{position:sticky;top:0;z-index:80;background:rgba(245,242,234,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed';font-weight:700;font-size:1.6rem;color:var(--c30);text-transform:uppercase;letter-spacing:.02em}
+.logo svg{width:36px;height:36px}
+.nl{display:flex;gap:28px;font-weight:500}
+.nl a{padding:6px 0;border-bottom:3px solid transparent;transition:border-color .25s}
+.nl a:hover{border-color:var(--c10)}
+.nr{display:flex;align-items:center;gap:12px}
+.burg{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:6px;place-items:center;cursor:pointer;color:var(--ink)}
+.mnav{position:fixed;inset:0;z-index:79;background:var(--c30);color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;gap:20px;font-family:'Barlow Condensed';font-size:2rem;text-transform:uppercase}
+.mnav.on{display:flex}
+
+/* HERO */
+.hero{padding:64px 0 0}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3rem,6.4vw,5.6rem)}
+.hero p{color:var(--mut);font-size:1.12rem;max-width:520px;margin:20px 0 28px}
+.hb{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips span{font-size:.86rem;font-weight:600;padding:7px 12px;border-radius:6px;background:var(--card);border:1px solid var(--line);display:inline-flex;gap:7px;align-items:center}
+.chips svg{width:15px;height:15px;color:var(--c30)}
+.qc{background:var(--c30);color:#fff;border-radius:14px;padding:30px;box-shadow:0 30px 60px -36px rgba(24,58,46,.7)}
+.qc h3{color:#fff;font-size:1.8rem}
+.qc>p{color:#BBD0C4;font-size:.92rem;margin:6px 0 18px}
+.qc label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#BBD0C4;margin-bottom:6px}
+.qc select,.qc input{width:100%;font:inherit;font-size:.98rem;padding:11px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;margin-bottom:14px}
+.qc select option{color:var(--ink)}
+.qc select:focus,.qc input:focus{outline:2px solid var(--c10);outline-offset:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.seg button{font:inherit;font-weight:600;font-size:.92rem;padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+.seg button.on{background:var(--c10);color:var(--ink);border-color:var(--c10)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qr{border-top:1px solid rgba(255,255,255,.15);padding-top:16px;margin-top:4px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.qr span{font-size:.84rem;color:#BBD0C4}
+.qr b{display:block;font-family:'Barlow Condensed';font-size:2.3rem;line-height:1;color:var(--c10)}
+.qr small{font-size:.8rem;color:#BBD0C4}
+.qc .btn{width:100%;margin-top:16px}
+.qc .fine{font-size:.78rem;color:#9DB5A8;margin-top:10px}
+.band{margin-top:70px;position:relative;height:440px;overflow:hidden}
+.band img{width:100%;height:100%}
+.band .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(16,32,26,.85));color:#fff;padding:70px 0 26px}
+.band .cap .wrap{display:flex;gap:40px;flex-wrap:wrap}
+.band .cap div{font-size:.95rem}
+.band .cap b{display:block;font-family:'Barlow Condensed';font-size:1.5rem;text-transform:uppercase;color:var(--c10);font-weight:600}
+
+/* LEASE TYPES */
+.lt3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.lc:hover{transform:translateY(-4px);box-shadow:0 24px 46px -30px rgba(24,58,46,.5)}
+.lc img{width:100%;height:230px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.lc:hover img{transform:scale(1.04)}
+.lc .tx{padding:24px;display:flex;flex-direction:column;flex:1}
+.lc .tg{font-size:.76rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.lc h3{font-size:1.9rem;margin:6px 0 10px}
+.lc p{color:var(--mut);font-size:.96rem}
+.lc ul{list-style:none;margin:16px 0 0;display:grid;gap:8px;font-size:.94rem}
+.lc li{display:flex;gap:9px}
+.lc li svg{width:17px;height:17px;color:var(--c30);flex-shrink:0;margin-top:4px}
+.lc .best{margin-top:auto;padding-top:18px;font-size:.88rem;color:var(--c30);font-weight:600}
+
+/* FLEET */
+.fleet{background:var(--soft)}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vc{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vc .im{height:210px;overflow:hidden;position:relative}
+.vc img{width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vc:hover img{transform:scale(1.05)}
+.vc .im span{position:absolute;left:12px;top:12px;background:var(--c10);color:var(--ink);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:4px}
+.vc .tx{padding:20px}
+.vc h3{font-size:1.6rem}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;font-size:.84rem}
+.spec div{background:var(--soft);border-radius:6px;padding:8px 10px}
+.spec b{display:block;font-size:.98rem;color:var(--c30)}
+.vc .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-size:.88rem;color:var(--mut)}
+.vc .pr b{font-family:'Barlow Condensed';font-size:1.5rem;color:var(--c30)}
+
+/* INDUSTRIES */
+.ind{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.ind div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 16px;text-align:center;transition:border-color .3s,transform .3s}
+.ind div:hover{border-color:var(--c10);transform:translateY(-3px)}
+.ind svg{width:30px;height:30px;color:var(--c30);margin:0 auto 10px}
+.ind b{display:block;font-weight:600}
+.ind small{font-size:.84rem;color:var(--mut)}
+
+/* INCLUDED + CORRIDORS */
+.incl{background:var(--c30);color:#fff}
+.incl h2,.incl h3{color:#fff}
+.incl .ey{color:#CFE0D6}
+.incl .lead{color:#BBD0C4}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.il{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.il div{border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:18px;transition:border-color .3s,background .3s}
+.il div:hover{border-color:var(--c10);background:rgba(255,255,255,.04)}
+.il svg{color:var(--c10);width:26px;height:26px}
+.il b{display:block;margin-top:10px;font-weight:600;font-size:1.05rem}
+.il span{font-size:.9rem;color:#BBD0C4}
+.wk{border-radius:12px;overflow:hidden;height:300px}
+.wk img{width:100%;height:100%}
+.cor{margin-top:18px;background:rgba(255,255,255,.06);border-radius:12px;padding:20px 22px}
+.cor h3{font-size:1.5rem;margin-bottom:10px}
+.cor ul{list-style:none}
+.cor li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:.96rem}
+.cor li:last-child{border-bottom:0}
+.cor li span{color:var(--c10);font-weight:600;white-space:nowrap}
+
+/* COMPARE */
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:.98rem;vertical-align:top}
+.cmp thead th{background:var(--c30);color:#fff;font-family:'Barlow Condensed';font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em;font-weight:600}
+.cmp thead th:last-child{background:var(--c10);color:var(--ink)}
+.cmp td:first-child{font-weight:600;color:var(--c30);width:22%}
+.cmp td:last-child{background:#FFF8E6}
+.cmp tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+
+/* STEPS + GALLERY */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.st4{border-top:4px solid var(--c30);padding-top:18px}
+.st4::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:'Barlow Condensed';font-weight:700;font-size:2.6rem;color:var(--c10);line-height:1}
+.st4 h3{font-size:1.4rem;margin:8px 0 6px}
+.st4 p{font-size:.94rem;color:var(--mut)}
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-top:60px}
+.gal div{border-radius:12px;overflow:hidden;height:260px;position:relative}
+.gal img{width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gal div:hover img{transform:scale(1.04)}
+.gal span{position:absolute;left:12px;bottom:12px;background:rgba(255,253,248,.95);border-radius:4px;padding:5px 10px;font-size:.82rem;font-weight:600}
+
+/* FAQ */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-weight:600;font-size:1.06rem;color:var(--c30)}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .3s;flex-shrink:0}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 0 18px;max-width:760px}
+
+/* CONTACT */
+.ct{background:var(--soft)}
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.addr{margin-top:26px;display:grid;gap:14px}
+.addr>*{display:flex;gap:12px;align-items:flex-start}
+.addr .ic{color:var(--c30);flex-shrink:0;margin-top:3px}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px}
+.fm h3{font-size:2rem}
+.fm .lead{margin:4px 0 20px;font-size:.98rem}
+.fm label{display:block;font-size:.84rem;font-weight:600;color:var(--mut);margin-bottom:6px}
+.inp{width:100%;font:inherit;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-bottom:12px}
+.inp:focus{outline:2px solid var(--c30);outline-offset:1px}
+.err{color:#B3261E;font-size:.88rem;min-height:1.2em;margin:-4px 0 10px}
+
+footer{background:#10201A;color:#BCCBC2;padding:60px 0 26px;font-size:.95rem}
+.ft{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft .logo{color:#fff}
+.ft p{max-width:340px;margin-top:12px}
+.fl{display:flex;gap:56px;flex-wrap:wrap}
+.fl div{display:grid;gap:8px;align-content:start}
+.fl b{color:var(--c10);font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:.08em;font-size:1rem}
+.fl a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:20px;font-size:.84rem;color:#8AA196}
+.wa{position:fixed;right:22px;bottom:22px;z-index:70;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);transition:transform .3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+@media(max-width:1000px){.ind{grid-template-columns:repeat(3,1fr)}.fg,.lt3{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+section{padding:76px 0}
+.nl,.nr .btn{display:none}.burg{display:grid}
+.hg,.ig,.cg{grid-template-columns:1fr;gap:34px}
+.hd{flex-direction:column;align-items:flex-start}
+.band{height:320px;margin-top:50px}.band .cap .wrap{gap:18px}
+.gal{grid-template-columns:1fr 1fr}.gal div:first-child{grid-column:span 2}
+.fm,.qc{padding:24px}
+}
+@media(max-width:560px){.fg,.lt3,.steps,.il,.two{grid-template-columns:1fr}.ind{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr}.gal div:first-child{grid-column:auto}.ut .wrap{justify-content:center;text-align:center}.band .cap div:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ut"><div class="wrap"><span>Commercial truck leasing from Nagpur, across central India</span><span>Office: Mon to Sat, 9:30 am – 7:00 pm · <b>Breakdown desk open 24 hours</b></span></div></div>
+<nav><div class="wrap nv">
+<a href="#top" class="logo" aria-label="Haulmark home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#183A2E"/><path d="M7 22V12h13v10M20 15h5l4 4v3h-9" fill="none" stroke="#F5F2EA" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="24" r="2.4" fill="#F2B21B"/><circle cx="25" cy="24" r="2.4" fill="#F2B21B"/></svg>Haulmark</a>
+<div class="nl"><a href="#leases">Lease types</a><a href="#fleet">Fleet</a><a href="#included">What's included</a><a href="#compare">Lease vs buy</a><a href="#contact">Contact</a></div>
+<div class="nr"><a href="#contact" class="btn btn-g mg">Get a quote</a><button class="burg" id="burg" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg></button></div>
+</div></nav>
+<div class="mnav" id="mnav"><a href="#leases">Lease types</a><a href="#fleet">Fleet</a><a href="#included">What's included</a><a href="#compare">Lease vs buy</a><a href="#contact">Get a quote</a></div>
+
+<header class="hero" id="top">
+<div class="wrap hg">
+<div>
+<span class="ey rv">Commercial truck leasing · Nagpur</span>
+<h1 class="rv d1">Trucks on lease. <span class="y">Drivers</span> if you need them.</h1>
+<p class="rv d2">From 1-tonne pickups to 32-ft containers, tippers and reefers. Lease them on their own, with trained drivers, or let us run the whole route for you, for 12 to 60 months.</p>
+<div class="hb rv d3"><a href="#fleet" class="btn btn-g mg">See the fleet</a><a href="#compare" class="btn btn-o mg">Lease or buy?</a></div>
+<div class="chips rv d3"><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>National permit</span><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>Insurance &amp; maintenance</span><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>GPS on every truck</span><span><svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>GST invoice</span></div>
+</div>
+<form class="qc rv d2" id="qc" aria-label="Quick lease estimate">
+<h3>Quick estimate</h3>
+<p>Indicative monthly rent per vehicle. Final quote depends on route and usage.</p>
+<label for="qv">Vehicle</label>
+<select id="qv"><option value="48000">Pickup, 1.5 t</option><option value="72000">LCV, 14-ft, 4 t</option><option value="98000" selected>ICV, 19-ft, 9 t</option><option value="132000">Container, 32-ft, 15 t</option><option value="145000">Tipper, 16 m³</option><option value="168000">Reefer, 20-ft, 7 t</option></select>
+<label>Lease type</label>
+<div class="seg" id="qt"><button type="button" class="on" data-v="0" aria-pressed="true">Vehicle only</button><button type="button" data-v="1" aria-pressed="false">With driver</button></div>
+<div class="two"><div><label for="qd">Term</label><select id="qd"><option value="1.08">12 months</option><option value="1" selected>24 months</option><option value=".95">36 months</option><option value=".92">48 months</option><option value=".9">60 months</option></select></div><div><label for="qn">Trucks</label><input id="qn" type="number" min="1" max="200" value="5" inputmode="numeric"></div></div>
+<div class="qr"><div><span>Per truck, per month</span><b id="qp">₹98,000</b></div><div><small id="qtot">₹4,90,000 for 5 trucks</small></div></div>
+<button class="btn btn-y" type="submit">Get the exact quote on WhatsApp</button>
+<p class="fine">Excludes fuel and tolls. Driver option includes one driver per truck on a single shift.</p>
+</form>
+</div>
+<div class="band rv"><img src="https://images.pexels.com/photos/20922619/pexels-photo-20922619.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Loaded truck on an Indian highway" width="1600" height="440">
+<div class="cap"><div class="wrap"><div><b>12 to 60 months</b>Lease terms</div><div><b>Six body types</b>Pickup to reefer</div><div><b>Dry or wet lease</b>With or without drivers</div><div><b>Central India</b>Workshops on major routes</div></div></div></div>
+</header>
+
+<section id="leases">
+<div class="wrap">
+<div class="hd"><div><span class="ey rv">Three ways to lease</span><h2 class="rv d1">Pick how much <span class="y">we handle.</span></h2></div><p class="lead rv d2">Some companies just want trucks. Others want trucks with drivers, or the whole movement planned and run. All three come on one monthly invoice.</p></div>
+<div class="lt3">
+<article class="lc rv"><img src="https://images.pexels.com/photos/5876475/pexels-photo-5876475.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Truck with a covered load parked at a warehouse" loading="lazy" width="380" height="230"><div class="tx"><span class="tg">Dry lease</span><h3>Vehicle only</h3><p>You run the truck with your own drivers. We keep it registered, insured, serviced and on the road.</p><ul><li><svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Lowest monthly rent</li><li><svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Your branding on the body</li></ul><p class="best">Best for: transporters and companies with their own drivers</p></div></article>
+<article class="lc rv d1"><img src="https://images.pexels.com/photos/17377416/pexels-photo-17377416.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Smiling truck driver in the cab" loading="lazy" width="380" height="230"><div class="tx"><span class="tg">Wet lease</span><h3>Truck with driver</h3><p>We supply a trained, verified driver with each truck, and handle their salary, leave and replacements.</p><ul><li><svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Licensed, background-checked drivers</li><li><svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Relief driver when one is on leave</li></ul><p class="best">Best for: manufacturers and FMCG distributors</p></div></article>
+<article class="lc rv d2"><img src="https://images.pexels.com/photos/29786116/pexels-photo-29786116.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Delivery truck leaving a warehouse loading dock" loading="lazy" width="380" height="230"><div class="tx"><span class="tg">Dedicated logistics</span><h3>We run the route</h3><p>Tell us what moves, from where to where, and how often. We plan the trips, the trucks and the drivers.</p><ul><li><svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Trip planning and daily reports</li><li><svg viewBox="0 0 24 24" class="ic" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Per-trip or per-month billing</li></ul><p class="best">Best for: plants, warehouses and fixed routes</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="fleet" id="fleet">
+<div class="wrap">
+<div class="hd"><div><span class="ey rv">The fleet</span><h2 class="rv d1">Six body types, <span class="y">BS-VI</span> engines.</h2></div><p class="lead rv d2">Every truck is under five years old, fitted with GPS and fully documented before it reaches you. Rents shown are for a 24-month dry lease.</p></div>
+<div class="fg">
+<article class="vc rv"><div class="im"><img src="https://images.pexels.com/photos/29687996/pexels-photo-29687996.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Small white cargo truck on a road" loading="lazy" width="380" height="210"><span>City delivery</span></div><div class="tx"><h3>Pickup</h3><div class="spec"><div><b>1.5 t</b>Payload</div><div><b>8 ft</b>Deck</div><div><b>Open</b>Body</div></div><div class="pr">From<b>₹48,000/mo</b></div></div></article>
+<article class="vc rv d1"><div class="im"><img src="https://images.pexels.com/photos/6940962/pexels-photo-6940962.jpeg?auto=compress&cs=tinysrgb&w=600" alt="White light commercial truck on a highway" loading="lazy" width="380" height="210"><span>Regional</span></div><div class="tx"><h3>LCV</h3><div class="spec"><div><b>4 t</b>Payload</div><div><b>14 ft</b>Deck</div><div><b>Closed</b>Body</div></div><div class="pr">From<b>₹72,000/mo</b></div></div></article>
+<article class="vc rv d2"><div class="im"><img src="https://images.pexels.com/photos/29057949/pexels-photo-29057949.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Loaded medium truck on an Indian expressway" loading="lazy" width="380" height="210"><span>Mid-size</span></div><div class="tx"><h3>ICV</h3><div class="spec"><div><b>9 t</b>Payload</div><div><b>19 ft</b>Deck</div><div><b>Open / closed</b>Body</div></div><div class="pr">From<b>₹98,000/mo</b></div></div></article>
+<article class="vc rv"><div class="im"><img src="https://images.pexels.com/photos/40123480/pexels-photo-40123480.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Container truck on a road" loading="lazy" width="380" height="210"><span>Long haul</span></div><div class="tx"><h3>Container</h3><div class="spec"><div><b>15 t</b>Payload</div><div><b>32 ft</b>Box</div><div><b>Closed</b>Body</div></div><div class="pr">From<b>₹1,32,000/mo</b></div></div></article>
+<article class="vc rv d1"><div class="im"><img src="https://images.pexels.com/photos/27627483/pexels-photo-27627483.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Yellow dump truck at a construction site" loading="lazy" width="380" height="210"><span>Construction</span></div><div class="tx"><h3>Tipper</h3><div class="spec"><div><b>16 m³</b>Body</div><div><b>25 t</b>GVW</div><div><b>Rear tip</b>Unload</div></div><div class="pr">From<b>₹1,45,000/mo</b></div></div></article>
+<article class="vc rv d2"><div class="im"><img src="https://images.pexels.com/photos/27099093/pexels-photo-27099093.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Refrigerated trailers parked at a loading bay" loading="lazy" width="380" height="210"><span>Cold chain</span></div><div class="tx"><h3>Reefer</h3><div class="spec"><div><b>7 t</b>Payload</div><div><b>-20 to +20°</b>Range</div><div><b>20 ft</b>Box</div></div><div class="pr">From<b>₹1,68,000/mo</b></div></div></article>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="hd"><div><span class="ey rv">Who leases from us</span><h2 class="rv d1">Built for <span class="y">industry</span> loads.</h2></div></div>
+<div class="ind">
+<div class="rv"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M3 21h18M5 21V8l5 3V8l5 3V4h4v17"/></svg><b>Manufacturing</b><small>Plant to depot</small></div>
+<div class="rv d1"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M4 7h16l-1 13H5zM9 7a3 3 0 0 1 6 0"/></svg><b>FMCG</b><small>Primary &amp; secondary</small></div>
+<div class="rv d2"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M2 20h20M5 20l3-9h8l3 9M9 11V6h6v5"/></svg><b>Construction</b><small>Sand, aggregate, debris</small></div>
+<div class="rv d3"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg><b>Cold chain</b><small>Dairy, pharma, frozen</small></div>
+<div class="rv d2"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7"/></svg><b>E-commerce</b><small>Line haul, hubs</small></div>
+<div class="rv d3"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M12 21V11M12 11C12 7 8 5 4 5c0 4 3 6 8 6zM12 14c0-3 3-5 8-5 0 4-3 6-8 5"/></svg><b>Agri &amp; food</b><small>Mandi to processor</small></div>
+</div>
+</div>
+</section>
+
+<section class="incl" id="included">
+<div class="wrap ig">
+<div>
+<span class="ey rv">One monthly rent</span>
+<h2 class="rv d1">What's included.</h2>
+<p class="lead rv d2">No separate bills for servicing, tyres or paperwork. If a truck is off the road for more than 48 hours, we send a replacement.</p>
+<div class="il">
+<div class="rv"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><b>Permits &amp; papers</b><span>Registration, national permit, fitness and road tax.</span></div>
+<div class="rv d1"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><b>Insurance</b><span>Comprehensive cover and claims handled by us.</span></div>
+<div class="rv d2"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><b>Maintenance &amp; tyres</b><span>Scheduled servicing, repairs and tyre replacement.</span></div>
+<div class="rv d3"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg><b>GPS tracking</b><span>Live location, trip history and idle alerts.</span></div>
+<div class="rv d2"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><b>Replacement truck</b><span>If a breakdown runs past 48 hours.</span></div>
+<div class="rv d3"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>24-hour breakdown desk</b><span>One number for drivers, any time.</span></div>
+</div>
+</div>
+<div>
+<div class="wk rv d1"><img src="https://images.pexels.com/photos/7541360/pexels-photo-7541360.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Mechanic servicing a yellow truck" loading="lazy" width="560" height="300"></div>
+<div class="cor rv d2"><h3>Workshop support on these routes</h3><ul>
+<li>Nagpur – Mumbai (Samruddhi)<span>NH 753 / NH 53</span></li>
+<li>Nagpur – Hyderabad<span>NH 44</span></li>
+<li>Nagpur – Raipur<span>NH 53</span></li>
+<li>Nagpur – Jabalpur<span>NH 44</span></li>
+<li>Nagpur – Indore<span>NH 47</span></li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section id="compare">
+<div class="wrap">
+<div class="hd"><div><span class="ey rv">Lease or buy?</span><h2 class="rv d1">What changes when <span class="y">you lease.</span></h2></div><p class="lead rv d2">Buying makes sense for some fleets. Leasing usually wins when you need trucks fast, for a fixed contract, or without tying up capital.</p></div>
+<div class="tw rv d2"><table class="cmp">
+<thead><tr><th></th><th>Buying trucks</th><th>Leasing from Haulmark</th></tr></thead>
+<tbody>
+<tr><td>Money up front</td><td>Down payment and loan EMIs</td><td>Refundable deposit and a fixed monthly rent</td></tr>
+<tr><td>Servicing &amp; tyres</td><td>Your cost, your workshop visits</td><td>Included in the rent</td></tr>
+<tr><td>Breakdowns</td><td>Truck stays off the road until fixed</td><td>Replacement after 48 hours</td></tr>
+<tr><td>Drivers</td><td>Hire, pay and manage your own</td><td>Optional, we supply and manage them</td></tr>
+<tr><td>Paperwork</td><td>Permits, fitness and renewals on you</td><td>Handled by us</td></tr>
+<tr><td>End of term</td><td>Resale is your problem</td><td>Return, renew or upgrade to newer trucks</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="ct" id="process">
+<div class="wrap">
+<div class="hd"><div><span class="ey rv">Getting started</span><h2 class="rv d1">Trucks on your route <span class="y">in weeks.</span></h2></div></div>
+<div class="steps">
+<div class="st4 rv"><h3>Tell us the load</h3><p>What you move, the routes, trip frequency and how many trucks.</p></div>
+<div class="st4 rv d1"><h3>Get a fixed quote</h3><p>Monthly rent per truck, with or without drivers, in writing.</p></div>
+<div class="st4 rv d2"><h3>Sign &amp; brand</h3><p>A simple lease agreement. We can paint your branding on the body.</p></div>
+<div class="st4 rv d3"><h3>Trucks delivered</h3><p>Handed over with papers, GPS live and drivers briefed on your route.</p></div>
+</div>
+<div class="gal">
+<div class="rv"><img src="https://images.pexels.com/photos/38199714/pexels-photo-38199714.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Row of parked delivery trucks" loading="lazy" width="500" height="260"><span>Ready for handover</span></div>
+<div class="rv d1"><img src="https://images.pexels.com/photos/15230497/pexels-photo-15230497.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Shipping containers on trucks" loading="lazy" width="380" height="260"><span>Container moves</span></div>
+<div class="rv d2"><img src="https://images.pexels.com/photos/7018493/pexels-photo-7018493.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mechanic working under a truck" loading="lazy" width="380" height="260"><span>Scheduled servicing</span></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap faq">
+<span class="ey rv">Questions</span>
+<h2 class="rv d1">Before you lease.</h2>
+<details class="rv"><summary>What is the minimum number of trucks?<svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>You can lease a single truck. Fleet pricing applies from five trucks, and dedicated logistics contracts usually start from three.</p></details>
+<details class="rv"><summary>What documents do you need?<svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>Company PAN and GST certificate, address proof, and recent bank statements. For new businesses, we may ask for a larger deposit.</p></details>
+<details class="rv"><summary>Is fuel included?<svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Fuel and tolls are paid by you, so you only pay for what you actually run. We can set up fuel cards and FASTag for the fleet.</p></details>
+<details class="rv"><summary>Is there a kilometre limit?<svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>Each lease includes a monthly kilometre allowance based on your routes. Extra running is billed per kilometre at the rate in your agreement.</p></details>
+<details class="rv"><summary>Can we end the lease early?<svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes, with notice. The agreement sets out a clear early-return charge, so you know the cost before you sign.</p></details>
+</div>
+</section>
+
+<section class="ct" id="contact">
+<div class="wrap cg">
+<div>
+<span class="ey rv">Talk to us</span>
+<h2 class="rv d1">Get a <span class="y">written quote.</span></h2>
+<p class="lead rv d2">Share your requirement and our leasing team will call back within one working day with a quote.</p>
+<div class="addr rv d3">
+<div><svg viewBox="0 0 24 24" class="ic" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Plot 22, Wardha Road, near MIHAN, Nagpur 441108</span></div>
+<a href="tel:+917122064390"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Leasing desk: +91 712 206 4390</span></a>
+<a href="https://wa.me/919822071546"><svg viewBox="0 0 24 24" class="ic" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><span>WhatsApp: +91 98220 71546</span></a>
+<div><svg viewBox="0 0 24 24" class="ic" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Office Mon to Sat, 9:30 am – 7:00 pm. Breakdown desk 24 hours.</span></div>
+</div>
+</div>
+<form class="fm rv d1" id="fm" novalidate>
+<h3>Request a quote</h3>
+<p class="lead">Takes a minute. We reply on WhatsApp or phone.</p>
+<div class="two"><div><label for="fc">Company</label><input class="inp" id="fc" autocomplete="organization"></div><div><label for="fn">Your name</label><input class="inp" id="fn" autocomplete="name"></div></div>
+<div class="two"><div><label for="fp">Mobile</label><input class="inp" id="fp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel"></div><div><label for="fv">Vehicle type</label><select class="inp" id="fv"><option>Pickup, 1.5 t</option><option>LCV, 14-ft</option><option selected>ICV, 19-ft</option><option>Container, 32-ft</option><option>Tipper</option><option>Reefer</option><option>Not sure yet</option></select></div></div>
+<div class="two"><div><label for="fq">Number of trucks</label><input class="inp" id="fq" type="number" min="1" value="5" inputmode="numeric"></div><div><label for="fl">Lease type</label><select class="inp" id="fl"><option>Vehicle only</option><option>With driver</option><option>Dedicated logistics</option></select></div></div>
+<label for="fr">Main routes (optional)</label><input class="inp" id="fr" placeholder="Nagpur to Raipur, daily">
+<p class="err" id="err" role="alert"></p>
+<button class="btn btn-g mg" type="submit">Send on WhatsApp <svg viewBox="0 0 24 24" class="ic" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="ft"><div><a href="#top" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="#F5F2EA"/><path d="M7 22V12h13v10M20 15h5l4 4v3h-9" fill="none" stroke="#183A2E" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="24" r="2.4" fill="#F2B21B"/><circle cx="25" cy="24" r="2.4" fill="#F2B21B"/></svg>Haulmark</a><p>Commercial truck leasing, drivers and dedicated logistics from Nagpur, across central India.</p></div>
+<div class="fl"><div><b>Leasing</b><a href="#leases">Lease types</a><a href="#fleet">Fleet</a><a href="#included">What's included</a><a href="#compare">Lease vs buy</a></div><div><b>Contact</b><a href="tel:+917122064390">+91 712 206 4390</a><a href="https://wa.me/919822071546">WhatsApp</a><a href="#contact">Get a quote</a></div></div></div>
+<div class="fb"><span>© <span id="yr">2026</span> Haulmark Fleet Leasing</span><span>Rents shown are indicative and exclude GST, fuel and tolls.</span></div>
+</div>
+</footer>
+<a class="wa" href="https://wa.me/919822071546" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=matchMedia('(hover:hover)').matches,WA='919822071546';
+$('#yr').textContent=new Date().getFullYear();
+var inr=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
+
+/* reveals */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(function(e){io.observe(e)})}else $$('.rv').forEach(function(e){e.classList.add('in')});
+setTimeout(function(){$$('.rv').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},3500);
+
+/* mobile nav */
+var mn=$('#mnav'),bg=$('#burg');bg.onclick=function(){var x=mn.classList.toggle('on');bg.setAttribute('aria-expanded',x);document.body.style.overflow=x?'hidden':''};mn.querySelectorAll('a').forEach(function(a){a.onclick=function(){mn.classList.remove('on');bg.setAttribute('aria-expanded','false');document.body.style.overflow=''}});
+
+/* magnetic buttons (subtle) */
+if(hover&&!reduce)$$('.mg').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.15)+'px '+((e.clientY-r.top-r.height/2)*.22)+'px'});b.addEventListener('mouseleave',function(){b.style.translate=''})});
+
+/* quick estimate */
+var drv=0;
+function est(){var base=+$('#qv').value,t=+$('#qd').value,n=Math.max(1,Math.min(200,parseInt($('#qn').value,10)||1)),disc=n>=20?.92:n>=10?.95:n>=5?.97:1,per=Math.round((base*t*disc+(drv?28000:0))/500)*500;$('#qp').textContent=inr(per);$('#qtot').textContent=inr(per*n)+' for '+n+' truck'+(n>1?'s':'');return {per:per,n:n}}
+$$('#qt button').forEach(function(b){b.onclick=function(){drv=+b.dataset.v;$$('#qt button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});est()}});
+['#qv','#qd'].forEach(function(s){$(s).onchange=est});$('#qn').oninput=est;est();
+$('#qc').onsubmit=function(e){e.preventDefault();var r=est();open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Haulmark, I would like a lease quote.\nVehicle: '+$('#qv').selectedOptions[0].text+'\nLease: '+(drv?'With driver':'Vehicle only')+'\nTerm: '+$('#qd').selectedOptions[0].text+'\nTrucks: '+r.n+'\nEstimate seen: '+inr(r.per)+' per truck per month'),'_blank','noopener')};
+
+/* quote form */
+$('#fm').onsubmit=function(e){e.preventDefault();var c=$('#fc').value.trim(),n=$('#fn').value.trim(),p=$('#fp').value.replace(/\D/g,''),er=$('#err');
+if(c.length<2){er.textContent='Please enter your company name.';$('#fc').focus();return}
+if(n.length<2){er.textContent='Please enter your name.';$('#fn').focus();return}
+if(!/^[6-9]\d{9}$/.test(p)){er.textContent='Please enter a valid 10-digit mobile number.';$('#fp').focus();return}
+er.textContent='';open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hello Haulmark, please send a lease quote.\nCompany: '+c+'\nName: '+n+'\nMobile: '+p+'\nVehicle: '+$('#fv').value+'\nTrucks: '+($('#fq').value||'1')+'\nLease type: '+$('#fl').value+($('#fr').value?'\nRoutes: '+$('#fr').value:'')),'_blank','noopener')};
+})();
+</script>
+</body>
+</html>
