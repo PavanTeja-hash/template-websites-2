@@ -214,3 +214,7 @@ section{padding:76px 0}
 }
 @media(max-width:600px){.tg,.ag,.sf,.lists,.two{grid-template-columns:1fr}.mos{grid-template-rows:180px 180px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+
+/* keep the altitude marker clear of the departures card on shorter screens */
+.dep{position:relative;z-index:3}
+@media (max-height:1000px){.alt{display:none}}
