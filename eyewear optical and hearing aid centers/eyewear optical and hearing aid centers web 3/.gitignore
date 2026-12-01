@@ -1,0 +1,5 @@
+Thumbs.db
+.DS_Store
+node_modules/
+.vercel/
+backup/original-2026-12-01/
