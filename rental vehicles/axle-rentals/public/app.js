@@ -18,9 +18,10 @@
     { k: "innova", make: "Toyota", name: "Innova Crysta", cls: "Premium MPV", cat: "mpv", seats: 7, bags: 4, fuel: "Diesel", gear: "Manual / Auto", nose: "R", self: 4000, chf: 4200, xkm: 18, dep: 10000, air: 1900 },
     { k: "xuv700", make: "Mahindra", name: "XUV700", cls: "7-seat SUV", cat: "suv", seats: 7, bags: 3, fuel: "Diesel", gear: "Automatic", nose: "R", self: 4200, chf: 4400, xkm: 19, dep: 10000, air: 2000 },
     { k: "fortuner", make: "Toyota", name: "Fortuner Legender", cls: "Full-size SUV", cat: "suv", seats: 7, bags: 4, fuel: "Diesel", gear: "Automatic", nose: "L", self: 6000, chf: 6500, xkm: 24, dep: 15000, air: 2600 },
-    { k: "thar", make: "Mahindra", name: "Thar Roxx", cls: "Off-roader", cat: "suv", seats: 5, bags: 2, fuel: "Diesel", gear: "Manual / Auto", nose: "L", self: 4500, chf: 5000, xkm: 20, dep: 12000, air: 2100 },
+    { k: "thar", make: "Mahindra", name: "Thar", cls: "4x4 off-roader", cat: "suv", seats: 4, bags: 2, fuel: "Diesel / Petrol", gear: "Manual / Auto", nose: "R", self: 4500, chf: 5000, xkm: 20, dep: 12000, air: 2100 },
     { k: "eclass", make: "Mercedes-Benz", name: "E-Class", cls: "Luxury sedan, with driver only", cat: "lux", seats: 4, bags: 3, fuel: "Petrol / Diesel", gear: "Automatic", nose: "L", self: 0, chf: 12000, xkm: 60, dep: 0, air: 5500 },
     { k: "traveller", make: "Force", name: "Tempo Traveller", cls: "12 to 17 seats, with driver only", cat: "van", seats: 17, bags: 10, fuel: "Diesel", gear: "Manual", nose: "R", self: 0, chf: 6500, xkm: 26, dep: 0, air: 3800 },
+    { k: "sprinter", make: "Mercedes-Benz", name: "Sprinter", cls: "12 to 15 seat executive van, with driver only", cat: "van", seats: 15, bags: 12, fuel: "Diesel", gear: "Manual", nose: "L", self: 0, chf: 9500, xkm: 32, dep: 0, air: 5200 },
   ];
   const CREDITS = [
     ["Maruti Suzuki Dzire", "Biswarup Ganguly", "CC BY 3.0", "Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG"],
@@ -30,9 +31,10 @@
     ["Toyota Innova Crysta", "Premnath Kudva", "CC BY-SA 4.0", "Toyota_Innova_Crysta_2.4_Z_front_right.jpg"],
     ["Mahindra XUV700", "LuvsMG481", "CC BY-SA 4.0", "2023_Mahindra_XUV700_AX7L_front.jpg"],
     ["Toyota Fortuner Legender", "Ethan Llamas", "CC BY-SA 4.0", "Toyota_Fortuner_GUN165_Legender_2.8_Q_4x2_Platinum_White_Pearl_Mica.jpg"],
-    ["Mahindra Thar Roxx", "The Drivers Hub", "CC BY 4.0", "Mahindra_Thar_ROXX_on_dirt.jpg"],
+    ["Mahindra Thar", "DjDavid1998", "CC BY-SA 4.0", "Mahindra_Thar_Photoshoot_at_Perupalem_Beach_(West_Godavari_District,_AP,_India)_Djdavid.jpg"],
     ["Mercedes-Benz E-Class", "Alexander-93", "CC BY-SA 4.0", "Mercedes-Benz_W214_1X7A1841.jpg"],
     ["Force Traveller", "Biswarup Ganguly", "CC BY 3.0", "Force_Motors_-_Traveller_26_-_Agra_2014-05-14_4222.JPG"],
+    ["Mercedes-Benz Sprinter", "Kev22", "CC BY-SA 4.0", "Mercedes-Benz_Sprinter_City_(W906)_01.jpg"],
   ];
   $("#credits").innerHTML = CREDITS.map(([c, a, l, f]) => `${c}: <a href="https://commons.wikimedia.org/wiki/File:${f}" target="_blank" rel="noopener">${a}</a>, ${l}`).join(" · ") + ". Backgrounds removed and resized from Wikimedia Commons originals.";
   $("#yr").textContent = new Date().getFullYear();
@@ -173,7 +175,7 @@
   }
 
   /* ---------- loader: cars park in a lot from above, then the lot splits open ---------- */
-  const PAINT = { dzire: "#c9ccd1", city: "#f2f2f0", creta: "#e9eaec", ertiga: "#f4f4f2", innova: "#f1f1ef", xuv700: "#f0f0ee", fortuner: "#f6f6f4", thar: "#e7e7e5", eclass: "#f8f8f6", traveller: "#f3f3f1" };
+  const PAINT = { dzire: "#c9ccd1", city: "#f2f2f0", creta: "#e9eaec", ertiga: "#f4f4f2", innova: "#f1f1ef", xuv700: "#f0f0ee", fortuner: "#f6f6f4", thar: "#26282c", eclass: "#f8f8f6", traveller: "#f3f3f1", sprinter: "#f2f3f4" };
   const LEN = { sedan: 1, suv: 1.06, mpv: 1.06, lux: 1.1, van: 1.34 };
   const topCar = (c) => {
     const p = PAINT[c.k], van = c.cat === "van";
@@ -192,7 +194,7 @@
     if (!hasGsap || reduce) { lot.classList.add("is-done"); startHero(); return; }
     if (lenis) lenis.stop();
     document.documentElement.style.overflow = "hidden";
-    const top = $("#lotTop"), bot = $("#lotBot"), W = innerWidth, H = innerHeight, n = 5;
+    const top = $("#lotTop"), bot = $("#lotBot"), W = innerWidth, H = innerHeight, n = Math.ceil(CARS.length / 2); // equal slots in both rows
     const slotW = Math.min(240, W / n), x0 = (W - slotW * n) / 2;
     const carW = slotW * 0.62, carLen = Math.min(H * 0.34, carW * 2.15); // car width across the slot, length along it
     const slotD = Math.min(H * 0.5 - 30, carLen * 1.45);
