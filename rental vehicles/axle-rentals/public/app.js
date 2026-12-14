@@ -82,6 +82,12 @@
   });
   totop.addEventListener("click", () => goTo("#top"));
 
+  /* ---------- creme theme toggle ---------- */
+  const themer = $("#themer"), root = document.documentElement;
+  const syncTheme = () => { const on = root.classList.contains("creme"); themer.setAttribute("aria-pressed", on); themer.setAttribute("aria-label", on ? "Switch back to the dark theme" : "Switch to the creme theme"); $(".themer__l", themer).textContent = on ? "Dark" : "Creme"; $('meta[name="theme-color"]').content = on ? "#f4ecdc" : "#121418"; };
+  themer.addEventListener("click", () => { root.classList.toggle("creme"); try { localStorage.setItem("axle-theme", root.classList.contains("creme") ? "creme" : "dark"); } catch (e) {} syncTheme(); });
+  syncTheme();
+
   /* ---------- split headings into words ---------- */
   $$(".split").forEach((h) => {
     const walk = (node) => [...node.childNodes].forEach((n) => {
@@ -443,7 +449,8 @@
   /* ---------- section reveals ---------- */
   $$(".split").forEach((h) => gsap.from($$(".w>span", h), { yPercent: 110, duration: 1.1, stagger: 0.05, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%", once: true } }));
   gsap.utils.toArray(".kicker:not(.hero__k), .lead, .half, .field, .receipt, .tile, .acc details, .steps li").forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } }));
-  gsap.from(".half__car", { x: 120, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.15, scrollTrigger: { trigger: "#split2", start: "top 75%", once: true } });
+  // cars ease in with their cards; fromTo always lands at 0 even if the trigger fired before layout settled
+  $$(".half").forEach((h) => gsap.fromTo($(".half__car", h), { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%", toggleActions: "play none none none" } }));
 
   /* ---------- trips: cards deal in like a hand, then tilt under the cursor ---------- */
   const tripEls = $$(".trip");
