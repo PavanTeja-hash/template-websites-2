@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Axle &amp; Co. | Self-drive and chauffeur car rentals</title>
-<meta name="description" content="Rent sedans, SUVs, MPVs, luxury cars and tempo travellers, self-drive or with a chauffeur. See the real car, price your trip in seconds and book on WhatsApp.">
+<title>Axle &amp; Co. | Car rentals, drive yourself or with a driver</title>
+<meta name="description" content="Rent sedans, SUVs, MPVs, luxury cars and tempo travellers, drive yourself or with a driver. See the real car, price your trip in seconds and book on WhatsApp.">
 <meta name="theme-color" content="#121418">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="cars/fortuner.webp">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
+<div class="lot" id="lot" aria-hidden="true">
+  <div class="lot__half lot__top" id="lotTop"></div>
+  <div class="lot__half lot__bot" id="lotBot"></div>
+  <p class="lot__brand">Axle<b>&amp;</b>Co.</p>
+</div>
 <div class="veil" id="veil" aria-hidden="true"></div>
 
 <!-- NAV -->
@@ -35,7 +40,7 @@
   <canvas class="hero__road" id="road" aria-hidden="true"></canvas>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__in">
-    <p class="kicker hero__k"><span class="dot"></span>Self-drive and chauffeur rentals · Bengaluru</p>
+    <p class="kicker hero__k"><span class="dot"></span>Drive it yourself, or with a driver · Bengaluru</p>
     <h1 class="hero__h"><span class="ln"><span>Pick the car.</span></span><span class="ln"><span><em>Own the road.</em></span></span></h1>
     <p class="hero__p">Ten real vehicles, from a city sedan to a 17-seat traveller. See exactly what you get, price it in seconds, and have the keys at your door.</p>
     <div class="hero__btns">
@@ -44,13 +49,13 @@
     </div>
   </div>
   <div class="hero__car" id="heroCar">
-    <div class="carwrap"><img class="car" src="cars/fortuner.webp" alt="Toyota Fortuner Legender, white" width="1400" height="851"><span class="sweep" style="--m:url(cars/fortuner.webp)"></span></div>
+    <div class="carwrap"><img class="car" src="cars/fortuner.webp" alt="Toyota Fortuner Legender, white" width="1400" height="851"><span class="wheel" data-w="front"><i></i></span><span class="wheel" data-w="rear"><i></i></span><span class="sweep" style="--m:url(cars/fortuner.webp)"></span></div>
     <span class="shadow"></span>
   </div>
   <form class="quick" id="quick" autocomplete="off">
     <label><span>Pickup</span><input type="date" id="qFrom" required></label>
     <label><span>Return</span><input type="date" id="qTo" required></label>
-    <label><span>Drive</span><select id="qMode"><option value="self">Self-drive</option><option value="chf">With chauffeur</option></select></label>
+    <label><span>Drive</span><select id="qMode"><option value="self">Drive yourself</option><option value="chf">With driver</option></select></label>
     <label><span>Seats</span><select id="qSeats"><option value="0">Any</option><option value="5">5+</option><option value="7">7+</option><option value="12">12+</option></select></label>
     <button class="btn btn--amber" type="submit"><span>Find my car</span></button>
   </form>
@@ -89,7 +94,7 @@
       </ul>
     </aside>
     <div class="price" id="price">
-      <p class="price__l" id="prLabel">Self-drive from</p>
+      <p class="price__l" id="prLabel">Drive yourself from</p>
       <p class="price__v">₹<b id="prVal">6,000</b><small>/day</small></p>
       <a class="btn btn--amber magnet" id="rentThis" href="#fare"><span>Price my trip</span></a>
     </div>
@@ -111,18 +116,18 @@
       <article class="half" data-m="self">
         <img class="half__car" src="cars/thar.webp" alt="Mahindra Thar Roxx" loading="lazy">
         <p class="half__n">01</p>
-        <h3>Self-drive</h3>
+        <h3>Drive yourself</h3>
         <p class="half__p">Your keys, your playlist, your detours. Delivered to your door with a full tank.</p>
         <ul class="ticks"><li>300 km a day included</li><li>Zero-depreciation cover available</li><li>Refundable deposit, returned in 48 hours</li><li>Unlimited stops, no driver timings</li></ul>
-        <a class="link" href="#fare" data-go="#fare" data-mode="self">Price a self-drive &rarr;</a>
+        <a class="link" href="#fare" data-go="#fare" data-mode="self">Price a drive-yourself trip &rarr;</a>
       </article>
       <article class="half" data-m="chf">
         <img class="half__car" src="cars/eclass.webp" alt="Mercedes-Benz E-Class" loading="lazy">
         <p class="half__n">02</p>
-        <h3>With chauffeur</h3>
+        <h3>With a driver</h3>
         <p class="half__p">A verified, uniformed driver who knows the city and the highway. Sit back and arrive fresh.</p>
         <ul class="ticks"><li>Hourly, daily and outstation packages</li><li>Airport pickups with flight tracking</li><li>Fuel included in the package</li><li>Wedding and corporate fleets</li></ul>
-        <a class="link" href="#fare" data-go="#fare" data-mode="chf">Price a chauffeur trip &rarr;</a>
+        <a class="link" href="#fare" data-go="#fare" data-mode="chf">Price a trip with driver &rarr;</a>
       </article>
     </div>
   </div>
@@ -147,8 +152,8 @@
         </div>
         <div class="field">
           <p class="field__l">How you ride</p>
-          <div class="seg" id="cMode"><button data-v="self" class="is-on">Self-drive</button><button data-v="chf">With chauffeur</button><i class="seg__k"></i></div>
-          <p class="note" id="cModeNote" hidden>This vehicle comes with a chauffeur only.</p>
+          <div class="seg" id="cMode"><button data-v="self" class="is-on">Drive yourself</button><button data-v="chf">With driver</button><i class="seg__k"></i></div>
+          <p class="note" id="cModeNote" hidden>This vehicle comes with a driver only.</p>
         </div>
         <div class="field" id="fTrip" hidden>
           <p class="field__l">Trip type</p>
@@ -174,13 +179,13 @@
       <div class="receipt" id="receipt">
         <div class="receipt__top">
           <img id="rcCar" src="cars/fortuner.webp" alt="">
-          <div><p class="receipt__k">Your estimate</p><p class="receipt__n" id="rcName">Toyota Fortuner Legender</p><p class="receipt__m" id="rcMeta">Self-drive · 2 days · 450 km</p></div>
+          <div><p class="receipt__k">Your estimate</p><p class="receipt__n" id="rcName">Toyota Fortuner Legender</p><p class="receipt__m" id="rcMeta">Drive yourself · 2 days · 450 km</p></div>
         </div>
         <ul class="lines" id="rcLines"></ul>
         <div class="total"><span>Estimated total</span><p class="odo" id="odo" aria-live="polite"></p></div>
         <p class="dep" id="rcDep"></p>
         <a class="btn btn--amber btn--full magnet" id="rcBook" href="#" target="_blank" rel="noopener"><span>Book this on WhatsApp</span></a>
-        <p class="fine">Sample rates. Tolls, parking, state permits and taxes are extra where they apply. Self-drive fuel is on you; chauffeur packages include fuel.</p>
+        <p class="fine">Sample rates. Tolls, parking, state permits and taxes are extra where they apply. When you drive yourself, fuel is on you; trips with a driver include fuel.</p>
       </div>
     </div>
   </div>
@@ -195,14 +200,13 @@
     </div>
     <div class="trips__track" id="tripsTrack">
       <article class="trip"><span class="trip__n">01</span><h3>Airport runs</h3><p>Fixed fares to and from the airport, flight tracked, with an hour of free waiting.</p><img src="cars/city.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-trip="air">Airport fare &rarr;</a></article>
-      <article class="trip"><span class="trip__n">02</span><h3>Weekend escapes</h3><p>Coorg, Chikmagalur, Ooty. Pick a self-drive SUV on Friday, return it Monday.</p><img src="cars/thar.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-mode="self">Plan a getaway &rarr;</a></article>
+      <article class="trip"><span class="trip__n">02</span><h3>Weekend escapes</h3><p>Coorg, Chikmagalur, Ooty. Pick up an SUV to drive yourself on Friday, return it Monday.</p><img src="cars/thar.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-mode="self">Plan a getaway &rarr;</a></article>
       <article class="trip"><span class="trip__n">03</span><h3>Wedding fleets</h3><p>A decorated E-Class for the couple and matching cars for the family, all in one booking.</p><img src="cars/eclass.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-car="eclass">Price the fleet &rarr;</a></article>
       <article class="trip"><span class="trip__n">04</span><h3>Corporate monthly</h3><p>Dedicated cars and drivers for teams and executives, billed once a month.</p><img src="cars/innova.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-car="innova">Corporate rates &rarr;</a></article>
       <article class="trip"><span class="trip__n">05</span><h3>Outstation tours</h3><p>Multi-day trips across South India with a driver who handles the highway.</p><img src="cars/xuv700.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-trip="out">Outstation fare &rarr;</a></article>
       <article class="trip"><span class="trip__n">06</span><h3>Group travel</h3><p>Pilgrimages, offsites and family reunions in a 12 to 17 seat tempo traveller.</p><img src="cars/traveller.webp" alt="" loading="lazy"><a href="#fare" data-go="#fare" data-car="traveller">Group fare &rarr;</a></article>
     </div>
-    <div class="trips__bar"><i id="tripsFill"></i></div>
-  </div>
+      </div>
 </section>
 
 <!-- HOW IT WORKS -->
@@ -211,8 +215,8 @@
     <p class="kicker"><span class="dot"></span>How it works</p>
     <h2 class="h2 split">Keys in hand <em>in four turns.</em></h2>
     <div class="road" id="road2">
-      <svg class="road__svg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path id="roadPath" d="M0 200 C 180 200, 220 60, 400 60 S 640 200, 800 200 S 1040 60, 1200 60"/><path id="roadDash" d="M0 200 C 180 200, 220 60, 400 60 S 640 200, 800 200 S 1040 60, 1200 60"/></svg>
-      <span class="road__car" id="roadCar" aria-hidden="true"><svg viewBox="0 0 40 20"><rect x="2" y="3" width="36" height="14" rx="6"/><rect x="22" y="5" width="9" height="10" rx="2"/></svg></span>
+      <svg class="road__svg" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path id="roadEdge" d="M0 200 C 180 200, 220 60, 400 60 S 640 200, 800 200 S 1040 60, 1200 60"/><path id="roadPath" d="M0 200 C 180 200, 220 60, 400 60 S 640 200, 800 200 S 1040 60, 1200 60"/><path id="roadMid" d="M0 200 C 180 200, 220 60, 400 60 S 640 200, 800 200 S 1040 60, 1200 60"/></svg>
+      <span class="road__car" id="roadCar" aria-hidden="true"><svg viewBox="0 0 44 22"><rect class="b" x="1" y="2" width="42" height="18" rx="7"/><rect class="g" x="25" y="4.5" width="8" height="13" rx="2"/><rect class="g" x="6" y="5" width="6" height="12" rx="2"/><rect class="hl" x="40" y="3.5" width="3" height="4" rx="1"/><rect class="hl" x="40" y="14.5" width="3" height="4" rx="1"/></svg></span>
       <ol class="steps">
         <li><b>1</b><h3>Pick a car</h3><p>Browse the real fleet and choose what fits your trip.</p></li>
         <li><b>2</b><h3>Price it</h3><p>The calculator shows the full estimate before you commit.</p></li>
@@ -248,9 +252,9 @@
       <a class="btn btn--ghost magnet" href="https://wa.me/919000000000" target="_blank" rel="noopener"><span>Ask on WhatsApp</span></a>
     </div>
     <div class="acc" id="acc">
-      <details open><summary>What do I need for a self-drive rental?</summary><p>A valid driving licence held for at least two years, a government ID such as Aadhaar or passport, and the refundable security deposit shown in your estimate.</p></details>
-      <details><summary>How much is included in the price?</summary><p>Self-drive includes 300 km a day. Chauffeur packages include 80 km and 8 hours a day for local use, or a 250 km daily minimum for outstation trips. Extra kilometres are charged at the rate shown for each car.</p></details>
-      <details><summary>Who pays for fuel?</summary><p>For self-drive, the car comes with a full tank and should be returned the same way. For chauffeur trips, fuel is included in the package.</p></details>
+      <details open><summary>What do I need to drive the car myself?</summary><p>A valid driving licence held for at least two years, a government ID such as Aadhaar or passport, and the refundable security deposit shown in your estimate.</p></details>
+      <details><summary>How much is included in the price?</summary><p>Driving yourself includes 300 km a day. Trips with a driver include 80 km and 8 hours a day for local use, or a 250 km daily minimum for outstation trips. Extra kilometres are charged at the rate shown for each car.</p></details>
+      <details><summary>Who pays for fuel?</summary><p>If you drive yourself, the car comes with a full tank and should be returned the same way. For trips with a driver, fuel is included in the package.</p></details>
       <details><summary>When do I get my deposit back?</summary><p>Within 48 hours of returning the car, after a quick inspection, straight to the original payment method.</p></details>
       <details><summary>Can I take the car to another state?</summary><p>Yes. Interstate permits and tolls are charged at actuals and we can arrange permits in advance.</p></details>
       <details><summary>Do you decorate cars for weddings?</summary><p>Yes. Add floral decoration in the calculator and we will prepare the car to your theme.</p></details>
@@ -274,7 +278,7 @@
 <footer class="foot">
   <p class="foot__word" aria-hidden="true">AXLE&amp;CO.</p>
   <div class="wrap foot__grid">
-    <div><p class="foot__h">Axle &amp; Co. Rentals</p><p>Self-drive and chauffeur car rentals in Bengaluru.</p></div>
+    <div><p class="foot__h">Axle &amp; Co. Rentals</p><p>Car rentals in Bengaluru. Drive yourself or ride with a driver.</p></div>
     <div><p class="foot__h">Visit</p><p>Indiranagar, Bengaluru 560038</p><p>Open every day, 6 am to 11 pm</p></div>
     <div><p class="foot__h">Talk</p><p><a class="nowrap" href="tel:+919000000000">090000 00000</a></p><p><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a></p></div>
     <div><p class="foot__h">Explore</p><p><a href="#fleet" data-go="#fleet">Fleet</a> · <a href="#fare" data-go="#fare">Fares</a> · <a href="#faq" data-go="#faq">FAQ</a></p></div>
@@ -290,6 +294,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

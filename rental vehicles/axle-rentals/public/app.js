@@ -19,8 +19,8 @@
     { k: "xuv700", make: "Mahindra", name: "XUV700", cls: "7-seat SUV", cat: "suv", seats: 7, bags: 3, fuel: "Diesel", gear: "Automatic", nose: "R", self: 4200, chf: 4400, xkm: 19, dep: 10000, air: 2000 },
     { k: "fortuner", make: "Toyota", name: "Fortuner Legender", cls: "Full-size SUV", cat: "suv", seats: 7, bags: 4, fuel: "Diesel", gear: "Automatic", nose: "L", self: 6000, chf: 6500, xkm: 24, dep: 15000, air: 2600 },
     { k: "thar", make: "Mahindra", name: "Thar Roxx", cls: "Off-roader", cat: "suv", seats: 5, bags: 2, fuel: "Diesel", gear: "Manual / Auto", nose: "L", self: 4500, chf: 5000, xkm: 20, dep: 12000, air: 2100 },
-    { k: "eclass", make: "Mercedes-Benz", name: "E-Class", cls: "Luxury sedan, chauffeur only", cat: "lux", seats: 4, bags: 3, fuel: "Petrol / Diesel", gear: "Automatic", nose: "L", self: 0, chf: 12000, xkm: 60, dep: 0, air: 5500 },
-    { k: "traveller", make: "Force", name: "Tempo Traveller", cls: "12 to 17 seats, chauffeur only", cat: "van", seats: 17, bags: 10, fuel: "Diesel", gear: "Manual", nose: "R", self: 0, chf: 6500, xkm: 26, dep: 0, air: 3800 },
+    { k: "eclass", make: "Mercedes-Benz", name: "E-Class", cls: "Luxury sedan, with driver only", cat: "lux", seats: 4, bags: 3, fuel: "Petrol / Diesel", gear: "Automatic", nose: "L", self: 0, chf: 12000, xkm: 60, dep: 0, air: 5500 },
+    { k: "traveller", make: "Force", name: "Tempo Traveller", cls: "12 to 17 seats, with driver only", cat: "van", seats: 17, bags: 10, fuel: "Diesel", gear: "Manual", nose: "R", self: 0, chf: 6500, xkm: 26, dep: 0, air: 3800 },
   ];
   const CREDITS = [
     ["Maruti Suzuki Dzire", "Biswarup Ganguly", "CC BY 3.0", "Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG"],
@@ -137,19 +137,94 @@
   const tk = $("#ticker"); const names = CARS.map((c) => `<span>${c.name}</span><i>✦</i>`).join("");
   tk.innerHTML = names + names;
 
-  /* ---------- hero entrance ---------- */
-  if (hasGsap && !reduce) {
+  /* ---------- hero: the car is driven in from the distance, wheels turning ---------- */
+  // wheel centres and radii as fractions of the Fortuner photo (rx across, ry up and down)
+  const WHEELS = { front: { cx: 0.355, cy: 0.785, rx: 0.066, ry: 0.162 }, rear: { cx: 0.062, cy: 0.64, rx: 0.042, ry: 0.15 } };
+  const IMW = 1400, IMH = 851;
+  function layWheels() {
+    const img = $("#heroCar .car"); const w = img.clientWidth; if (!w) return; const s = w / IMW;
+    $$("#heroCar .wheel").forEach((el) => {
+      const d = WHEELS[el.dataset.w], D = d.ry * IMH * s * 2, k = (d.rx * IMW) / (d.ry * IMH);
+      Object.assign(el.style, { width: D + "px", height: D + "px", left: d.cx * w - D / 2 + "px", top: d.cy * IMH * s - D / 2 + "px", transform: `scaleX(${k})` });
+      const i = $("i", el);
+      i.style.backgroundImage = "url(cars/fortuner.webp)";
+      i.style.backgroundSize = `${(IMW * s) / k}px ${IMH * s}px`;
+      i.style.backgroundPosition = `${-(d.cx * IMW * s) / k + D / 2}px ${-(d.cy * IMH * s) + D / 2}px`;
+    });
+  }
+  addEventListener("resize", layWheels);
+  function startHero() {
+    layWheels();
+    if (!hasGsap || reduce) return;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     tl.from(".hero__k", { y: 20, opacity: 0, duration: 1 })
       .from(".hero__h .ln>span", { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.1)
       .from(".hero__p, .hero__btns", { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.45)
-      .from("#heroCar .carwrap", { x: () => innerWidth * 0.7, skewX: -12, filter: "blur(10px)", duration: 1.6, ease: "power4.out" }, 0.25)
-      .from("#heroCar .shadow", { opacity: 0, scaleX: 0.3, duration: 1.2 }, 0.9)
-      .to("#heroCar .carwrap", { y: 4, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.6)
-      .add(() => $("#heroCar .sweep").classList.add("go"), 1.7)
-      .from("#quick", { y: 40, opacity: 0, duration: 1 }, 0.9);
+      .from("#quick", { y: 40, opacity: 0, duration: 1 }, 0.8);
+    // from the vanishing point to the kerb: small, high and hazy, growing as it nears
+    const cw = $("#heroCar .carwrap");
+    tl.fromTo(cw, { scale: 0.12, xPercent: -70, yPercent: -95, filter: "blur(3px) brightness(.55)" },
+      { scale: 1, xPercent: 0, yPercent: 0, filter: "blur(0px) brightness(1)", duration: 2.1, ease: "power3.out" }, 0)
+      .from("#heroCar .shadow", { opacity: 0, scaleX: 0.2, duration: 1.8, ease: "power3.out" }, 0.2)
+      .set("#heroCar .wheel", { opacity: 1 }, 0)
+      .fromTo("#heroCar .wheel i", { rotation: 0 }, { rotation: -1440, duration: 2.1, ease: "power3.out" }, 0)
+      .fromTo("#heroCar .wheel i", { filter: "blur(2.5px)" }, { filter: "blur(0px)", duration: 2.1, ease: "power2.out" }, 0)
+      .to("#heroCar .wheel", { opacity: 0, duration: 0.25 }, 2.1)
+      .to(cw, { y: 5, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.0)
+      .add(() => $("#heroCar .sweep").classList.add("go"), 2.15);
     gsap.to("#heroCar", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    if (fine) addEventListener("mousemove", (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; gsap.to("#heroCar .carwrap", { rotationY: x * -10, rotationX: y * 4, x: x * 20, duration: 1.2, ease: "power3.out", transformPerspective: 1200 }); });
+    if (fine) addEventListener("mousemove", (e) => { if (tl.isActive()) return; const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; gsap.to(cw, { rotationY: x * -10, rotationX: y * 4, x: x * 20, duration: 1.2, ease: "power3.out", transformPerspective: 1200 }); });
+  }
+
+  /* ---------- loader: cars park in a lot from above, then the lot splits open ---------- */
+  const PAINT = { dzire: "#c9ccd1", city: "#f2f2f0", creta: "#e9eaec", ertiga: "#f4f4f2", innova: "#f1f1ef", xuv700: "#f0f0ee", fortuner: "#f6f6f4", thar: "#e7e7e5", eclass: "#f8f8f6", traveller: "#f3f3f1" };
+  const LEN = { sedan: 1, suv: 1.06, mpv: 1.06, lux: 1.1, van: 1.34 };
+  const topCar = (c) => {
+    const p = PAINT[c.k], van = c.cat === "van";
+    // drawn facing right, 100 x 46 units
+    return `<svg viewBox="0 0 100 46"><rect x="2" y="3" width="96" height="40" rx="${van ? 6 : 13}" fill="${p}"/>
+      <rect x="${van ? 64 : 58}" y="7" width="${van ? 12 : 13}" height="32" rx="4" fill="#1c2128"/>
+      <rect x="${van ? 10 : 16}" y="8" width="${van ? 52 : 40}" height="30" rx="5" fill="${van ? p : "#2a3038"}" opacity="${van ? 1 : 0.9}"/>
+      ${van ? '<rect x="12" y="9" width="50" height="28" rx="3" fill="#dcdcd8"/>' : `<rect x="22" y="10" width="34" height="26" rx="4" fill="${p}"/>`}
+      <rect x="8" y="8" width="7" height="30" rx="3" fill="#1c2128" opacity=".85"/>
+      <rect x="66" y="0" width="6" height="5" rx="2" fill="${p}"/><rect x="66" y="41" width="6" height="5" rx="2" fill="${p}"/>
+      <rect x="94" y="6" width="4" height="8" rx="2" fill="#fff6c8"/><rect x="94" y="32" width="4" height="8" rx="2" fill="#fff6c8"/>
+      <rect x="2" y="6" width="3" height="8" rx="1.5" fill="#e0382b"/><rect x="2" y="32" width="3" height="8" rx="1.5" fill="#e0382b"/></svg>`;
+  };
+  function runLoader() {
+    const lot = $("#lot");
+    if (!hasGsap || reduce) { lot.classList.add("is-done"); startHero(); return; }
+    if (lenis) lenis.stop();
+    document.documentElement.style.overflow = "hidden";
+    const top = $("#lotTop"), bot = $("#lotBot"), W = innerWidth, H = innerHeight, n = 5;
+    const slotW = Math.min(240, W / n), x0 = (W - slotW * n) / 2;
+    const carW = slotW * 0.62, carLen = Math.min(H * 0.34, carW * 2.15); // car width across the slot, length along it
+    const slotD = Math.min(H * 0.5 - 30, carLen * 1.45);
+    [top, bot].forEach((half, hIdx) => { for (let i = 0; i < n; i++) { const s = document.createElement("div"); s.className = "slot"; Object.assign(s.style, { left: x0 + i * slotW + "px", width: slotW + "px", height: slotD + "px" }); s.innerHTML = `<b>${hIdx ? "B" : "A"}${i + 1}</b>`; half.append(s); } });
+    const tl = gsap.timeline({ onComplete: () => { lot.classList.add("is-done"); document.documentElement.style.overflow = ""; lenis && lenis.start(); ScrollTrigger.refresh(); } });
+    CARS.forEach((c, i) => {
+      const isTop = i < n, idx = i % n, half = isTop ? top : bot;
+      const L = carLen * (LEN[c.cat] || 1) * 0.86, Wd = carW;
+      const el = document.createElement("div"); el.className = "pcar"; el.innerHTML = topCar(c);
+      Object.assign(el.style, { width: L + "px", height: Wd + "px", marginLeft: -L / 2 + "px", marginTop: -Wd / 2 + "px" });
+      half.append(el);
+      // coordinates inside its half; the aisle is the seam between the halves
+      const cx = x0 + idx * slotW + slotW / 2;
+      const aisleY = isTop ? H / 2 : 0, laneY = isTop ? H / 2 - Wd * 0.7 : Wd * 0.7;
+      const parkY = isTop ? slotD - L / 2 - 6 : H / 2 - slotD + L / 2 + 6;
+      const startX = W + L + idx * 40;
+      gsap.set(el, { x: startX, y: laneY, rotation: 180 });
+      const t0 = 0.15 + i * 0.13;
+      tl.to(el, { x: cx + (isTop ? 0 : 0), duration: 0.75, ease: "power2.out" }, t0)
+        .to(el, { rotation: isTop ? -90 : 90, duration: 0.5, ease: "power2.inOut" }, t0 + 0.55)
+        .to(el, { y: isTop ? parkY : parkY, duration: 0.55, ease: "power3.out" }, t0 + 0.62);
+      void aisleY;
+    });
+    tl.to(".lot__brand", { opacity: 1, duration: 0.4 }, 1.2)
+      .to(".lot__brand", { opacity: 0, duration: 0.3 }, 2.7)
+      .add(() => startHero(), 3.05)
+      .to(top, { yPercent: -102, duration: 1, ease: "expo.inOut" }, 2.8)
+      .to(bot, { yPercent: 102, duration: 1, ease: "expo.inOut" }, 2.8);
   }
 
   /* ---------- quick search ---------- */
@@ -191,7 +266,7 @@
   function fillSpec(c) {
     const set = (id, v) => ($(id).textContent = v);
     set("#spMake", c.make); set("#spName", c.name); set("#spCls", c.cls); set("#spSeats", c.seats); set("#spBags", c.bags); set("#spFuel", c.fuel); set("#spGear", c.gear);
-    $("#prLabel").textContent = c.self ? "Self-drive from" : "With chauffeur from";
+    $("#prLabel").textContent = c.self ? "Drive yourself from" : "With driver from";
     const to = c.self || c.chf;
     hasGsap ? gsap.to(priceObj, { v: to, duration: 0.9, ease: "power3.out", onUpdate: () => ($("#prVal").textContent = inr(priceObj.v)) }) : ($("#prVal").textContent = inr(to));
     scramble($("#stWord"), c.name.split(" ")[0].toUpperCase());
@@ -255,6 +330,7 @@
   stage.addEventListener("mouseleave", () => hasGsap && gsap.to($(".carwrap", curEl), { rotationY: 0, rotationX: 0, duration: 1.2, ease: "power3.out" }));
   $("#rentThis").addEventListener("click", (e) => { e.preventDefault(); calcSet({ car: CARS[cur].k }); goTo("#fare"); });
   fillSpec(CARS[cur]);
+  { let ran = false; const go = () => { if (!ran) { ran = true; runLoader(); } }; const im = $("#heroCar .car"); im.complete ? go() : im.addEventListener("load", go); setTimeout(go, 1200); }
   // first reveal of the stage
   if (hasGsap && !reduce) ScrollTrigger.create({ trigger: stage, start: "top 70%", once: true, onEnter: () => {
     const w = $(".carwrap", curEl);
@@ -321,7 +397,7 @@
       L.push([`${inr(incl)} km included`, 0, "incl"]);
       if (extra) L.push([`Extra ${inr(extra)} km × ₹${c.xkm}`, extra * c.xkm]);
     } else if (S.trip === "local") {
-      if (S.unit === "h") { const rate = Math.round(c.chf / 8), incl = S.dur * 10, extra = Math.max(0, S.km - incl); L.push([`Chauffeur, ${S.dur} hrs × ₹${inr(rate)}`, rate * S.dur]); L.push([`${incl} km included`, 0, "incl"]); if (extra) L.push([`Extra ${inr(extra)} km × ₹${c.xkm}`, extra * c.xkm]); }
+      if (S.unit === "h") { const rate = Math.round(c.chf / 8), incl = S.dur * 10, extra = Math.max(0, S.km - incl); L.push([`Driver, ${S.dur} hrs × ₹${inr(rate)}`, rate * S.dur]); L.push([`${incl} km included`, 0, "incl"]); if (extra) L.push([`Extra ${inr(extra)} km × ₹${c.xkm}`, extra * c.xkm]); }
       else { const incl = 80 * S.dur, extra = Math.max(0, S.km - incl); L.push([`8 hr / 80 km package × ${S.dur}`, c.chf * S.dur]); L.push([`${inr(incl)} km included`, 0, "incl"]); if (extra) L.push([`Extra ${inr(extra)} km × ₹${c.xkm}`, extra * c.xkm]); }
     } else if (S.trip === "out") {
       const minKm = 250 * S.dur, billed = Math.max(S.km, minKm);
@@ -337,9 +413,9 @@
     $("#rcLines").innerHTML = L.map(([t, v, f]) => `<li${f ? ' class="minus"' : ""}><span>${t}</span><b>${f ? "Included" : "₹" + inr(v)}</b></li>`).join("");
     if (animate && hasGsap && !reduce) gsap.from("#rcLines li", { x: 10, opacity: 0, duration: 0.4, stagger: 0.03, ease: "power2.out", overwrite: true });
     odo(total);
-    $("#rcDep").textContent = S.mode === "self" ? `Refundable deposit ₹${inr(c.dep)}, collected at handover.` : "No deposit for chauffeur trips.";
+    $("#rcDep").textContent = S.mode === "self" ? `Refundable deposit ₹${inr(c.dep)}, collected at handover.` : "No deposit for trips with a driver.";
     $("#rcCar").src = src(c.k); $("#rcName").textContent = `${c.make} ${c.name}`;
-    const mt = S.mode === "self" ? "Self-drive" : { local: "Chauffeur, local", out: "Chauffeur, outstation", air: "Airport transfer" }[S.trip];
+    const mt = S.mode === "self" ? "Drive yourself" : { local: "With driver, local", out: "With driver, outstation", air: "Airport transfer" }[S.trip];
     $("#rcMeta").textContent = `${mt} · ${air ? "" : $("#cDurO").textContent + " · "}${inr(S.km)} km`;
     const msg = `Hi Axle & Co., I'd like to book:\n${c.make} ${c.name}\n${mt}${air ? (S.ret ? ", return" : ", one way") : ", " + $("#cDurO").textContent}\n${S.km} km\nEstimate: ₹${inr(total)}`;
     $("#rcBook").href = "https://wa.me/919000000000?text=" + encodeURIComponent(msg);
@@ -371,27 +447,32 @@
   gsap.utils.toArray(".kicker:not(.hero__k), .lead, .half, .field, .receipt, .tile, .acc details, .steps li").forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } }));
   gsap.from(".half__car", { x: 120, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.15, scrollTrigger: { trigger: "#split2", start: "top 75%", once: true } });
 
-  /* ---------- trips: horizontal scroll (desktop) ---------- */
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 761px)", () => {
-    const track = $("#tripsTrack");
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: "#trips", start: "top top", end: () => "+=" + dist(), pin: "#tripsPin", scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
-      onUpdate: (st) => gsap.set("#tripsFill", { scaleX: st.progress }) } });
-    $$(".trip img").forEach((im) => gsap.fromTo(im, { x: 60 }, { x: -20, ease: "none", scrollTrigger: { trigger: "#trips", start: "top top", end: () => "+=" + dist(), scrub: true } }));
+  /* ---------- trips: cards deal in like a hand, then tilt under the cursor ---------- */
+  const tripEls = $$(".trip");
+  gsap.set(tripEls, { transformPerspective: 1400 });
+  ScrollTrigger.batch(tripEls, { start: "top 88%", once: true, onEnter: (b) => {
+    gsap.fromTo(b, { y: 120, rotationX: -55, rotationZ: (i) => (i % 2 ? 4 : -4), opacity: 0, transformOrigin: "50% 100%" },
+      { y: 0, rotationX: 0, rotationZ: 0, opacity: 1, duration: 1.2, stagger: 0.12, ease: "expo.out" });
+    gsap.fromTo(b.map((t) => $("img", t)), { x: 220, opacity: 0 }, { x: 0, opacity: 1, duration: 1.3, stagger: 0.12, delay: 0.25, ease: "power4.out" });
+  } });
+  if (fine) tripEls.forEach((t) => {
+    t.addEventListener("mousemove", (e) => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.setProperty("--mx", x * 100 + "%"); t.style.setProperty("--my", y * 100 + "%");
+      gsap.to(t, { rotationY: (x - 0.5) * 10, rotationX: (0.5 - y) * 8, duration: 0.6, ease: "power3.out" }); });
+    t.addEventListener("mouseleave", () => gsap.to(t, { rotationY: 0, rotationX: 0, duration: 0.9, ease: "power3.out" }));
   });
 
   /* ---------- how: a car drives the road ---------- */
   const path = $("#roadPath"), rc = $("#roadCar"), svg = $(".road__svg"), stepsLi = $$(".steps li");
   if (path && getComputedStyle(svg).display !== "none") {
-    const len = path.getTotalLength();
-    const dash = $("#roadDash"); dash.style.strokeDasharray = `${len}`; dash.style.strokeDashoffset = len;
-    const pos = { p: 0 };
+    const len = path.getTotalLength(), pos = { p: 0 };
     const place = () => {
-      const p = pos.p, pt = path.getPointAtLength(p * len), pt2 = path.getPointAtLength(Math.min(len, p * len + 2));
-      const b = svg.getBoundingClientRect(), sxs = b.width / 1200, sys = b.height / 260;
-      rc.style.transform = `translate(${pt.x * sxs}px,${pt.y * sys}px) rotate(${Math.atan2((pt2.y - pt.y) * sys, (pt2.x - pt.x) * sxs)}rad)`;
-      dash.style.strokeDashoffset = len * (1 - p);
+      const p = pos.p, a = path.getPointAtLength(p * len), b2 = path.getPointAtLength(Math.min(len, p * len + 2));
+      const bb = svg.getBoundingClientRect(), sx = bb.width / 1200, sy = bb.height / 260;
+      const dx = (b2.x - a.x) * sx, dy = (b2.y - a.y) * sy, m = Math.hypot(dx, dy) || 1;
+      // keep left: shift onto the left lane of the direction of travel (India drives on the left)
+      const off = 15, nx = (dy / m) * off, ny = (-dx / m) * off;
+      rc.style.transform = `translate(${a.x * sx + nx}px,${a.y * sy + ny}px) rotate(${Math.atan2(dy, dx)}rad)`;
       stepsLi.forEach((li, i) => li.classList.toggle("is-on", p >= i / 4 + 0.02));
     };
     gsap.to(pos, { p: 1, ease: "none", onUpdate: place, scrollTrigger: { trigger: "#road2", start: "top 75%", end: "bottom 45%", scrub: 0.8 } });
