@@ -166,10 +166,6 @@
     tl.fromTo(cw, { scale: 0.12, xPercent: -70, yPercent: -95, filter: "blur(3px) brightness(.55)" },
       { scale: 1, xPercent: 0, yPercent: 0, filter: "blur(0px) brightness(1)", duration: 2.1, ease: "power3.out" }, 0)
       .from("#heroCar .shadow", { opacity: 0, scaleX: 0.2, duration: 1.8, ease: "power3.out" }, 0.2)
-      .set("#heroCar .wheel", { opacity: 1 }, 0)
-      .fromTo("#heroCar .wheel i", { rotation: 0 }, { rotation: -1440, duration: 2.1, ease: "power3.out" }, 0)
-      .fromTo("#heroCar .wheel i", { filter: "blur(2.5px)" }, { filter: "blur(0px)", duration: 2.1, ease: "power2.out" }, 0)
-      .to("#heroCar .wheel", { opacity: 0, duration: 0.25 }, 2.1)
       .to(cw, { y: 5, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.0)
       .add(() => $("#heroCar .sweep").classList.add("go"), 2.15);
     gsap.to("#heroCar", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
