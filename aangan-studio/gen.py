@@ -159,7 +159,7 @@ def home():
     <p class="eyebrow vh__eye">Interior design studio · Bengaluru</p>
     <h1 class="vh__h" data-split>Design your home <em>before</em> you build it.</h1>
     <p class="vh__p">We plan every room in 3D, so you can walk through it, change it and love it before work starts.</p>
-    <div class="vh__cta"><a class="btn btn--light" href="contact.html">Book a free consultation</a><a class="btn btn--glass" href="#tour">Walk through in 3D {ARR}</a></div>
+    <div class="vh__cta"><a class="btn btn--light" href="contact.html">Book a <span class="vh__x">free </span>consultation</a><a class="btn btn--glass" href="#tour">Walk<span class="vh__x"> through</span> in 3D {ARR}</a></div>
   </div>
   <div class="vh__bar wrap"><div class="vh__segs">{segs}</div><p class="vh__credit">Inspiration footage from Pexels</p></div>
 </section>

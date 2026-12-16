@@ -494,3 +494,17 @@ em{font-family:var(--s);font-style:italic;font-weight:400;letter-spacing:-.01em;
 }
 @media (pointer:coarse){.stage__c{touch-action:pan-y}[data-engine=planner],[data-engine=styles]{touch-action:none}}
 @media (max-width:760px){.mo figcaption{font-size:12px;padding:6px 10px;left:8px;bottom:8px;max-width:calc(100% - 16px)}}
+/* portrait hero: text up top, video subject stays clear */
+@media (max-aspect-ratio:4/5){
+  .vh{justify-content:space-between}
+  .vh__in{padding-top:clamp(22px,4.5vh,48px);padding-bottom:0}
+  .vh__shade{background:linear-gradient(180deg,rgba(14,12,10,.78) 0%,rgba(14,12,10,.5) 30%,rgba(14,12,10,.08) 55%,rgba(14,12,10,0) 72%,rgba(14,12,10,.45) 100%)}
+  .vh__p{margin:12px 0 18px}
+}
+@media (max-width:760px){
+  .vh__h{font-size:clamp(36px,10.4vw,52px)}
+  .vh__p{font-size:15px;line-height:1.45;margin:10px 0 16px;max-width:34ch}
+  .vh__cta{flex-wrap:nowrap;gap:8px}
+  .vh__cta .btn{flex:0 1 auto;height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
+  .vh__x{display:none}
+}
