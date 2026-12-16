@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Devprayag | Outdoor wedding and lawn party venue, Kambipura, Bengaluru</title>
+<meta name="description" content="Devprayag is an outdoor wedding and event venue in Kambipura, Bengaluru: a carved-pillar courtyard, a 30 x 15 ft Grand Stage, a central lawn for about 200, a stone amphitheatre, open-sided dining and a stepped Kalyani water body.">
+<meta name="theme-color" content="#2a1712">
+<meta property="og:title" content="Devprayag, Bengaluru">
+<meta property="og:description" content="Six spaces, one celebration. Courtyard, Grand Stage, lawn, amphitheatre, dining and the Kalyani.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://devprayagblr.com">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/examples/jsm/postprocessing/Pass.js": "./vendor/three-addons/Pass.js",
+  "postprocessing": "./vendor/postprocessing.min.js",
+  "n8ao": "./vendor/n8ao.min.js"
+} }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EventVenue","name":"Devprayag","telephone":"+91 97316 88100","email":"devprayag.blr@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Good Earth Malhar Ave, Kambipura","addressLocality":"Bengaluru","postalCode":"560060","addressRegion":"Karnataka","addressCountry":"IN"},"url":"https://devprayagblr.com","sameAs":["https://www.instagram.com/devprayag.blr"]}
+</script>
+</head>
+<body data-theme="day" class="is-loading">
+
+<!-- ================= INTRO: two rivers meet ================= -->
+<div class="door" id="door" aria-hidden="true">
+  <div class="door__wall"></div>
+  <div class="door__frame">
+    <svg class="door__arch" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+      <path class="door__line door__line--a" d="M40 30 C 70 140, 170 170, 200 300" />
+      <path class="door__line door__line--b" d="M360 30 C 330 140, 230 170, 200 300" />
+      <path class="door__line door__line--c" d="M200 300 V 392" />
+      <g class="door__fan"><circle cx="200" cy="300" r="22"/><circle cx="200" cy="300" r="44"/><circle cx="200" cy="300" r="70"/></g>
+    </svg>
+    <div class="door__glow"></div>
+  </div>
+  <div class="door__type">
+    <p class="mono door__time">Kambipura &middot; Bengaluru</p>
+    <p class="door__word">Dev<em>prayag</em></p>
+    <p class="mono door__sub">Where it all comes together</p>
+  </div>
+  <button class="door__skip mono" type="button" aria-label="Skip intro">Skip</button>
+</div>
+
+<div class="veil" aria-hidden="true"></div>
+<canvas class="bokeh" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="Devprayag, back to top">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 3c3 7 7 9 10 12M23 3c-3 7-7 9-10 12M13 15v9"/></svg>
+    <span>Dev<em>prayag</em></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#spaces">Spaces</a>
+    <a href="#kalyani">Kalyani</a>
+    <a href="#walk">Walk</a>
+    <a href="#plan">Plan</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="nav__sound mono" type="button" aria-pressed="false" aria-label="Turn evening sound on"><span class="eq"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button>
+  <a class="btn btn--gold nav__cta magnetic" href="#rsvp">Check your date</a>
+  <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#arrival"><span class="mono">I</span>The confluence</a>
+    <a href="#spaces"><span class="mono">II</span>Six spaces</a>
+    <a href="#kalyani"><span class="mono">III</span>The Kalyani</a>
+    <a href="#walk"><span class="mono">IV</span>Walk the venue</a>
+    <a href="#plan"><span class="mono">V</span>Plan your day</a>
+    <a href="#gallery"><span class="mono">VII</span>Gallery</a>
+    <a href="#faq"><span class="mono">VIII</span>Questions</a>
+  </nav>
+  <a class="btn btn--gold" href="#rsvp">Check your date</a>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-time="4:30 PM">
+  <div class="hero__media">
+    <canvas class="hero__gl" aria-hidden="true"></canvas>
+    <div class="hero__fallback">
+      <img data-img="kalyani" data-eager alt="">
+      <img data-img="courtyard" alt="">
+      <img data-img="stage" alt="">
+      <img data-img="amphi" alt="">
+    </div>
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="hero__grid">
+    <p class="hero__kicker mono"><span class="dot"></span>Kambipura, Bengaluru</p>
+    <h1 class="hero__title" aria-label="Devprayag">
+      <span class="ln"><span class="w">Dev</span></span>
+      <span class="ln ln--2"><span class="w"><em>prayag</em></span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__lede">An outdoor venue of brick, stone and water. A carved courtyard, a Grand Stage, a lawn for <b>about 200 seated</b>, an amphitheatre, open-sided dining and a stepped Kalyani for the haldi.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold magnetic" href="#rsvp">Check your date</a>
+        <a class="btn btn--line" href="#walk">Walk the venue</a>
+      </div>
+    </div>
+    <div class="hero__index mono"><span data-hi>01</span> / 04 <span class="hero__cap" data-hcap>The Kalyani</span></div>
+    <p class="hero__hint mono">Move to ripple the water</p>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Courtyard</span><b></b><span>Grand Stage</span><b></b><span>Central Lawn</span><b></b><span>Amphitheatre</span><b></b><span>Dining</span><b></b><span>Kalyani</span><b></b>
+    <span>Courtyard</span><b></b><span>Grand Stage</span><b></b><span>Central Lawn</span><b></b><span>Amphitheatre</span><b></b><span>Dining</span><b></b><span>Kalyani</span><b></b>
+  </div>
+</div>
+
+<!-- ================= I. THE CONFLUENCE ================= -->
+<section class="arrival chapter" id="arrival" data-time="4:40 PM">
+  <header class="chap">
+    <span class="chap__n mono">I</span><span class="chap__t mono">The name</span><span class="chap__rule"></span><span class="chap__name mono">The confluence</span>
+  </header>
+  <div class="arrival__grid">
+    <h2 class="display split">Two rivers meet, <em>and become one.</em></h2>
+    <figure class="arch arch--tall reveal-img"><img data-img="courtyard" alt=""></figure>
+    <div class="arrival__copy">
+      <p class="lead reveal">Devprayag is the place where the Bhagirathi and the Alaknanda join to become the Ganga. In Kambipura, off Good Earth Malhar Avenue, it is the name of a venue built for the same idea: two families, one celebration.</p>
+      <p class="reveal">Turned wooden pillars and terracotta jali in the courtyard. Exposed red brick and a teal band on the Grand Stage. Local stone in the amphitheatre steps. And at the heart of it, a stepped Kalyani that fills with petals for the haldi.</p>
+      <p class="badge mono reveal"><i></i>Six spaces, one venue</p>
+    </div>
+    <figure class="arch arch--small reveal-img"><img data-img="kalyani2" alt=""></figure>
+  </div>
+  <ul class="glance">
+    <li><b data-count="6">0</b><span>spaces, open to each other</span></li>
+    <li><b>30 x 15</b><span>ft Grand Stage</span></li>
+    <li><b data-count="200">0</b><span>seated on the central lawn, about</span></li>
+    <li><b data-count="90">0</b><span>per seating in the dining hall</span></li>
+    <li><b data-count="70">0</b><span>in the amphitheatre, about</span></li>
+    <li><b data-count="3">0</b><span>rooms included with the venue</span></li>
+  </ul>
+  <p class="foot mono">Figures from the venue's own site, devprayagblr.com.</p>
+</section>
+
+<!-- ================= II. SPACES (ripples) ================= -->
+<section data-full class="spaces" id="spaces" data-time="4:55 PM">
+  <header class="chap chap--abs">
+    <span class="chap__n mono">II</span><span class="chap__t mono">Six spaces</span><span class="chap__rule"></span><span class="chap__name mono">Spaces</span>
+  </header>
+  <div class="spaces__stage" tabindex="0" aria-roledescription="carousel" aria-label="The six spaces of Devprayag. Drag, swipe or use the arrow keys.">
+    <article class="space" data-img="courtyard">
+      <div class="space__photo"><img data-img="courtyard" alt=""></div>
+      <div class="space__text"><p class="mono">01 &middot; The Courtyard</p><h3>Where guests <em>arrive</em></h3><p>Turned wooden pillars, rubble stone walls, terracotta jali screens and brass lamp stacks under a tiled roof on a steel frame, beside a still water body.</p><ul class="mono"><li>Welcome and first photographs</li><li>Small ceremonies</li></ul></div>
+    </article>
+    <article class="space" data-img="stage">
+      <div class="space__photo"><img data-img="stage" alt=""></div>
+      <div class="space__text"><p class="mono">02 &middot; The Grand Stage</p><h3>Brick, teal and a <em>curved roof</em></h3><p>A 30 x 15 ft stage of exposed brick under a curved metal roof, with two furnished, air-conditioned rooms behind it and a raised pedestal for showering petals.</p><ul class="mono"><li>30 x 15 ft</li><li>2 AC rooms behind</li></ul></div>
+    </article>
+    <article class="space" data-img="lawn">
+      <div class="space__photo"><img data-img="lawn" alt=""></div>
+      <div class="space__text"><p class="mono">03 &middot; The Central Lawn</p><h3>The heart of <em>the day</em></h3><p>The largest single space, ringed with rustic stone benches and a glass gazebo. Dress it with drapes, or cover it with a waterproof tent when the weather turns.</p><ul class="mono"><li>About 200 seated</li><li>Tent ready</li></ul></div>
+    </article>
+    <article class="space" data-img="amphi">
+      <div class="space__photo"><img data-img="amphi" alt=""></div>
+      <div class="space__text"><p class="mono">04 &middot; The Amphitheatre</p><h3>Stone steps, <em>painted walls</em></h3><p>Tiered local stone and brick around a central stage, beside a mural wall and a tree hung with strands of light. For sangeets, rituals, performances and small conferences.</p><ul class="mono"><li>About 70 seated</li><li>Small pantry</li></ul></div>
+    </article>
+    <article class="space" data-img="dining">
+      <div class="space__photo"><img data-img="dining" alt=""></div>
+      <div class="space__text"><p class="mono">05 &middot; Dining</p><h3>Open sides, <em>high roof</em></h3><p>A breezy hall under a tall tiled roof, with a full kitchen and storage, an outdoor area for high-heat cooking, a wash area and staff restrooms.</p><ul class="mono"><li>Up to 90 per seating</li><li>Kitchen on site</li></ul></div>
+    </article>
+    <article class="space" data-img="kalyani">
+      <div class="space__photo"><img data-img="kalyani" alt=""></div>
+      <div class="space__text"><p class="mono">06 &middot; The Kalyani</p><h3>Steps down to <em>the water</em></h3><p>A traditional stepped water body with a small raised stage at its centre. Covered in petals for haldis, and the most photographed corner of the venue.</p><ul class="mono"><li>Haldi</li><li>Portraits</li></ul></div>
+    </article>
+    <div class="spaces__door" aria-hidden="true"><span class="hole"></span></div>
+    <canvas class="spaces__gl" aria-hidden="true"></canvas>
+  </div>
+  <div class="spaces__ui">
+    <button class="round prev" type="button" aria-label="Previous space">&larr;</button>
+    <div class="spaces__dots" role="tablist"></div>
+    <button class="round next" type="button" aria-label="Next space">&rarr;</button>
+    <p class="spaces__hint mono">Drag or swipe to ripple through</p>
+  </div>
+</section>
+
+<!-- ================= III. THE KALYANI ================= -->
+<section data-full class="film" id="kalyani" data-time="5:10 PM">
+  <div class="film__pin">
+    <div class="film__frame">
+      <img class="film__img" data-img="kalyani" alt="">
+      <canvas class="film__petals" aria-hidden="true"></canvas>
+      <div class="film__sweep"></div>
+    </div>
+    <div class="film__steps" aria-hidden="true"></div>
+    <div class="film__type">
+      <p class="mono">III &middot; The showpiece</p>
+      <h2 class="display"><span>The</span> <em>Kalyani.</em></h2>
+      <p class="lead">Stone steps fold down to a pool of petals. A raised stage sits at the centre, a brass urli waits on it, and the haldi begins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IV. THE WALK (3D) ================= -->
+<section data-full class="walk" id="walk" data-time="5:30 PM">
+  <div class="walk__stage">
+    <canvas class="walk__canvas" aria-label="Illustrative 3D walk through Devprayag: the courtyard, the lawn and Grand Stage, the Kalyani, dining and the amphitheatre, from afternoon into night"></canvas>
+    <div class="walk__photo" aria-hidden="true"><img data-img="courtyard" alt=""></div>
+    <div class="walk__loader"><div class="walk__ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" pathLength="100"/></svg></div><p class="mono">Laying the stones &middot; <span data-pct>0</span>%</p></div>
+    <header class="walk__hud">
+      <p class="mono walk__chap"><span>IV</span> Walk the venue</p>
+      <p class="walk__time"><span data-walk-clock>01</span><small class="mono" data-walk-ampm>/ 06</small></p>
+      <p class="walk__stop" data-walk-stop>The Courtyard</p>
+    </header>
+    <div class="walk__hotspots"></div>
+    <div class="glass walk__card" role="dialog" aria-hidden="true">
+      <button class="glass__x" type="button" aria-label="Close">&times;</button>
+      <p class="mono" data-card-k></p><h3 data-card-t></h3><p data-card-p></p>
+    </div>
+    <div class="walk__track mono" aria-hidden="true"><i></i></div>
+    <p class="walk__label mono">Illustrative model, not to scale</p>
+  </div>
+</section>
+
+<!-- ================= V. PLANNER ================= -->
+<section class="plan chapter" id="plan" data-time="8:20 PM">
+  <header class="chap">
+    <span class="chap__n mono">V</span><span class="chap__t mono">Your day</span><span class="chap__rule"></span><span class="chap__name mono">Plan your celebration</span>
+  </header>
+  <div class="plan__grid">
+    <div class="plan__form">
+      <h2 class="display split">Pick the moments, <em>we map the spaces.</em></h2>
+
+      <fieldset class="field"><legend class="mono">The occasions</legend>
+        <div class="chips" data-name="occasion" data-multi>
+          <button type="button" class="chip is-on" data-v="Haldi">Haldi</button>
+          <button type="button" class="chip" data-v="Mehendi">Mehendi</button>
+          <button type="button" class="chip" data-v="Sangeet">Sangeet</button>
+          <button type="button" class="chip is-on" data-v="Wedding">Wedding</button>
+          <button type="button" class="chip" data-v="Reception">Reception</button>
+          <button type="button" class="chip" data-v="Engagement">Engagement</button>
+          <button type="button" class="chip" data-v="Lawn party">Lawn party</button>
+          <button type="button" class="chip" data-v="Birthday">Birthday</button>
+          <button type="button" class="chip" data-v="Conference">Conference</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Guests <output data-guests-out>150</output></legend>
+        <input class="range" type="range" min="20" max="400" step="10" value="150" aria-label="Number of guests" data-guests>
+        <div class="range__scale mono"><span>20</span><span>100</span><span>200</span><span>300</span><span>400+</span></div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Time of day</legend>
+        <div class="seg" data-name="slot">
+          <button type="button" class="is-on" data-v="day">Day <small>under the sky</small></button>
+          <button type="button" data-v="evening">Evening <small>under the lights</small></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field"><legend class="mono">Days of celebration <output data-extra-out>1</output></legend>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer days">&minus;</button><span data-extra>1</span><button type="button" data-step="1" aria-label="More days">+</button></div>
+      </fieldset>
+    </div>
+
+    <aside class="plan__card" aria-live="polite">
+      <div class="plan__photo"><img class="pa" data-img="kalyani" alt=""><img class="pb" data-img="amphi" alt=""><span class="plan__stamp mono" data-stamp>By daylight</span></div>
+      <div class="plan__sum">
+        <p class="mono plan__eyebrow">Your celebration</p>
+        <h3 data-sum-title>A haldi and wedding for 150</h3>
+        <ul class="plan__fit" data-sum-fit></ul>
+        <dl>
+          <div><dt class="mono">When</dt><dd data-sum-when>One day, by daylight</dd></div>
+          <div><dt class="mono">Dining</dt><dd data-sum-setting>2 seatings of up to 90</dd></div>
+        </dl>
+        <p class="plan__note">A suggestion built from each space's listed capacity. The Devprayag team confirms spaces, dates and pricing for your plan.</p>
+        <a class="btn btn--gold magnetic plan__send" href="#" data-plan-send>Send this plan on WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= VI. BEHIND THE SCENES ================= -->
+<section class="teams chapter" id="services" data-time="8:40 PM">
+  <header class="chap">
+    <span class="chap__n mono">VI</span><span class="chap__t mono">Behind the scenes</span><span class="chap__rule"></span><span class="chap__name mono">Rooms and kitchen</span>
+  </header>
+  <div class="teams__grid">
+    <h2 class="display split">The quiet parts <em>that carry the day.</em></h2>
+    <p class="lead reveal">A celebration this size needs space to get ready, room to cook and a place for families to rest. They are built in.</p>
+  </div>
+  <ol class="teams__list">
+    <li class="reveal"><span class="mono">01</span><h3>Rooms for the families</h3><p>Three rooms come with the venue, so the bride, the groom and their families have somewhere of their own.</p></li>
+    <li class="reveal"><span class="mono">02</span><h3>Green rooms</h3><p>Two furnished, air-conditioned rooms sit right behind the Grand Stage, connected to each other.</p></li>
+    <li class="reveal"><span class="mono">03</span><h3>A working kitchen</h3><p>Kitchen and storage beside the dining hall, an outdoor area for high-heat cooking, a wash area and staff restrooms.</p></li>
+    <li class="reveal"><span class="mono">04</span><h3>Pantry by the stage</h3><p>A small pantry beside the amphitheatre keeps refreshments close to the performances.</p></li>
+  </ol>
+  <dl class="spec reveal">
+    <div><dt class="mono">Lawn</dt><dd>About 200 seated</dd></div>
+    <div><dt class="mono">Stage</dt><dd>30 x 15 ft, brick</dd></div>
+    <div><dt class="mono">Dining</dt><dd>Up to 90 per seating</dd></div>
+    <div><dt class="mono">Amphitheatre</dt><dd>About 70 seated</dd></div>
+    <div><dt class="mono">Rooms</dt><dd>3 included</dd></div>
+    <div><dt class="mono">Weather</dt><dd>Drapes or waterproof tent</dd></div>
+  </dl>
+</section>
+
+<!-- ================= VII. GALLERY ================= -->
+<section class="gallery chapter" id="gallery" data-time="9:00 PM">
+  <header class="chap">
+    <span class="chap__n mono">VII</span><span class="chap__t mono">In pictures</span><span class="chap__rule"></span><span class="chap__name mono">Gallery</span>
+  </header>
+  <h2 class="display split gallery__h">Brick, stone, <em>water and light.</em></h2>
+  <div class="gallery__grid">
+    <button class="g g1" type="button" data-key="kalyani"><img data-img="kalyani" alt=""><span class="mono">The Kalyani in petals</span></button>
+    <button class="g g2" type="button" data-key="courtyard"><img data-img="courtyard" alt=""><span class="mono">The Courtyard</span></button>
+    <button class="g g3" type="button" data-key="stage"><img data-img="stage" alt=""><span class="mono">The Grand Stage</span></button>
+    <button class="g g4" type="button" data-key="amphi"><img data-img="amphi" alt=""><span class="mono">The Amphitheatre at night</span></button>
+    <button class="g g5" type="button" data-key="lawn"><img data-img="lawn" alt=""><span class="mono">The lawn, tented</span></button>
+    <button class="g g6" type="button" data-key="kalyani3"><img data-img="kalyani3" alt=""><span class="mono">Kalyani steps</span></button>
+    <button class="g g7" type="button" data-key="dining"><img data-img="dining" alt=""><span class="mono">The dining hall</span></button>
+  </div>
+  <p class="foot mono">Photos: Devprayag, from devprayagblr.com. More on <a href="https://www.instagram.com/devprayag.blr" target="_blank" rel="noopener">Instagram</a>.</p>
+</section>
+
+<div class="lightbox" role="dialog" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lightbox__x" type="button" aria-label="Close">&times;</button>
+  <button class="round lightbox__prev" type="button" aria-label="Previous photo">&larr;</button>
+  <figure><img alt=""><figcaption class="mono"></figcaption></figure>
+  <button class="round lightbox__next" type="button" aria-label="Next photo">&rarr;</button>
+</div>
+
+<!-- ================= VIII. FAQ ================= -->
+<section class="faq chapter" id="faq" data-time="9:30 PM">
+  <header class="chap">
+    <span class="chap__n mono">VIII</span><span class="chap__t mono">Good to know</span><span class="chap__rule"></span><span class="chap__name mono">Questions</span>
+  </header>
+  <div class="faq__grid">
+    <div class="faq__side">
+      <h2 class="display split">Before you <em>visit.</em></h2>
+      <ul class="notes mono reveal">
+        <li>Six connected spaces</li>
+        <li>3 rooms included</li>
+        <li>Kitchen on site</li>
+        <li>Office Mon to Fri, 8 AM to 6 PM</li>
+      </ul>
+      <p class="reveal">Anything else? <a href="https://wa.me/919731688100" target="_blank" rel="noopener">Ask on WhatsApp</a>.</p>
+    </div>
+    <div class="faq__list">
+      <details><summary>How many guests can Devprayag host?</summary><div><p>The central lawn seats about 200, the amphitheatre about 70, and the dining hall serves up to 90 per seating. For larger gatherings the spaces work together; share your numbers and the team will plan the layout.</p></div></details>
+      <details><summary>What is the Kalyani used for?</summary><div><p>It is a traditional stepped water body with a small raised stage at its centre. Families use it for haldis, often with the water covered in petals, and for portraits.</p></div></details>
+      <details><summary>How big is the stage?</summary><div><p>The Grand Stage is 30 x 15 ft, in exposed brick under a curved metal roof, with two furnished, air-conditioned rooms behind it and a raised pedestal for showering petals.</p></div></details>
+      <details><summary>What if it rains?</summary><div><p>The central lawn can be dressed with drapes or covered with a waterproof tent.</p></div></details>
+      <details><summary>Is there a kitchen?</summary><div><p>Yes. The dining hall has a kitchen with storage, an outdoor area for high-heat cooking, a wash area and staff restrooms.</p></div></details>
+      <details><summary>Are rooms included?</summary><div><p>Three rooms are included with the venue, in addition to the two green rooms behind the stage.</p></div></details>
+      <details><summary>Can we bring our own caterer or decorator?</summary><div><p>Please <a href="https://wa.me/919731688100" target="_blank" rel="noopener">ask the team on WhatsApp</a> and they will confirm what works for your event.</p></div></details>
+      <details><summary>Where is it, and can we visit?</summary><div><p>Good Earth Malhar Ave, Kambipura, Bengaluru 560060. Call or message to set a time; the office is open Monday to Friday, 8 AM to 6 PM.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IX. RSVP ================= -->
+<section class="rsvp" id="rsvp" data-time="9:45 PM">
+  <form class="invite" id="invite" novalidate>
+    <svg class="invite__door" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 3c3 7 7 9 10 12M23 3c-3 7-7 9-10 12M13 15v9"/></svg>
+    <p class="mono invite__k">IX &middot; Kindly reply</p>
+    <h2 class="invite__h">Check your date</h2>
+    <p class="invite__body">
+      I am <label class="blank"><span class="sr">Your name</span><input name="name" autocomplete="name" placeholder="your name" required></label>,
+      planning <label class="blank blank--sel"><span class="sr">Occasion</span><select name="occasion" required>
+        <option value="" disabled selected>an occasion</option><option>a wedding</option><option>a haldi</option><option>a mehendi</option><option>a sangeet</option><option>a reception</option><option>an engagement</option><option>a lawn party</option><option>a birthday</option><option>a conference</option><option>something else</option>
+      </select></label>
+      on <label class="blank blank--date"><span class="sr">Date</span><input type="date" name="date" required></label>
+      for about <label class="blank blank--n"><span class="sr">Guests</span><input type="number" name="guests" inputmode="numeric" min="10" placeholder="guests" required></label> guests.
+      Reach me on <label class="blank"><span class="sr">Phone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="phone number" required></label>.
+    </p>
+    <p class="invite__err" role="alert"></p>
+    <button class="btn btn--gold magnetic" type="submit">Send on WhatsApp</button>
+    <p class="mono invite__alt">or call <a href="tel:+919731688100">+91 97316 88100</a></p>
+  </form>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot-end" data-time="10:00 PM">
+  <p class="mono foot-end__k">Where it all comes together</p>
+  <p class="foot-end__word" aria-hidden="true">Dev<em>prayag</em></p>
+  <div class="foot-end__grid">
+    <div><h4 class="mono">Find us</h4><p>Good Earth Malhar Ave, Kambipura, Bengaluru, Karnataka 560060</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Devprayag+Kambipura+Bengaluru" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+    <div><h4 class="mono">Talk to us</h4><p><a href="tel:+919731688100">+91 97316 88100</a></p><p><a href="mailto:devprayag.blr@gmail.com">devprayag.blr@gmail.com</a></p><p><a href="https://wa.me/919731688100" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="https://www.instagram.com/devprayag.blr" target="_blank" rel="noopener">@devprayag.blr</a></p></div>
+    <div><h4 class="mono">Office hours</h4><p>Monday to Friday</p><p>8 AM to 6 PM</p></div>
+    <div><h4 class="mono">Credits</h4><p class="credits">Photos by Devprayag (devprayagblr.com). 3D: HDRIs from Poly Haven (CC0), bark textures from Poly Haven and TextureCan (CC0), trees generated with ez-tree by Daniel Greenheck (MIT), textures from the three.js examples (MIT). Mural, jali and petal textures drawn in code.</p></div>
+  </div>
+  <p class="mono foot-end__base">&copy; <span data-year>2026</span> Devprayag, Bengaluru.</p>
+</footer>
+
+<a class="pill" href="#rsvp">Check your date</a>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="js/images.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
