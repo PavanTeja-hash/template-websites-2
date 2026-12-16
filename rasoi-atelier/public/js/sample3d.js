@@ -7,8 +7,8 @@ const canvas = document.getElementById("sampleCanvas");
 if (!canvas) release();
 if (canvas) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.8;
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); cam.position.set(0, 0.62, 2.6); cam.lookAt(0, 0.42, 0);

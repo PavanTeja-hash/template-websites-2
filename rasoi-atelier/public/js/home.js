@@ -8,7 +8,7 @@
   const slides = $$("#heroMedia .hs"), reel = $$("#heroReel button");
   const DUR = 3800;
   let cur = 0, timer = null;
-  const src = (f) => `https://assets.mixkit.co/videos/${f.dataset.mix}/${f.dataset.mix}-${small ? 720 : 1080}.mp4`;
+  const src = (f) => `https://assets.mixkit.co/videos/${f.dataset.mix}/${f.dataset.mix}-1080.mp4`;
   function load(i) { const f = slides[i], v = $("video", f); if (!v.src) { v.src = src(f); v.addEventListener("playing", () => v.classList.add("is-live"), { once: true }); v.load(); } return v; }
   function show(i) {
     cur = (i + slides.length) % slides.length;

@@ -172,7 +172,7 @@
   const io = new IntersectionObserver((ents) => ents.forEach((en) => {
     const v = en.target;
     if (en.isIntersecting) {
-      if (!v.src) { v.src = `https://assets.mixkit.co/videos/${v.dataset.mix}/${v.dataset.mix}-${small ? 720 : 1080}.mp4`; }
+      if (!v.src) { v.src = `https://assets.mixkit.co/videos/${v.dataset.mix}/${v.dataset.mix}-1080.mp4`; }
       const p = v.play(); p && p.catch(() => {});
     } else v.pause();
   }), { rootMargin: "200px 0px" });

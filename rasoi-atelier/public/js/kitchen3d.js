@@ -337,9 +337,9 @@ export class Kitchen {
     this.opts = opts;
     this.cfg = Object.assign({ layout: "island", shutter: "noor", top: "statuario", handle: "gola", mood: "evening" }, opts.cfg || {});
     const lowEnd = matchMedia("(max-width: 900px), (pointer: coarse)").matches || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 2, alpha: false, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, lowEnd ? 1 : 1.5));
-    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();
@@ -349,7 +349,7 @@ export class Kitchen {
     this.hemi = new THREE.HemisphereLight("#fff4e6", "#5b4a3a", 0.6); this.scene.add(this.hemi);
     this.sun = new THREE.DirectionalLight("#ffe7c4", 2.6);
     this.sun.position.set(4.5, 6, 5); this.sun.castShadow = true;
-    const S = lowEnd ? 1024 : 2048; this.sun.shadow.mapSize.set(S, S);
+    const S = 2048; this.sun.shadow.mapSize.set(S, S);
     Object.assign(this.sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 }); this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.02; this.sun.shadow.radius = 4;
     this.scene.add(this.sun);
     this.group = new THREE.Group(); this.scene.add(this.group);
