@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /* ---------------- styles ---------------- */
 export const STYLES = {
@@ -104,10 +105,10 @@ export function create(canvas, opt = {}) {
   const o = Object.assign({ style: 'scandi', night: false, view: 'overview', orbit: false, quality: 'high', parallax: true, assembled: true }, opt);
   const low = o.quality === 'low';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!o.snap });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, low ? 1.5 : 1.75));
+  const prMax = Math.min(devicePixelRatio || 1, low ? 1.25 : 1.75), prMin = Math.min(prMax, low ? 0.8 : 1); let prNow = prMax; renderer.setPixelRatio(prNow);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
   const BG_D = o.bg ? new THREE.Color(o.bg) : null, BG_N = o.bg ? new THREE.Color(o.bgNight || '#1c2230') : null; if (BG_D) scene.background = BG_D.clone();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -245,14 +246,15 @@ export function create(canvas, opt = {}) {
     return g;
   }
   function lamp(parent, x, y, z, i, dist) {
-    const L = new THREE.PointLight(STYLES[o.style].glow, 0, dist, 2); L.position.set(x, y, z); parent.add(L); lamps.push({ L, i });
+    if (!low) { const L = new THREE.PointLight(STYLES[o.style].glow, 0, dist, 2); L.position.set(x, y, z); parent.add(L); lamps.push({ L, i }); }
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), M.bulb); b.position.set(x, y + 0.04, z); parent.add(b);
   }
+  const bookMats = [];
+  function bookMat(i) { if (!bookMats[i]) { const m = new THREE.MeshStandardMaterial({ color: STYLES[o.style].books[i % STYLES[o.style].books.length], roughness: 0.75 }); m.userData.book = true; m.userData.bi = i; bookMats[i] = m; } return bookMats[i]; }
   function books(g, x0, y, z, width, depth, dir = 1) {
     const cols = STYLES[o.style].books; let x = x0;
     while (x < x0 + width - 0.05) {
-      const w = 0.025 + rand() * 0.035, h = 0.18 + rand() * 0.12, m = new THREE.MeshStandardMaterial({ color: cols[Math.floor(rand() * cols.length)], roughness: 0.75 });
-      m.userData.book = true;
+      const w = 0.025 + rand() * 0.035, h = 0.18 + rand() * 0.12, m = bookMat(Math.floor(rand() * cols.length));
       const b = mesh(new THREE.BoxGeometry(w, h, depth * (0.75 + rand() * 0.2)), m, x + w / 2, y + h / 2, z, g);
       if (rand() < 0.12) { b.rotation.z = 0.25 * dir; b.position.x += 0.03; }
       x += w + 0.004;
@@ -344,7 +346,7 @@ export function create(canvas, opt = {}) {
   let cur = o.style; const colorTargets = {};
   const roleColor = (s) => ({ wall: s.wall, accent: s.accent, floor: s.floor, wood: s.wood, fabric: s.fabric, fabric2: s.fabric2, metal: s.metal, cab: s.cab, counter: s.counter, pot: s.pot, duvet: s.duvet });
   const setRole = (k, hex) => { M[k].color.set(hex); };
-  function applyStyleNow(name) { const s = STYLES[name]; Object.entries(roleColor(s)).forEach(([k, v]) => setRole(k, v)); M.rug.map = rugMats[name]; M.art.forEach((m, i) => (m.map = artMats[name][i])); M.rug.needsUpdate = true; M.art.forEach((m) => (m.needsUpdate = true)); world.traverse((m) => { if (m.material && m.material.userData && m.material.userData.book) m.material.color.set(s.books[Math.floor(Math.abs(Math.sin(m.id * 12.9)) * s.books.length)]); }); lamps.forEach(({ L }) => L.color.set(s.glow)); cur = name; }
+  function applyStyleNow(name) { const s = STYLES[name]; Object.entries(roleColor(s)).forEach(([k, v]) => setRole(k, v)); M.rug.map = rugMats[name]; M.art.forEach((m, i) => (m.map = artMats[name][i])); M.rug.needsUpdate = true; M.art.forEach((m) => (m.needsUpdate = true)); world.traverse((m) => { if (m.material && m.material.userData && m.material.userData.book) m.material.color.set(s.books[m.material.userData.bi % s.books.length]); }); lamps.forEach(({ L }) => L.color.set(s.glow)); cur = name; }
   applyStyleNow(cur);
   let styleAnim = null;
   function setStyle(name, dur = 1.1) {
@@ -386,6 +388,23 @@ export function create(canvas, opt = {}) {
   const pointer = new THREE.Vector2(); let pTarget = new THREE.Vector2();
   if (o.parallax) addEventListener('pointermove', (e) => { pTarget.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
 
+  /* ---------------- fewer draw calls: merge meshes per container and material ---------------- */
+  const _inv = new THREE.Matrix4(), _m = new THREE.Matrix4();
+  function mergeIn(root) {
+    root.updateMatrixWorld(true); _inv.copy(root.matrixWorld).invert();
+    const groups = new Map();
+    root.traverse((m) => { if (!m.isMesh || Array.isArray(m.material) || !m.visible) return; let a = m.parent, ok = true; while (a && a !== root) { if (!a.visible) ok = false; a = a.parent; } if (!ok) return; const k = m.material.uuid + (m.castShadow ? 1 : 0) + (m.receiveShadow ? 1 : 0); (groups.get(k) || groups.set(k, []).get(k)).push(m); });
+    groups.forEach((list) => {
+      if (list.length < 2) return;
+      const geos = list.map((m) => { let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); for (const n in g.attributes) if (n !== 'position' && n !== 'normal' && n !== 'uv') g.deleteAttribute(n); g.clearGroups(); g.morphAttributes = {}; _m.multiplyMatrices(_inv, m.matrixWorld); g.applyMatrix4(_m); return g; });
+      if (geos.some((g) => !g.attributes.uv || !g.attributes.normal)) return;
+      const merged = mergeGeometries(geos, false); geos.forEach((g) => g.dispose()); if (!merged) return;
+      const mm = new THREE.Mesh(merged, list[0].material); mm.castShadow = list[0].castShadow; mm.receiveShadow = list[0].receiveShadow; root.add(mm);
+      list.forEach((m) => { m.parent.remove(m); });
+    });
+  }
+  pieces.forEach((p) => mergeIn(p.g)); walls.forEach((w) => mergeIn(w.g));
+
   /* ---------------- build-up animation ---------------- */
   let buildT = o.assembled ? 99 : -1, building = false;
   function hidePieces() { walls.forEach((w) => (w.g.scale.y = 0.001)); floorL.scale.set(0.001, 1, 0.001); kitchenFloor.visible = false; pieces.forEach((p) => { p.g.visible = false; }); }
@@ -411,7 +430,7 @@ export function create(canvas, opt = {}) {
   }
 
   /* ---------------- loop ---------------- */
-  let lastKey = '', force = 3, w = 0, h = 0, running = true, visible = true, raf = 0, last = performance.now(), frameCbs = [];
+  let fAvg = 0.016, fN = 0, lastKey = '', force = 3, w = 0, h = 0, running = true, visible = true, raf = 0, last = performance.now(), frameCbs = [];
   function resize() { const r = canvas.getBoundingClientRect(); if (r.width === w && r.height === h) return; w = r.width; h = r.height; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.fov = camera.aspect < 0.8 ? 52 : camera.aspect < 1.2 ? 44 : 36; camera.updateProjectionMatrix(); }
   const ro = new ResizeObserver(resize); ro.observe(canvas);
   const io = new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible && running && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: '100px' }); io.observe(canvas);
@@ -421,7 +440,7 @@ export function create(canvas, opt = {}) {
     raf = 0; if (!running || !visible) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     resize(); stepBuild(dt);
-    if (styleAnim) { styleAnim.t += dt; const k = Math.min(1, styleAnim.t / styleAnim.dur), e = k * k * (3 - 2 * k); for (const r in styleAnim.to) M[r].color.copy(styleAnim.from[r]).lerp(styleAnim.to[r], e); if (k > 0.5 && !styleAnim.swapped) { styleAnim.swapped = true; const nm = styleAnim.name; M.rug.map = rugMats[nm]; M.art.forEach((m, i) => (m.map = artMats[nm][i])); M.rug.needsUpdate = true; M.art.forEach((m) => (m.needsUpdate = true)); const s = STYLES[nm]; world.traverse((m) => { if (m.material && m.material.userData && m.material.userData.book) m.material.color.set(s.books[Math.floor(Math.abs(Math.sin(m.id * 12.9)) * s.books.length)]); }); lamps.forEach(({ L }) => L.color.set(s.glow)); cur = nm; } if (k >= 1) styleAnim = null; }
+    if (styleAnim) { styleAnim.t += dt; const k = Math.min(1, styleAnim.t / styleAnim.dur), e = k * k * (3 - 2 * k); for (const r in styleAnim.to) M[r].color.copy(styleAnim.from[r]).lerp(styleAnim.to[r], e); if (k > 0.5 && !styleAnim.swapped) { styleAnim.swapped = true; const nm = styleAnim.name; M.rug.map = rugMats[nm]; M.art.forEach((m, i) => (m.map = artMats[nm][i])); M.rug.needsUpdate = true; M.art.forEach((m) => (m.needsUpdate = true)); const s = STYLES[nm]; world.traverse((m) => { if (m.material && m.material.userData && m.material.userData.book) m.material.color.set(s.books[m.material.userData.bi % s.books.length]); }); lamps.forEach(({ L }) => L.color.set(s.glow)); cur = nm; } if (k >= 1) styleAnim = null; }
     for (let i = colorTween.length - 1; i >= 0; i--) { const c = colorTween[i]; c.k = Math.min(1, c.k + dt / 0.7); c.m.color.copy(c.f).lerp(c.t, c.k * c.k * (3 - 2 * c.k)); if (c.k >= 1) colorTween.splice(i, 1); }
     if (pulse > 0) { pulse = Math.max(0, pulse - dt * 1.1); pieces.forEach((p, i) => { if (p.kind !== 'fade' && buildT > 50) { const ph = Math.max(0, Math.sin((1 - pulse) * Math.PI * 2 - i * 0.18)); p.g.position.y = p.home.y + ph * pulse * 0.12; } }); if (pulse === 0) pieces.forEach((p) => buildT > 50 && p.kind !== 'fade' && (p.g.position.y = p.home.y)); }
     // day and night
@@ -444,7 +463,13 @@ export function create(canvas, opt = {}) {
     }
     const key = camera.position.x.toFixed(4) + camera.position.y.toFixed(4) + camera.position.z.toFixed(4) + camera.quaternion.x.toFixed(5) + camera.quaternion.y.toFixed(5) + camera.quaternion.w.toFixed(5) + w + 'x' + h;
     const busy = buildT < 50 || styleAnim || colorTween.length || pulse > 0 || Math.abs(nightT - nightK) > 0.002 || force > 0;
-    if (busy || key !== lastKey) { renderer.render(scene, camera); frameCbs.forEach((f) => f(dt)); lastKey = key; if (force > 0) force--; }
+    if (busy || key !== lastKey) {
+      if (buildT < 50 || pulse > 0 || force > 0) renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera); frameCbs.forEach((f) => f(dt)); lastKey = key; if (force > 0) force--;
+      // adaptive resolution: if frames are slow, render fewer pixels; recover slowly when fast
+      if (dt > 0 && dt < 0.25) { fAvg = fAvg * 0.9 + dt * 0.1; fN++; }
+      if (fN > 24) { fN = 0; if (fAvg > 0.028 && prNow > prMin) { prNow = Math.max(prMin, prNow - 0.25); renderer.setPixelRatio(prNow); w = 0; resize(); force = 1; } else if (fAvg < 0.012 && prNow < prMax) { prNow = Math.min(prMax, prNow + 0.25); renderer.setPixelRatio(prNow); w = 0; resize(); force = 1; } }
+    } else fN = 0;
     raf = requestAnimationFrame(loop);
   }
   raf = requestAnimationFrame(loop);
@@ -455,6 +480,7 @@ export function create(canvas, opt = {}) {
     setStyle, get style() { return cur; }, setNight, get night() { return nightT === 1; }, setWarmth, setRoleColor, flyTo, pathAt, assemble, hidePieces,
     project(p) { v.set(p[0], p[1], p[2]).project(camera); const r = canvas.getBoundingClientRect(); const behind = v.z > 1; const toCam = camera.position.distanceTo(tmpA.set(p[0], p[1], p[2])); return { x: (v.x * 0.5 + 0.5) * r.width, y: (-v.y * 0.5 + 0.5) * r.height, on: !behind && v.x > -1.05 && v.x < 1.05 && v.y > -1.05 && v.y < 1.05, d: toCam }; },
     onFrame(f) { frameCbs.push(f); },
+    info() { let n = 0, mats = new Set(); scene.traverse((m) => { if (m.isMesh) { n++; mats.add(m.material); } }); return { meshes: n, mats: mats.size, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, tex: renderer.info.memory.textures, geos: renderer.info.memory.geometries, pr: renderer.getPixelRatio(), progs: renderer.info.programs.length }; },
     redraw() { force = 2; }, snapshot() { renderer.render(scene, camera); return canvas.toDataURL('image/jpeg', 0.92); },
     pause() { running = false; }, resume() { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } },
     dispose() { running = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls && controls.dispose(); renderer.dispose(); scene.traverse((m) => { m.geometry && m.geometry.dispose(); }); renderer.forceContextLoss && renderer.forceContextLoss(); },

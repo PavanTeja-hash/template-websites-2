@@ -1,7 +1,7 @@
 # Aangan Studio: interior design site. Static pages around one live 3D apartment.
 import html, urllib.parse
 P = '/home/claude/aangan/public/'
-V = '3'
+V = '4'
 E = html.escape
 WA = 'https://wa.me/919000000000'
 def wa(t): return WA + '?text=' + urllib.parse.quote(t)

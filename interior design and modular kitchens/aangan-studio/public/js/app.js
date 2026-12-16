@@ -6,6 +6,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const small = () => innerWidth < 760;
+  // phones, tablets and modest laptops get the lighter 3D (no lamp lights, smaller shadows, fewer pixels)
+  const lowGPU = () => small() || matchMedia("(pointer: coarse)").matches || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
   const WA = "919000000000"; // placeholder number
   const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
   gsap.registerPlugin(ScrollTrigger);
@@ -135,7 +137,7 @@
   let E = null;
   function engine(root, opts) {
     const c = $("[data-engine]", root); if (!c || !window.Aangan) return null;
-    try { E = Aangan.create(c, Object.assign({ quality: small() ? "low" : "high", parallax: fine }, opts)); } catch (err) { console.warn(err); c.closest(".stage").classList.add("no3d"); return null; }
+    try { E = Aangan.create(c, Object.assign({ quality: lowGPU() ? "low" : "high", parallax: fine }, opts)); } catch (err) { console.warn(err); c.closest(".stage").classList.add("no3d"); return null; }
     c.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); c.closest(".stage").classList.add("no3d"); });
     alive.push({ destroy: () => { E && E.dispose(); E = null; } });
     return E;
