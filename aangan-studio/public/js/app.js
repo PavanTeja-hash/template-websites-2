@@ -118,12 +118,12 @@
   function plans(root) {
     $$(".plan", root).forEach((p) => {
       const f = $(".plan__floor", p), ws = $$(".pw", f), fu = $$(".pf", f);
-      gsap.set(ws, { "--draw": 0 }); gsap.set(f, { "--rx": "0deg", "--rz": "0deg", "--sc": 1.15, "--walls": 0, "--wh": "0px", "--fu": 0, "--fl": 0, "--g": 1 });
+      gsap.set(ws, { "--draw": 0 }); gsap.set(f, { "--rx": "0deg", "--rz": "0deg", "--sc": 1.15, "--walls": 0, "--wk": 0, "--fu": 0, "--fl": 0, "--g": 1 });
       const tl = gsap.timeline({ paused: true })
         .to(ws, { "--draw": 1, stagger: 0.07, duration: 0.55, ease: "power2.inOut" }, 0)
         .to(f, { "--rx": "58deg", "--rz": "-34deg", "--sc": 1.05, duration: 1.1, ease: "power3.inOut" }, 0.7)
         .to(f, { "--fl": 1, "--g": 0.2, duration: 0.6, ease: "power2.out" }, 1.3)
-        .to(f, { "--walls": 1, "--wh": "64px", duration: 0.9, ease: "back.out(1.5)" }, 1.5)
+        .to(f, { "--walls": 1, "--wk": 1, duration: 0.9, ease: "back.out(1.5)" }, 1.5)
         .to(f, { "--fu": 1, duration: 0.7, ease: "back.out(2)" }, 2.1);
       ScrollTrigger.create({ trigger: p, start: "top 78%", once: true, onEnter: () => tl.play() });
       // a slow drift once it is built, so it keeps feeling alive
@@ -136,6 +136,7 @@
   function engine(root, opts) {
     const c = $("[data-engine]", root); if (!c || !window.Aangan) return null;
     try { E = Aangan.create(c, Object.assign({ quality: small() ? "low" : "high", parallax: fine }, opts)); } catch (err) { console.warn(err); c.closest(".stage").classList.add("no3d"); return null; }
+    c.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); c.closest(".stage").classList.add("no3d"); });
     alive.push({ destroy: () => { E && E.dispose(); E = null; } });
     return E;
   }

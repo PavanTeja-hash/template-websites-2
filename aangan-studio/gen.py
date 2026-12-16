@@ -37,10 +37,10 @@ SERVICES = [
 SEARCH_ITEMS = [(n, u) for n, u in CHIPS] + [('Free consultation', 'contact.html'), ('How we work', 'process.html'), ('Concept renders', 'work.html'), ('Modular kitchen', 'process.html#services'), ('Renovation', 'process.html#services'), ('Day and night lighting', 'planner.html')]
 
 def img(name, alt='', eager=False, cls=''):
-    return f'<img class="{cls}" src="img/r/{name}-800.jpg" srcset="img/r/{name}-800.jpg 800w, img/r/{name}-1600.jpg 1600w" sizes="(max-width:700px) 92vw, 50vw" alt="{E(alt)}"{"" if eager else " loading=\"lazy\""} decoding="async">'
+    return f'<picture><source type="image/avif" srcset="img/r/{name}-800.avif 800w, img/r/{name}-1600.avif 1600w" sizes="(max-width:700px) 92vw, 50vw"><img class="{cls}" src="img/r/{name}-800.jpg" srcset="img/r/{name}-800.jpg 800w, img/r/{name}-1600.jpg 1600w" sizes="(max-width:700px) 92vw, 50vw" alt="{E(alt)}"{"" if eager else " loading=\"lazy\""} decoding="async"></picture>'
 
 def ph(name, alt='', cls='', sizes='(max-width:700px) 92vw, 50vw'):
-    return f'<img class="{cls}" src="img/p/{name}-1200.jpg" srcset="img/p/{name}-1200.jpg 1200w, img/p/{name}-2400.jpg 2400w" sizes="{sizes}" alt="{E(alt)}" loading="lazy" decoding="async">'
+    return f'<picture><source type="image/avif" srcset="img/p/{name}-1200.avif 1200w, img/p/{name}-2400.avif 2400w" sizes="{sizes}"><img class="{cls}" src="img/p/{name}-1200.jpg" srcset="img/p/{name}-1200.jpg 1200w, img/p/{name}-2400.jpg 2400w" sizes="{sizes}" alt="{E(alt)}" loading="lazy" decoding="async"></picture>'
 def vid(name, cls=''):
     return f'<video class="{cls}" src="video/{name}.mp4" poster="video/{name}.jpg" muted loop playsinline preload="none" data-auto></video>'
 
