@@ -14,10 +14,13 @@ const cfg = {
   mood: q.get("mood") === "day" ? "day" : "evening",
 };
 const canvas = $("#studioCanvas"), studio = $("#studio");
+let dirty = 240; const poke = (n = 90) => (dirty = Math.max(dirty, n));
 let k;
 try { k = new Kitchen(canvas, { cfg, fov: 36, ceiling: false }); }
 catch (e) { release(); $("#studioLoading").textContent = "Your browser could not start 3D. Try Chrome or Safari."; throw e; }
 
+k.setTheme((window.RA && RA.theme && RA.theme()) || "ivory");
+addEventListener("ra:theme", (e) => { k.setTheme(e.detail); poke(30); });
 const cam = k.camera;
 const home = { p: [4.9, 2.7, 8.4], t: [0, 1.0, 1.4] };
 cam.position.set(...home.p);
@@ -79,6 +82,29 @@ $("#resetBtn").addEventListener("click", () => {
 });
 sync();
 
+/* phones: one step at a time, with a clear next button */
+if (matchMedia("(max-width: 860px)").matches) {
+  const panel = $(".studio__panel"), opts = [...panel.querySelectorAll(".opt")], names = ["Layout", "Shutter", "Counter", "Handle", "Send"];
+  studio.classList.add("has-steps");
+  const bar = document.createElement("div"); bar.className = "ssteps";
+  bar.innerHTML = names.map((n, i) => `<button type="button" data-step="${i}"><b>${i + 1}</b>${n}</button>`).join("");
+  panel.prepend(bar);
+  const nx = document.createElement("div"); nx.className = "snext";
+  nx.innerHTML = `<button type="button" class="back">Back</button><button type="button" class="go"></button>`; panel.append(nx);
+  let st = 0;
+  const go = (i) => {
+    st = Math.max(0, Math.min(4, i));
+    opts.forEach((o, n) => o.classList.toggle("is-on", n === st)); studio.classList.toggle("is-review", st === 4);
+    [...bar.children].forEach((b, n) => { b.classList.toggle("is-on", n === st); b.classList.toggle("is-done", n < st); });
+    bar.scrollTo({ left: bar.children[st].offsetLeft - 40, behavior: "smooth" });
+    nx.querySelector(".back").style.visibility = st ? "visible" : "hidden";
+    nx.querySelector(".go").textContent = st < 3 ? `Next: ${names[st + 1]} →` : st === 3 ? "Review my kitchen →" : "Start again";
+  };
+  bar.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) go(+b.dataset.step); });
+  nx.addEventListener("click", (e) => { if (e.target.closest(".back")) go(st - 1); else if (e.target.closest(".go")) go(st < 4 ? st + 1 : 0); });
+  go(0);
+}
+
 /* first reveal: the kitchen drops in */
 k.assemble(0);
 const a = { v: 0 };
@@ -88,7 +114,6 @@ requestAnimationFrame(() => {
   gsap.to(a, { v: 1, duration: 2.4, ease: "power2.out", delay: 0.3, onUpdate: () => k.assemble(a.v) });
 });
 // draw only when something changes: the camera moves, a part animates or an option is picked
-let dirty = 240; const poke = (n = 90) => (dirty = Math.max(dirty, n));
 document.addEventListener("click", () => poke()); ctl.addEventListener("start", () => poke(30));
 k.renderer.shadowMap.autoUpdate = false;
 k.renderer.shadowMap.needsUpdate = true; k.render(); release();

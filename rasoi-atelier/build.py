@@ -2,7 +2,7 @@
 """Builds public/*.html from src/*.html. Each src file: meta lines, a line with ---, then the <main>."""
 import pathlib, re
 ROOT = pathlib.Path(__file__).parent
-V = "5"
+V = "6"
 NAV_ITEMS = [("collections", "Kitchens"), ("studio", "Design in 3D"), ("materials", "Materials"), ("process", "How it works"), ("projects", "Our work")]
 
 HEAD = """<!doctype html>
@@ -17,6 +17,7 @@ HEAD = """<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="css/site.css?v={V}">
+<script>try{{document.documentElement.dataset.theme=localStorage.getItem("ra-theme")||"ivory"}}catch(e){{document.documentElement.dataset.theme="ivory"}}</script>
 <script>try{{var s=sessionStorage,h=document.documentElement;if(s.getItem("ra-tr"))h.classList.add("tr-on");else if(!s.getItem("ra-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("tr-on","is-intro")}}catch(e){{}}</script>
 <script type="importmap">{{"imports":{{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}}}</script>
 </head>

@@ -327,6 +327,11 @@ function island(cfg, K, len = 2.4) {
 }
 
 /* ---------- the room ---------- */
+export const THEMES = {
+  ivory: { wall: "#e4d9c6", wall2: "#dccfba", bgN: "#1a140f", bgD: "#efe7da" },
+  noir: { wall: "#2c2723", wall2: "#26221e", bgN: "#0e0c0b", bgD: "#d6cec2" },
+  emerald: { wall: "#1f3b31", wall2: "#1a342b", bgN: "#0a1a14", bgD: "#dfe5dc" },
+};
 export class Kitchen {
   constructor(canvas, opts = {}) {
     this.opts = opts;
@@ -407,6 +412,12 @@ export class Kitchen {
     if (k === "top") { const m = topMat(v); this.K.tops.forEach((t) => (t.material = m)); return; }
     this.build();
   }
+  /* colour themes: walls and backdrop chosen so the wood, stone and brass glow */
+  setTheme(name) {
+    const T = (this._theme = THEMES[name] || THEMES.ivory);
+    M.wall().color.set(T.wall); M.wall2().color.set(T.wall2);
+    this.setMood(this.cfg.mood, true);
+  }
   setMood(mood, instant) {
     this.cfg.mood = mood;
     const night = mood === "evening";
@@ -416,7 +427,7 @@ export class Kitchen {
       this.K.lamps.forEach((l) => (l.intensity = t.lamp)); M.led().emissiveIntensity = t.led; M.bulb().emissiveIntensity = t.bulb;
       this.renderer.toneMappingExposure = t.exp;
       this.win.material.color.set(night ? "#2a3446" : "#fff6e8");
-      this.scene.background = new THREE.Color(night ? "#16120f" : "#e9e2d7");
+      const T = this._theme || THEMES.ivory; this.scene.background = new THREE.Color(night ? T.bgN : T.bgD);
     };
     if (instant || !window.gsap) return apply(tgt);
     const cur = { sun: this.sun.intensity, hemi: this.hemi.intensity, env: this.scene.environmentIntensity, lamp: this.K.lamps[0] ? this.K.lamps[0].intensity : 0, led: M.led().emissiveIntensity, bulb: M.bulb().emissiveIntensity, exp: this.renderer.toneMappingExposure };

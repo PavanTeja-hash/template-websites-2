@@ -27,6 +27,46 @@
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+
+  /* ---------- colour themes: Ivory, Noir, Emerald ---------- */
+  const THEMES = [["ivory", "Ivory", "#efe7da", "#a8814f"], ["noir", "Noir", "#141210", "#c9a46f"], ["emerald", "Emerald", "#0e2019", "#d4b57a"]];
+  RA.theme = () => document.documentElement.dataset.theme || "ivory";
+  RA.setTheme = (t) => {
+    document.documentElement.dataset.theme = t; try { localStorage.setItem("ra-theme", t); } catch (e) {}
+    $$("[data-theme-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t)));
+    const m = $('meta[name="theme-color"]'); if (m) m.content = { ivory: "#15110e", noir: "#0b0a09", emerald: "#0e2019" }[t];
+    dispatchEvent(new CustomEvent("ra:theme", { detail: t }));
+  };
+  const themeUI = (cls) => `<div class="themes ${cls}" role="group" aria-label="Colour theme">${THEMES.map(([k, n, bg, ac]) => `<button type="button" data-theme-btn="${k}" aria-pressed="${k === RA.theme()}" title="${n} theme" aria-label="${n} theme"><i style="--bg:${bg};--ac:${ac}"></i><span>${n}</span></button>`).join("")}</div>`;
+  if (nav) { const cta = $(".nav__cta", nav); (cta || nav.lastElementChild).insertAdjacentHTML("beforebegin", themeUI("themes--nav")); }
+  const menuEl = $("#menu"); if (menuEl) { const f = $(".menu__foot", menuEl); f && f.insertAdjacentHTML("beforebegin", `<div class="menu__themes"><p>Colour theme</p>${themeUI("themes--menu")}</div>`); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-theme-btn]"); if (b) RA.setTheme(b.dataset.themeBtn); });
+  RA.setTheme(RA.theme());
+
+  /* ---------- phones and tablets: a tab bar, so every section is one tap away ---------- */
+  const page = document.body.dataset.page || "index";
+  const ICON = {
+    index: '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>',
+    collections: '<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>',
+    studio: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
+    materials: '<circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><circle cx="8" cy="16" r="3.2"/><circle cx="16" cy="16" r="3.2"/>',
+    contact: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  };
+  const TABS = [["index", "Home"], ["collections", "Kitchens"], ["studio", "Design 3D"], ["materials", "Materials"], ["contact", "Visit"]];
+  const tab = document.createElement("nav"); tab.className = "tabbar"; tab.setAttribute("aria-label", "Sections");
+  tab.innerHTML = TABS.map(([k, n]) => `<a href="${k}.html" class="tabbar__a${k === "studio" ? " tabbar__a--3d" : ""}"${k === page ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span>${n}</span></a>`).join("");
+  document.body.appendChild(tab);
+
+  /* phones: a clear "where next" at the end of every page */
+  const NEXT = { collections: ["Kitchens", "Six collections, from teak to lacquer."], studio: ["Design in 3D", "Pick a layout and finishes, see it live."], materials: ["Materials", "Stone, wood and hardware, up close."], process: ["How it works", "Five steps, from chai to handover."], projects: ["Our work", "Kitchens we have fitted across India."], contact: ["Book a visit", "Free studio visit and 3D drawings."] };
+  const order = ["studio", "collections", "materials", "process", "projects", "contact"].filter((k) => k !== page);
+  const foot = $(".foot");
+  if (foot) {
+    const nx = document.createElement("section"); nx.className = "next";
+    nx.innerHTML = `<p class="kicker">Where to next</p><div class="next__grid">${order.map((k, i) => `<a class="next__card${i === 0 ? " is-main" : ""}" href="${k}.html"><b>${NEXT[k][0]}</b><span>${NEXT[k][1]}</span><i>→</i></a>`).join("")}</div>`;
+    foot.parentNode.insertBefore(nx, foot);
+  }
+
   /* phone menu */
   const burger = $("#burger"), menu = $("#menu");
   burger && burger.addEventListener("click", () => {

@@ -12,13 +12,14 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (sec && canvas) {
   const N = 90, ctx = canvas.getContext("2d");
   const set = () => (canvas.clientWidth / Math.max(1, canvas.clientHeight) < 1 ? "p" : "l");
+  const theme = () => document.documentElement.dataset.theme || "ivory";
   let cur = set(), want = 0, target = 0, lastSeek = 0, raf = 0, visible = false;
   const cache = {};
   function load(s) {
-    if (cache[s]) return cache[s];
-    const arr = (cache[s] = new Array(N)), order = [], seen = new Set();
+    const key = theme() + "/" + s; if (cache[key]) return cache[key];
+    const arr = (cache[key] = new Array(N)), order = [], seen = new Set();
     [10, 5, 2, 1].forEach((step) => { for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-    let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = "async"; im.onload = () => { arr[i] = im; if (Math.abs(i - want) < 4) req(); next(); }; im.onerror = next; im.src = `frames/build/${s}/${String(i).padStart(3, "0")}.webp`; };
+    let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = "async"; im.onload = () => { arr[i] = im; if (Math.abs(i - want) < 4) req(); next(); }; im.onerror = next; im.src = `frames/build/${key}/${String(i).padStart(3, "0")}.webp`; };
     for (let c = 0; c < 4; c++) next();
     return arr;
   }
@@ -40,6 +41,7 @@ if (sec && canvas) {
   const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
   const seek = (f) => { target = Math.max(0, Math.min(N - 1, f)); lastSeek = performance.now(); req(); setTimeout(req, 160); };
   const showCaps = (p) => caps.forEach((c, i) => { const c0 = 0.2 + i * 0.28, v = Math.max(0, 1 - Math.abs((p - c0) / 0.13)); c.style.opacity = Math.min(1, v * 1.6); c.style.transform = `translateY(${(1 - v) * 20}px)`; });
+  addEventListener("ra:theme", () => { load(cur); req(); });
   new ResizeObserver(() => { const s = set(); if (s !== cur) cur = s; req(); }).observe(canvas);
   new IntersectionObserver((en) => { if (en[0].isIntersecting) load(cur); }, { rootMargin: "150% 0px" }).observe(sec);
   new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(sec);
