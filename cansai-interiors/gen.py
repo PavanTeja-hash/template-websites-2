@@ -1,7 +1,7 @@
 # Cansai Interiors: factory-made home interiors. Static pages around one live 3D apartment.
 import html, urllib.parse
 P = '/home/claude/cansai/public/'
-V = '4'
+V = '5'
 E = html.escape
 WA = 'https://wa.me/919902925913'
 def wa(t): return WA + '?text=' + urllib.parse.quote(t)
@@ -49,7 +49,7 @@ def shell(page, title, desc, body, dark=False):
     links = ''.join(f'<a href="{p}.html">{n}</a>' for p, n in NAV)
     sitems = ''.join(f'<a href="{u}" data-s="{E(n.lower())}">{n}</a>' for n, u in SEARCH_ITEMS)
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-v="{V}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -89,7 +89,6 @@ def shell(page, title, desc, body, dark=False):
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/swup.umd.js"></script>
-<script src="js/engine.js?v={V}"></script>
 <script src="js/app.js?v={V}"></script>
 </body>
 </html>
@@ -180,12 +179,11 @@ def home():
 <section class="tour" id="tour">
   <div class="tour__pin">
     <div class="stage" id="stage">
-      <canvas class="stage__c" data-engine="tour"></canvas>
+      <canvas class="stage__c" data-frames="tour" aria-label="3D walkthrough of the home"></canvas>
       <div class="hots" aria-hidden="true"></div>
       <div class="stage__bar">
         <div class="stylebar" role="group" aria-label="Change the style">{style_btns}</div>
       </div>
-      <button class="daynight" type="button" aria-pressed="false" aria-label="Switch day or night"><span class="dn__d">{SUN}</span><span class="dn__n">{MOON}</span></button>
       <p class="stage__hint">Scroll to walk through the home</p>
       <div class="tour__stops">{tour}</div>
       <div class="tour__prog"><i></i></div>
@@ -254,7 +252,7 @@ def rooms():
     body = f'''<section class="pghead wrap"><p class="crumb"><a href="index.html">Home</a> / Rooms</p><h1 class="pg__h" data-split>Room by <em>room.</em></h1><p class="lead">Scroll through the home. Each room comes with the rules of thumb we design by.</p></section>
 <div class="split wrap">
   <div class="split__txt">{secs}</div>
-  <div class="split__art"><div class="split__stick"><div class="stage stage--side"><canvas class="stage__c" data-engine="rooms"></canvas><div class="hots" aria-hidden="true"></div><div class="stage__bar stage__bar--min"><button class="daynight" type="button" aria-pressed="false" aria-label="Switch day or night"><span class="dn__d">{SUN}</span><span class="dn__n">{MOON}</span></button></div></div></div></div>
+  <div class="split__art"><div class="split__stick"><div class="stage stage--side stills">{img("overview-scandi", "The whole home", eager=True, cls="on")}{"".join(f'<span class="stills__i" data-room="{k}">{img(k + "-scandi", n)}</span>' for k, n, *_ in ROOMS)}</div></div></div>
 </div>
 <section class="sec wrap"><div class="sh"><p class="eyebrow">And everything else</p>{h2('More rooms <em>we design.</em>')}</div><ul class="more">{m}</ul></section>'''
     return shell('rooms', 'Rooms · Cansai Interiors', 'Living rooms, kitchens, bedrooms and studies, designed in 3D.', body)
@@ -268,9 +266,8 @@ def styles():
       <a class="btn btn--ink" href="{wa("Hi Cansai Interiors! I love the " + STYLES[k]["name"] + " style. Can we talk?")}" target="_blank" rel="noopener">I want this style</a></div>''' for k in ORDER)
     views = ''.join(f'<button type="button" data-view="{v}">{n}</button>' for v, n in [('overview', 'Whole home'), ('living', 'Living'), ('kitchen', 'Kitchen'), ('bedroom', 'Bedroom'), ('study', 'Study')])
     body = f'''<section class="lab">
-  <div class="lab__stage stage"><canvas class="stage__c" data-engine="styles"></canvas>
+  <div class="lab__stage stage"><canvas class="stage__c" data-frames="turn" aria-label="The home turning in 3D"></canvas><div class="lab__still"></div>
     <div class="lab__views" role="group" aria-label="Choose a view">{views}</div>
-    <div class="stage__bar stage__bar--min"><button class="daynight" type="button" aria-pressed="false" aria-label="Switch day or night"><span class="dn__d">{SUN}</span><span class="dn__n">{MOON}</span></button></div>
     <p class="stage__hint">Drag to turn the home</p>
   </div>
   <div class="lab__panel">

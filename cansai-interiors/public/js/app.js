@@ -135,6 +135,8 @@
 
   /* ---------- 3D: one engine per page ---------- */
   let E = null;
+  let engineP = null;
+  const loadEngine = () => engineP || (engineP = window.Aangan ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "js/engine.js?v=" + (document.documentElement.dataset.v || "5"); sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }));
   function engine(root, opts) {
     const c = $("[data-engine]", root); if (!c || !window.Aangan) return null;
     try { E = Aangan.create(c, Object.assign({ quality: lowGPU() ? "low" : "high", parallax: fine }, opts)); } catch (err) { console.warn(err); c.closest(".stage").classList.add("no3d"); return null; }
@@ -163,39 +165,109 @@
     $$(sel, root).forEach((b) => b.addEventListener("click", () => { $$(sel, root).forEach((x) => x.setAttribute(attr, "false")); b.setAttribute(attr, "true"); eng.setStyle(b.dataset.style); after && after(b.dataset.style); }));
   }
 
+  /* ---------- pre-rendered 3D frames (tour + turntable) ---------- */
+  const Aangan_HOTS = [{"room":"living","t":"Three-seat sofa","d":"Deep seats, removable covers, legs that clear a robot vacuum."},{"room":"living","t":"Arc floor lamp","d":"Warm 2700K light for evenings, on a dimmer."},{"room":"living","t":"Open shelving","d":"Display and storage in one wall, fixed into the masonry."},{"room":"living","t":"Hand-tufted rug","d":"Zones the seating area and softens echo."},{"room":"kitchen","t":"Island with seating","d":"Prep space, storage below and breakfast for three."},{"room":"kitchen","t":"Pendant lights","d":"Task light over the island on a separate circuit."},{"room":"kitchen","t":"Quartz worktop","d":"Heat and stain resistant, easy to keep clean."},{"room":"bedroom","t":"Upholstered bed","d":"Queen size with hydraulic storage underneath."},{"room":"bedroom","t":"Built-in wardrobe","d":"Floor to ceiling, soft-close shutters, loft above."},{"room":"bedroom","t":"Bedside lamp","d":"Reading light that does not wake your partner."},{"room":"study","t":"Work desk","d":"Cable tray, 75 cm depth for a large monitor."},{"room":"study","t":"Book wall","d":"Adjustable shelves with hidden brackets."},{"room":"study","t":"Reading corner","d":"A lounge chair and lamp away from the screen."}];
+  function frames(stage, kind) {
+    const cv = $("canvas[data-frames]", stage); if (!cv) return null;
+    const ctx = cv.getContext("2d"), tall = () => stage.clientWidth / Math.max(1, stage.clientHeight) < 1.05;
+    const META = { tour: { NB: 24, NP: 100 }, turn: { NB: 0, NP: 48 } }[kind], N = META.NB + META.NP;
+    let set = kind === "tour" ? (tall() ? "p" : "l") : "l", style = "scandi", want = kind === "turn" ? 23.5 : 0, wrap = false, cb = null, hots = {}, drawn = null;
+    const cache = {};
+    const base = (st) => kind === "tour" ? `frames/tour/${set}/${st}/` : `frames/turn/${st}/`;
+    function load(st) {
+      const key = set + st; if (cache[key]) return cache[key];
+      const arr = (cache[key] = new Array(N)), order = [], seen = new Set();
+      [12, 6, 3, 1].forEach((step) => { for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+      if (kind === "tour" && !hots[key]) fetch(base(st) + "hots.json").then((r) => r.json()).then((j) => { hots[key] = j; draw(); }).catch(() => {});
+      let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = "async"; im.onload = () => { arr[i] = im; if (Math.abs(i - want) < 4 || !drawn) draw(); next(); }; im.onerror = next; im.src = base(st) + String(i).padStart(3, "0") + ".webp"; };
+      for (let c = 0; c < 4; c++) next();
+      return arr;
+    }
+    function pickImg(arr, i) { if (arr[i]) return [arr[i], i]; for (let d = 1; d < N; d++) { const a = wrap ? (i - d + N) % N : i - d, b = wrap ? (i + d) % N : i + d; if (a >= 0 && arr[a]) return [arr[a], a]; if (b < N && arr[b]) return [arr[b], b]; } return [null, -1]; }
+    const map = { s: 1, dx: 0, dy: 0, iw: 1, ih: 1, x(n) { return (this.dx + n * this.iw * this.s) / this.dpr; }, y(n) { return (this.dy + n * this.ih * this.s) / this.dpr; }, dpr: 1 };
+    function draw() {
+      const arr = load(style), dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(stage.clientWidth * dpr), Hh = Math.round(stage.clientHeight * dpr);
+      if (cv.width !== W || cv.height !== Hh) { cv.width = W; cv.height = Hh; }
+      const i0 = Math.floor(want) % N, a = want - Math.floor(want), i1 = wrap ? (i0 + 1) % N : Math.min(N - 1, i0 + 1);
+      const [im0, j0] = pickImg(arr, i0); if (!im0) return;
+      const s = Math.max(W / im0.width, Hh / im0.height); Object.assign(map, { s, iw: im0.width, ih: im0.height, dx: (W - im0.width * s) / 2, dy: (Hh - im0.height * s) / 2, dpr });
+      ctx.clearRect(0, 0, W, Hh); ctx.drawImage(im0, map.dx, map.dy, im0.width * s, im0.height * s);
+      if (j0 === i0 && arr[i1] && a > 0.02) { ctx.globalAlpha = a; ctx.drawImage(arr[i1], map.dx, map.dy, im0.width * s, im0.height * s); ctx.globalAlpha = 1; }
+      drawn = true;
+      const hj = hots[set + style]; cb && cb(hj ? hj[Math.round(want)] : null, map);
+    }
+    // ease the shown frame towards the target; when scrolling stops, settle on a whole frame so it is crisp
+    let raf = 0, target = 0, lastSeek = 0;
+    const tick = () => {
+      raf = 0; let d = target - want; if (wrap) { if (d > N / 2) d -= N; if (d < -N / 2) d += N; }
+      if (performance.now() - lastSeek > 140) { const r = Math.round(want + d); if (Math.abs(r - (want + d)) > 0.001) { target = wrap ? ((r % N) + N) % N : r; d = target - want; if (wrap) { if (d > N / 2) d -= N; if (d < -N / 2) d += N; } } }
+      if (Math.abs(d) < 0.01) want = target; else want = want + d * 0.35;
+      if (wrap) want = ((want % N) + N) % N;
+      draw(); if (want !== target) req();
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    new ResizeObserver(() => { if (kind === "tour") { const ns = tall() ? "p" : "l"; if (ns !== set) set = ns; } req(); }).observe(stage);
+    load(style); req();
+    return { NB: META.NB, NP: META.NP, seek(f) { target = wrap ? ((f % N) + N) % N : Math.max(0, Math.min(N - 1, f)); lastSeek = performance.now(); req(); setTimeout(req, 160); }, setStyle(st) { style = st; load(st); req(); }, onDraw(f) { cb = f; } };
+  }
+
   const PAGES = {
     index(root) {
-      const stage = $("#stage", root), eng = engine(root, { view: "overview", assembled: false }); if (!eng) return;
-      const hs = hotspots(stage, eng); dayNight(root, eng, stage); styleButtons(".stylebar button", root, eng);
-      ready.then(() => setTimeout(() => eng.assemble(), 150));
+      // pre-rendered 3D tour: HD frames flipped by scroll, so it runs smoothly on any phone or laptop
+      const stage = $("#stage", root), tour = frames(stage, "tour"); if (!tour) return;
+      const H = Aangan_HOTS.map((h) => { const el = document.createElement("div"); el.className = "hot"; el.innerHTML = `<button class="hot__dot" type="button" aria-label="${h.t}"></button><div class="hot__card"><b>${h.t}</b><span>${h.d}</span></div>`; $(".hots", stage).appendChild(el); el.querySelector("button").addEventListener("click", () => el.classList.toggle("open")); return { h, el }; });
+      $$(".stylebar button", root).forEach((b) => b.addEventListener("click", () => { $$(".stylebar button", root).forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); tour.setStyle(b.dataset.style); }));
       const PATH = ["overview", "living", "kitchen", "bedroom", "study", "overview"], stops = $$(".tstop", root), bar = $(".tour__prog i", root), hint = $(".stage__hint", root);
-      let shown = -1;
+      let shown = -1, room = null;
       const show = (i) => { if (i === shown) return; const prev = stops[shown]; shown = i; if (prev) gsap.to(prev, { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }); if (stops[i]) gsap.fromTo(stops[i], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", delay: 0.15 }); };
+      const BP = 0.14; // first part of the scroll builds the home
+      tour.onDraw((hots, map) => {
+        H.forEach(({ h, el }, k) => {
+          const on = room && h.room === room && hots && hots[k] && hots[k][2];
+          if (!on) { el.classList.remove("on", "open"); return; }
+          const x = map.x(hots[k][0]), y = map.y(hots[k][1]); const vis = x > 8 && x < stage.clientWidth - 8 && y > 8 && y < stage.clientHeight - 8;
+          el.classList.toggle("on", vis); el.style.transform = `translate(${x}px,${y}px)`; el.classList.toggle("flip", x > stage.clientWidth - 260);
+        });
+      });
       ScrollTrigger.create({ trigger: $(".tour", root), start: "top top+=" + (head.offsetHeight || 68), end: "bottom bottom", scrub: true,
         onUpdate: (s) => {
-          const p = s.progress; eng.pathAt(PATH, p); gsap.set(bar, { scaleX: p }); hint.classList.toggle("gone", p > 0.02);
-          const seg = p * (PATH.length - 1), i = Math.round(seg), near = Math.abs(seg - i);
-          const room = PATH[i] !== "overview" && near < 0.22 ? PATH[i] : null;
-          hs.show(room); show(PATH[i] !== "overview" && near < 0.34 ? i - 1 : -1);
-          if (p > 0.92 && !eng.night && !stage.dataset.auto) { stage.dataset.auto = 1; $$(".daynight", root).forEach((b) => b.setAttribute("aria-pressed", "true")); eng.setNight(true); stage.classList.add("is-night"); }
-          if (p < 0.85 && stage.dataset.auto) { delete stage.dataset.auto; $$(".daynight", root).forEach((b) => b.setAttribute("aria-pressed", "false")); eng.setNight(false); stage.classList.remove("is-night"); }
+          const p = s.progress, t = Math.max(0, (p - BP) / (1 - BP));
+          tour.seek(p < BP ? (p / BP) * (tour.NB - 1) : tour.NB + t * (tour.NP - 1));
+          gsap.set(bar, { scaleX: p }); hint.classList.toggle("gone", p > 0.02);
+          const seg = t * (PATH.length - 1), i = Math.round(seg), near = Math.abs(seg - i);
+          room = p > BP && PATH[i] !== "overview" && near < 0.22 ? PATH[i] : null;
+          show(p > BP && PATH[i] !== "overview" && near < 0.34 ? i - 1 : -1);
+          stage.classList.toggle("is-night", t > 0.92);
         } });
     },
     rooms(root) {
-      const stage = $(".stage", root), eng = engine(root, { view: "overview" }); if (!eng) return;
-      const hs = hotspots(stage, eng); dayNight(root, eng, stage);
-      $$(".rs", root).forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: (st) => { if (st.isActive) { eng.flyTo(s.dataset.room); hs.show(null); clearTimeout(s._t); s._t = setTimeout(() => hs.show(s.dataset.room), 1400); } } }));
+      // still renders that crossfade as you scroll through the rooms
+      const st = $(".stills", root); if (!st) return;
+      const set = (k) => $$(".stills img", root).forEach((im) => { const r = im.closest("[data-room]"); im.classList.toggle("on", r ? r.dataset.room === k : !k); });
+      $$(".rs", root).forEach((s) => ScrollTrigger.create({ trigger: s, start: "top 55%", end: "bottom 55%", onToggle: (x) => { if (x.isActive) set(s.dataset.room); } }));
       const h = location.hash.slice(1); if (h && $("#" + h, root)) setTimeout(() => goY($("#" + h, root).getBoundingClientRect().top + scrollY - 100), 400);
     },
     styles(root) {
-      const stage = $(".stage", root), eng = engine(root, { view: "overview", orbit: true, autoRotate: true, parallax: false }); if (!eng) return;
-      dayNight(root, eng, stage);
-      const pick = (k) => { $$(".spane", root).forEach((p) => (p.hidden = p.dataset.style !== k)); const p = $(`.spane[data-style="${k}"]`, root); gsap.from($$(":scope > *", p), { y: 24, opacity: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" }); gsap.from($$(".pal i", p), { scaleY: 0, transformOrigin: "bottom", stagger: 0.06, duration: 0.7, ease: "back.out(1.6)" }); };
-      styleButtons(".stabs button", root, eng, "aria-selected", pick);
-      views(root, eng, stage);
+      const stage = $(".stage", root), turn = frames(stage, "turn"); if (!turn) return;
+      const hint = $(".stage__hint", root), still = $(".lab__still", root);
+      let view = "overview", auto = true, drag = null, f = (turn.NP - 1) / 2, cur = "scandi", ph = 0;
+      const stillSet = () => { if (view === "overview") { still.classList.remove("on"); return; } const src = `img/r/${view}-${cur}`; still.innerHTML = `<picture><source type="image/avif" srcset="${src}-1600.avif"><img src="${src}-1600.jpg" alt=""></picture>`; requestAnimationFrame(() => still.classList.add("on")); };
+      const pick = (k) => { cur = k; turn.setStyle(k); stillSet(); $$(".spane", root).forEach((p) => (p.hidden = p.dataset.style !== k)); const p = $(`.spane[data-style="${k}"]`, root); gsap.from($$(":scope > *", p), { y: 24, opacity: 0, stagger: 0.05, duration: 0.6, ease: "power3.out" }); gsap.from($$(".pal i", p), { scaleY: 0, transformOrigin: "bottom", stagger: 0.05, duration: 0.5, ease: "back.out(2)" }); };
+      $$(".stabs button", root).forEach((b) => b.addEventListener("click", () => { $$(".stabs button", root).forEach((x) => x.setAttribute("aria-selected", "false")); b.setAttribute("aria-selected", "true"); pick(b.dataset.style); }));
+      $$(".lab__views button", root).forEach((b, i) => { b.classList.toggle("on", i === 0); b.addEventListener("click", () => { $$(".lab__views button", root).forEach((x) => x.classList.remove("on")); b.classList.add("on"); view = b.dataset.view; stillSet(); }); });
+      const N = turn.NB + turn.NP;
+      stage.addEventListener("pointerdown", (e) => { if (view !== "overview") return; drag = { x: e.clientX, f }; auto = false; hint && hint.classList.add("gone"); stage.setPointerCapture(e.pointerId); });
+      stage.addEventListener("pointermove", (e) => { if (!drag) return; f = Math.max(0, Math.min(N - 1, drag.f - (e.clientX - drag.x) / (stage.clientWidth / N) * 1.2)); turn.seek(f); });
+      stage.addEventListener("pointerup", () => (drag = null)); stage.addEventListener("pointercancel", () => (drag = null));
+      let last = performance.now();
+      const spin = (now) => { if (!document.contains(stage)) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (auto && view === "overview") { ph += dt * 0.35; f = (N - 1) / 2 + Math.sin(ph) * (N - 1) / 2; turn.seek(f); } requestAnimationFrame(spin); };
+      requestAnimationFrame(spin);
       const h = location.hash.slice(1), b = h && $(`.stabs button[data-style="${h}"]`, root); if (b) setTimeout(() => b.click(), 300);
     },
     planner(root) {
+      loadEngine().then(() => { if (document.contains(root)) PAGES.plannerNow(root); }).catch(() => { const st = $(".stage", root); st && st.classList.add("no3d"); });
+    },
+    plannerNow(root) {
       const stage = $(".stage", root), eng = engine(root, { view: "overview", orbit: true, parallax: false, snap: true }); if (!eng) return;
       dayNight(root, eng, stage); views(root, eng, stage);
       const picks = { style: "Nordic calm" };

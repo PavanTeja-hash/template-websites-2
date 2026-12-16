@@ -481,6 +481,25 @@ export function create(canvas, opt = {}) {
     project(p) { v.set(p[0], p[1], p[2]).project(camera); const r = canvas.getBoundingClientRect(); const behind = v.z > 1; const toCam = camera.position.distanceTo(tmpA.set(p[0], p[1], p[2])); return { x: (v.x * 0.5 + 0.5) * r.width, y: (-v.y * 0.5 + 0.5) * r.height, on: !behind && v.x > -1.05 && v.x < 1.05 && v.y > -1.05 && v.y < 1.05, d: toCam }; },
     onFrame(f) { frameCbs.push(f); },
     info() { let n = 0, mats = new Set(); scene.traverse((m) => { if (m.isMesh) { n++; mats.add(m.material); } }); return { meshes: n, mats: mats.size, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, tex: renderer.info.memory.textures, geos: renderer.info.memory.geometries, pr: renderer.getPixelRatio(), progs: renderer.info.programs.length }; },
+    // offline frame capture: set the whole state instantly and render one image
+    frame(f) {
+      running = false; cancelAnimationFrame(raf); raf = 0;
+      if (f.w) { renderer.setPixelRatio(1); renderer.setSize(f.w, f.h, false); camera.aspect = f.w / f.h; camera.fov = f.fov || 40; camera.updateProjectionMatrix(); }
+      if (f.style && f.style !== cur) applyStyleNow(f.style);
+      if (f.build != null) { if (f.build < 3.6) { building = true; buildT = f.build; stepBuild(0); } else if (buildT < 50) { building = true; buildT = 3.7; stepBuild(0); } }
+      if (f.list) { pathAt(f.list, f.t); camPos.copy(wantPos); camTgt.copy(wantTgt); }
+      if (f.orbit != null) { const O = ROOMS.overview, tg = new THREE.Vector3(...O.tgt), r = new THREE.Vector3(...O.pos).sub(tg); r.applyAxisAngle(new THREE.Vector3(0, 1, 0), f.orbit); camPos.copy(tg).add(r); camTgt.copy(tg); }
+      camera.position.copy(camPos); camera.lookAt(camTgt);
+      const n = f.night || 0; nightK = nightT = n;
+      hemi.color.copy(HEMI_D).lerp(HEMI_N, n); hemi.intensity = 0.9 - n * 0.68; sun.color.copy(SUN_D).lerp(SUN_N, n); sun.intensity = 2.6 - n * 2.35;
+      M.glass.emissive.copy(SKY_D).lerp(SKY_N, n); M.glass.color.copy(M.glass.emissive); M.glass.emissiveIntensity = 1.1 - n * 0.6;
+      M.shade.emissiveIntensity = n * 1.4; M.bulb.emissiveIntensity = 0.2 + n * 3; M.screen.emissiveIntensity = 0.35 + n * 0.5;
+      lamps.forEach(({ L, i }) => (L.intensity = n * i * (0.7 + mood * 0.6)));
+      scene.environmentIntensity = 0.55 - n * 0.4; if (BG_D) scene.background.copy(BG_D).lerp(BG_N, n); renderer.toneMappingExposure = 1.05 + n * 0.12 + (mood - 0.5) * 0.15;
+      renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
+      const out = { hots: HOTSPOTS.map((hh) => { v.set(hh.pos[0], hh.pos[1], hh.pos[2]).project(camera); return [+(v.x * 0.5 + 0.5).toFixed(4), +(-v.y * 0.5 + 0.5).toFixed(4), v.z < 1 ? 1 : 0]; }) };
+      return out;
+    },
     redraw() { force = 2; }, snapshot() { renderer.render(scene, camera); return canvas.toDataURL('image/jpeg', 0.92); },
     pause() { running = false; }, resume() { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } },
     dispose() { running = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); controls && controls.dispose(); renderer.dispose(); scene.traverse((m) => { m.geometry && m.geometry.dispose(); }); renderer.forceContextLoss && renderer.forceContextLoss(); },

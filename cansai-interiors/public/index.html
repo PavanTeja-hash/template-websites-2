@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-v="5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f4ef">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/hanken-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -46,12 +46,11 @@
 <section class="tour" id="tour">
   <div class="tour__pin">
     <div class="stage" id="stage">
-      <canvas class="stage__c" data-engine="tour"></canvas>
+      <canvas class="stage__c" data-frames="tour" aria-label="3D walkthrough of the home"></canvas>
       <div class="hots" aria-hidden="true"></div>
       <div class="stage__bar">
         <div class="stylebar" role="group" aria-label="Change the style"><button type="button" data-style="scandi" aria-pressed="true"><span class="sw"><i style="--c:#f2eee8"></i><i style="--c:#caa47a"></i><i style="--c:#e4ded3"></i><i style="--c:#8fa39a"></i><i style="--c:#222222"></i></span><span>Nordic calm</span></button><button type="button" data-style="indian" aria-pressed="false"><span class="sw"><i style="--c:#f0e4d2"></i><i style="--c:#8a5a33"></i><i style="--c:#b8552f"></i><i style="--c:#2f4a6b"></i><i style="--c:#b8913e"></i></span><span>Indian modern</span></button><button type="button" data-style="japandi" aria-pressed="false"><span class="sw"><i style="--c:#e9e3d9"></i><i style="--c:#b79e7f"></i><i style="--c:#5a4535"></i><i style="--c:#d8cfc0"></i><i style="--c:#3e3a35"></i></span><span>Japandi</span></button><button type="button" data-style="industrial" aria-pressed="false"><span class="sw"><i style="--c:#d6d3ce"></i><i style="--c:#6b5a4a"></i><i style="--c:#7a4e35"></i><i style="--c:#3b3f42"></i><i style="--c:#1c1c1c"></i></span><span>Urban loft</span></button></div>
       </div>
-      <button class="daynight" type="button" aria-pressed="false" aria-label="Switch day or night"><span class="dn__d"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span><span class="dn__n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></svg></span></button>
       <p class="stage__hint">Scroll to walk through the home</p>
       <div class="tour__stops"><article class="tstop" data-room="living">
       <p class="tstop__no">01<span>/04</span></p><h3>Living room</h3><p class="tstop__line">Where the day winds down.</p><p>A sofa you can sink into, light for every hour and storage that keeps the clutter off the floor.</p>
@@ -144,7 +143,6 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/swup.umd.js"></script>
-<script src="js/engine.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
