@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your own · Sutradhar</title>
+<meta name="description" content="Choose the wood and the seat for your Aaram lounge chair, take it apart in 3D to see every joint, and ask for a quote.">
+<meta name="theme-color" content="#161513">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="css/site.css?v=1">
+<script>try{var s=sessionStorage,h=document.documentElement;if(s.getItem("st-tr"))h.classList.add("cov");else if(!s.getItem("st-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("cov","first")}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body class="make-page nav-ink" data-page="build">
+<div class="plank" id="plank" aria-hidden="true">
+  <svg class="plank__edge" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 0 H1440 V40 C1200 80 960 10 720 44 C480 78 240 12 0 48 Z"/></svg>
+  <div class="plank__mark">
+    <svg class="joint" viewBox="0 0 220 80" aria-hidden="true"><g class="joint__a"><path d="M10 10 H110 V28 H86 V52 H110 V70 H10 Z"/></g><g class="joint__b"><path d="M210 10 H110 V28 H86 V52 H110 V70 H210 Z"/></g></svg>
+    <p class="plank__word">Sutradhar</p>
+    <p class="plank__sub"><span>Furniture works</span><span>Jodhpur · 1962</span></p>
+  </div>
+</div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="Sutradhar home">Sutradhar<small>Est. 1962 · Jodhpur</small></a>
+  <nav class="nav__links" aria-label="Main"><a href="furniture.html">Furniture</a><a href="build.html" aria-current="page">Build your own</a><a href="craft.html">How we make it</a><a href="business.html">For business</a><a href="visit.html">Visit us</a></nav>
+  <a class="nav__cta" href="visit.html#quote">Get a quote</a>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true"><nav><a href="furniture.html"><span>01</span>Furniture</a><a href="build.html"><span>02</span>Build your own</a><a href="craft.html"><span>03</span>How we make it</a><a href="business.html"><span>04</span>For business</a><a href="visit.html"><span>05</span>Visit us</a></nav><a class="btn btn--rust" href="visit.html#quote">Get a quote</a><p class="menu__foot mono">Workshop: Basni, Jodhpur · <a href="tel:+919000000000">090000 00000</a></p></div>
+<main>
+<section class="mk">
+  <div class="mk__view" data-cursor="Turn">
+    <canvas id="mkGL" aria-label="Your Aaram chair in 3D. Drag to turn it, pinch or scroll to zoom."></canvas>
+    <div class="mk__loading" id="mkLoading">Setting up the workshop</div>
+    <div class="ex__labels" id="mkLabels"></div>
+    <div class="mk__hud"><h1 class="d3">Your Aaram<small id="mkLine">Burma teak · Oat linen</small></h1><span class="mono" style="color:var(--mute)">Drag to turn · Scroll to zoom</span></div>
+    <div class="mk__tools">
+      <button class="tb" id="tApart">Take it apart</button>
+      <button class="tb" id="tSize">Show sizes</button>
+      <button class="tb" id="tReset">Reset view</button>
+    </div>
+  </div>
+  <aside class="mk__panel" aria-label="Choose your chair">
+    <p class="tag mono">Build your own</p>
+    <div class="opt"><h3 class="mono">Wood <b id="vWood"></b></h3><div class="opt__list" id="oWood"></div></div>
+    <div class="opt"><h3 class="mono">Seat <b id="vSeat"></b></h3><div class="opt__list" id="oSeat"></div></div>
+    <p class="mk__sum" id="mkSum"></p>
+    <a class="btn btn--rust" id="mkQuote" href="visit.html#quote">Get a quote for this chair</a>
+    <a class="btn btn--ghost" id="mkWa" href="https://wa.me/919000000000" target="_blank" rel="noopener" style="margin-top:10px">Send it on WhatsApp</a>
+    <p class="mk__note">Made to order in 6 to 8 weeks. Every chair is signed under the seat by the carpenter who made it.</p>
+  </aside>
+</section>
+
+</main>
+<a class="next" href="craft.html"><span class="next__k mono">Next</span><span class="next__t">See how we make it</span><span class="next__d">From a log in the yard to a chair in your home.</span><span class="next__arrow" aria-hidden="true">→</span></a>
+<footer class="foot">
+  <div class="foot__grid">
+    <div class="foot__big"><p>Made slowly in Jodhpur.<br>Delivered across India and to 22 countries.</p><a class="btn btn--rust" href="visit.html#quote">Get a quote</a></div>
+    <div><h4 class="mono">Furniture</h4><a href="furniture.html?c=seating">Seating</a><a href="furniture.html?c=tables">Tables</a><a href="furniture.html?c=storage">Storage</a><a href="build.html">Build your own</a></div>
+    <div><h4 class="mono">Company</h4><a href="craft.html">How we make it</a><a href="business.html">For business</a><a href="visit.html">Visit the workshop</a></div>
+    <div><h4 class="mono">Talk to us</h4><a href="tel:+919000000000">090000 00000</a><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:hello@sutradhar.in">hello@sutradhar.in</a></div>
+  </div>
+  <p class="foot__word" aria-hidden="true">Sutradhar</p>
+  <div class="foot__base mono"><span>Sutradhar Furniture Works, a template site. Photos from Unsplash, films from Mixkit.</span><button class="totop" data-top>Back to top ↑</button></div>
+</footer>
+<a class="pill" href="visit.html#quote">Get a quote</a>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/products.js?v=1"></script>
+<script src="js/common.js?v=1"></script>
+<script type="module" src="js/make.js?v=1"></script>
+
+</body>
+</html>

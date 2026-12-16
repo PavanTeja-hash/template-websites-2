@@ -1,0 +1,27 @@
+title: Build your own · Sutradhar
+desc: Choose the wood and the seat for your Aaram lounge chair, take it apart in 3D to see every joint, and ask for a quote.
+js: make
+body: make-page nav-ink
+---
+<section class="mk">
+  <div class="mk__view" data-cursor="Turn">
+    <canvas id="mkGL" aria-label="Your Aaram chair in 3D. Drag to turn it, pinch or scroll to zoom."></canvas>
+    <div class="mk__loading" id="mkLoading">Setting up the workshop</div>
+    <div class="ex__labels" id="mkLabels"></div>
+    <div class="mk__hud"><h1 class="d3">Your Aaram<small id="mkLine">Burma teak · Oat linen</small></h1><span class="mono" style="color:var(--mute)">Drag to turn · Scroll to zoom</span></div>
+    <div class="mk__tools">
+      <button class="tb" id="tApart">Take it apart</button>
+      <button class="tb" id="tSize">Show sizes</button>
+      <button class="tb" id="tReset">Reset view</button>
+    </div>
+  </div>
+  <aside class="mk__panel" aria-label="Choose your chair">
+    <p class="tag mono">Build your own</p>
+    <div class="opt"><h3 class="mono">Wood <b id="vWood"></b></h3><div class="opt__list" id="oWood"></div></div>
+    <div class="opt"><h3 class="mono">Seat <b id="vSeat"></b></h3><div class="opt__list" id="oSeat"></div></div>
+    <p class="mk__sum" id="mkSum"></p>
+    <a class="btn btn--rust" id="mkQuote" href="visit.html#quote">Get a quote for this chair</a>
+    <a class="btn btn--ghost" id="mkWa" href="https://wa.me/919000000000" target="_blank" rel="noopener" style="margin-top:10px">Send it on WhatsApp</a>
+    <p class="mk__note">Made to order in 6 to 8 weeks. Every chair is signed under the seat by the carpenter who made it.</p>
+  </aside>
+</section>

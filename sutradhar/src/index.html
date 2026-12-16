@@ -1,0 +1,107 @@
+title: Sutradhar · Furniture made by hand in Jodhpur since 1962
+desc: Solid wood furniture designed and made in our own Jodhpur workshop. Chairs, sofas, tables and storage for homes, hotels and offices.
+js: home, herogl, explode
+---
+<section class="hero" id="hero" data-cursor="Drag">
+  <div class="hero__fall">
+    <img src="U(1586023492125-27b2c045efd7,2000)" alt="Aaram lounge chair"><img src="U(1617364852223-75f57e78dc96,2000)" alt="Jharokha armchair" loading="lazy"><img src="U(1555041469-a586c61ea9bc,2000)" alt="Chaupal sofa" loading="lazy"><img src="U(1616486338812-3dadae4b4ace,2000)" alt="Mandap dining table" loading="lazy"><img src="U(1628152371231-936cf45eb8f3,2000)" alt="Sandook sideboard" loading="lazy">
+  </div>
+  <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
+  <div class="hero__shade"></div>
+  <div class="hero__top mono"><span>Furniture made by hand</span><span id="heroCount">01 / 05</span></div>
+  <div class="hero__bottom">
+    <div>
+      <div class="hero__name"><a href="product.html?id=aaram" id="heroLink" style="text-decoration:none"><span class="d1" id="heroName">Aaram</span></a></div>
+      <div class="hero__meta mono"><div>Piece<b id="heroType">Lounge chair</b></div><div>Wood<b id="heroWood">Burma teak</b></div><div>Made in<b id="heroLead">6 to 8 weeks</b></div></div>
+    </div>
+    <div class="hero__side">
+      <p id="heroLine">A low lounge chair in solid teak with a hand woven cane back.</p>
+      <div class="hero__ctrl"><button id="heroPrev" aria-label="Previous piece">←</button><div class="hero__ticks" id="heroTicks"></div><button id="heroNext" aria-label="Next piece">→</button></div>
+      <a class="btn btn--light" href="furniture.html">See all the furniture</a>
+    </div>
+  </div>
+</section>
+
+<section class="mani">
+  <div class="wrap">
+    <p class="tag mono">Since 1962</p>
+    <p class="mani__text" id="mani">We have made furniture in [1659930087003-2d64e33181f7] Jodhpur for three generations. Every piece is cut, [1759523121247-76be6b3490b2] joined and finished by hand, to be used every day for [1772442363851-738a548f6c5c] fifty years.</p>
+    <div class="mani__foot">
+      <div class="rv"><b data-n="62">62</b><span>years in the same workshop in Basni</span></div>
+      <div class="rv"><b data-n="140">140</b><span>carpenters, carvers, weavers and polishers</span></div>
+      <div class="rv"><b data-n="22">22</b><span>countries we ship to, crated in our own yard</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="shelf">
+  <div class="wrap">
+    <div class="shelf__head">
+      <div><p class="tag mono">The furniture</p><h2 class="d2" data-split><span><span>Pieces people</span></span><span><span>keep for life.</span></span></h2></div>
+      <div class="cats" id="homeCats"></div>
+    </div>
+    <div class="grid" id="homeGrid"></div>
+    <div style="display:flex;justify-content:center;margin-top:36px"><a class="btn btn--ink" href="furniture.html">See all fourteen pieces</a></div>
+  </div>
+</section>
+
+<section class="ex" id="explode">
+  <div class="ex__grid"></div>
+  <div class="ex__stage"><canvas id="exGL" aria-label="The Aaram lounge chair coming apart into its parts"></canvas><div class="ex__labels" id="exLabels"></div></div>
+  <div class="ex__copy">
+    <p class="tag mono">Take it apart</p>
+    <h2 class="d2" data-split><span><span>Held together</span></span><span><span>by wood,</span></span><span><span>not screws.</span></span></h2>
+    <p class="lede rv">This is the Aaram, taken apart joint by joint. Every piece is pegged into the next, so it can be tightened, repaired and handed down.</p>
+    <a class="btn btn--ink rv" href="build.html">Build your own</a>
+  </div>
+  <div class="ex__spec mono"><div>Parts<b>21</b></div><div>Screws<b>0</b></div><div>Made in<b>6 wk</b></div></div>
+  <div class="ex__bar"><i id="exBar"></i></div>
+</section>
+
+<section class="rings" id="rings">
+  <div class="rings__pin">
+    <svg class="rings__svg" id="ringSvg" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <div>
+      <p class="tag mono" style="color:#e7c79e">From the forest to your floor</p>
+      <div class="rings__yr"><span id="ringYr">0</span><small>years before a chair reaches you</small></div>
+      <ol class="stages" id="stages">
+        <li><span class="mono">01</span><b>The tree</b><em>40 years to grow</em></li>
+        <li><span class="mono">02</span><b>The yard</b><em>Air dried for 2 years</em></li>
+        <li><span class="mono">03</span><b>The kiln</b><em>21 days to 10% moisture</em></li>
+        <li><span class="mono">04</span><b>The bench</b><em>6 days of hand work</em></li>
+        <li><span class="mono">05</span><b>The finish</b><em>3 coats, sanded between</em></li>
+        <li><span class="mono">06</span><b>Your home</b><em>Fifty years, then your children</em></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="lib">
+  <div class="wrap shelf__head" style="padding-bottom:0">
+    <div><p class="tag mono">Timber library</p><h2 class="d2" data-split><span><span>Five woods.</span></span><span><span>Drag through them.</span></span></h2></div>
+    <a class="arrow" href="craft.html">How we choose wood →</a>
+  </div>
+  <div class="lib__track" id="libTrack" data-cursor="Drag" style="margin-top:34px"></div>
+</section>
+
+<section class="reel">
+  <div class="reel__poster" style="background-image:url(U(1779031242515-205111711b23,1800))"></div>
+  <video data-mix="772" muted playsinline loop preload="none"></video>
+  <div class="reel__run" id="reelRun" aria-hidden="true"><span>Cut</span><span>Joined</span><span>Carved</span><span>Woven</span><span>Finished</span><span>By hand</span><span>Cut</span><span>Joined</span><span>Carved</span><span>Woven</span><span>Finished</span><span>By hand</span></div>
+  <div class="reel__cap mono"><span>Inside the Basni workshop</span><a href="craft.html" style="color:inherit">See how we make it →</a></div>
+</section>
+
+<section class="wrap biz">
+  <div class="biz__media rv"><img src="U(1758957701419-2c6e266f7988,1400)" srcset="S(1758957701419-2c6e266f7988)" sizes="(max-width: 860px) 100vw, 50vw" alt="A lounge furnished with sofas and art" loading="lazy" data-par="8"></div>
+  <div>
+    <p class="tag mono">For business</p>
+    <h2 class="d2" data-split><span><span>Hotels, offices</span></span><span><span>and restaurants.</span></span></h2>
+    <ul class="biz__list rv">
+      <li><b>Hotels and resorts</b><span>From 20 to 400 rooms</span></li>
+      <li><b>Workplaces</b><span>Desks, lounges, boardrooms</span></li>
+      <li><b>Restaurants and cafés</b><span>Seating built for long service</span></li>
+      <li><b>Architects</b><span>Your drawings, our workshop</span></li>
+    </ul>
+    <a class="btn btn--ink rv" href="business.html">Work with our trade team</a>
+  </div>
+</section>
