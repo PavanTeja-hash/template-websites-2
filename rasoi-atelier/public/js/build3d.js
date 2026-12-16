@@ -1,70 +1,65 @@
-/* Home: the 3D build scene below the statement.
+/* Home: the 3D build scene below the statement, as pre-rendered HD frames.
+   Rendered once from the same three.js kitchen, so it plays smoothly on any phone or laptop.
    Laptops: pinned, scroll drives the assembly, the camera walk and the doors.
    Phones and tablets: plays by itself when it comes into view. */
-import { Kitchen, THREE } from "./kitchen3d.js";
-
-const RA = window.RA || {};
 const sec = document.getElementById("build");
 const canvas = document.getElementById("buildCanvas");
 const bar = document.getElementById("buildBar");
 const caps = [...document.querySelectorAll(".build__cap p")];
 const desk = matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)").matches;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const phone = matchMedia("(max-width: 860px)").matches;
 
 if (sec && canvas) {
-  const st = { a: 0, s: 0, open: 0, mx: 0, my: 0, tmx: 0, tmy: 0, orbit: 0 };
-  let k = null, visible = false, failed = false;
-
-  const P = [
-    { p: new THREE.Vector3(5.4, 2.7, 8.4), t: new THREE.Vector3(0.3, 1.0, 1.5) },
-    { p: new THREE.Vector3(2.9, 1.75, 5.6), t: new THREE.Vector3(-0.3, 1.15, 1.1) },
-    { p: new THREE.Vector3(-1.4, 1.55, 5.2), t: new THREE.Vector3(0.5, 1.05, 1.0) },
-  ];
-  if (phone) { P[0].p.set(4.4, 3.0, 9.8); P[0].t.set(0, 1.0, 1.6); P[1].p.set(3.4, 2.2, 7.6); P[2].p.set(-1.2, 2.0, 7.4); }
-  const tp = new THREE.Vector3(), tt = new THREE.Vector3();
-  const pose = (s) => { const seg = s < 0.5 ? 0 : 1, f = seg ? (s - 0.5) / 0.5 : s / 0.5, e = f * f * (3 - 2 * f); tp.lerpVectors(P[seg].p, P[seg + 1].p, e); tt.lerpVectors(P[seg].t, P[seg + 1].t, e); };
-  const showCaps = (p) => caps.forEach((c, i) => { const c0 = 0.2 + i * 0.28, v = Math.max(0, 1 - Math.abs((p - c0) / 0.13)); c.style.opacity = Math.min(1, v * 1.6); c.style.transform = `translateY(${(1 - v) * 20}px)`; });
-
-  function init() {
-    if (k || failed) return;
-    try { k = new Kitchen(canvas, { fov: 34, cfg: { layout: "island", shutter: "sheesham", top: "nero", handle: "brass", mood: "evening" } }); }
-    catch (e) { failed = true; sec.style.background = "center / cover url(https://images.unsplash.com/photo-1785535573603-c814a46d7152?auto=format&fit=crop&w=1800&q=80)"; return; }
-    k.assemble(desk ? st.a : 0);
-    if (!desk) gsap.to(st, { a: 1, duration: reduce ? 0.01 : 3.4, ease: "power2.out" });
+  const N = 90, ctx = canvas.getContext("2d");
+  const set = () => (canvas.clientWidth / Math.max(1, canvas.clientHeight) < 1 ? "p" : "l");
+  let cur = set(), want = 0, target = 0, lastSeek = 0, raf = 0, visible = false;
+  const cache = {};
+  function load(s) {
+    if (cache[s]) return cache[s];
+    const arr = (cache[s] = new Array(N)), order = [], seen = new Set();
+    [10, 5, 2, 1].forEach((step) => { for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image(); im.decoding = "async"; im.onload = () => { arr[i] = im; if (Math.abs(i - want) < 4) req(); next(); }; im.onerror = next; im.src = `frames/build/${s}/${String(i).padStart(3, "0")}.webp`; };
+    for (let c = 0; c < 4; c++) next();
+    return arr;
   }
+  const pick = (arr, i) => { if (arr[i]) return [arr[i], i]; for (let d = 1; d < N; d++) { if (arr[i - d]) return [arr[i - d], i - d]; if (arr[i + d]) return [arr[i + d], i + d]; } return [null, -1]; };
+  function draw() {
+    const arr = load(cur), dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    const i0 = Math.floor(want), a = want - i0, [im, j] = pick(arr, i0); if (!im) return;
+    const s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s, x = (W - w) / 2, y = (H - h) / 2;
+    ctx.drawImage(im, x, y, w, h);
+    if (j === i0 && arr[i0 + 1] && a > 0.02) { ctx.globalAlpha = a; ctx.drawImage(arr[i0 + 1], x, y, w, h); ctx.globalAlpha = 1; }
+  }
+  // ease towards the target frame, then settle on a whole frame so it is crisp
+  const tick = () => {
+    raf = 0; if (performance.now() - lastSeek > 140) target = Math.round(target);
+    const d = target - want; want = Math.abs(d) < 0.01 ? target : want + d * 0.3;
+    draw(); if (want !== target) req();
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const seek = (f) => { target = Math.max(0, Math.min(N - 1, f)); lastSeek = performance.now(); req(); setTimeout(req, 160); };
+  const showCaps = (p) => caps.forEach((c, i) => { const c0 = 0.2 + i * 0.28, v = Math.max(0, 1 - Math.abs((p - c0) / 0.13)); c.style.opacity = Math.min(1, v * 1.6); c.style.transform = `translateY(${(1 - v) * 20}px)`; });
+  new ResizeObserver(() => { const s = set(); if (s !== cur) cur = s; req(); }).observe(canvas);
+  new IntersectionObserver((en) => { if (en[0].isIntersecting) load(cur); }, { rootMargin: "150% 0px" }).observe(sec);
+  new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(sec);
 
   if (desk && !reduce) {
     ScrollTrigger.create({
       trigger: sec, start: "top top", end: "+=200%", pin: true, scrub: 0.8, anticipatePin: 1, refreshPriority: 2,
-      onUpdate: (self) => {
-        const p = self.progress;
-        st.a = Math.min(1, p / 0.32); st.s = p; st.open = Math.min(1, Math.max(0, (p - 0.45) / 0.3));
-        bar.style.transform = `scaleX(${p})`;
-        showCaps(p);
-      },
+      onUpdate: (self) => { const p = self.progress; seek(p * (N - 1)); bar.style.transform = `scaleX(${p})`; showCaps(p); },
     });
-    addEventListener("pointermove", (e) => { st.tmx = e.clientX / innerWidth - 0.5; st.tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
   } else {
-    // captions take turns on their own
-    let ci = 0; showCaps(0.2);
+    // plays by itself: builds once, then the doors open and close slowly
+    let t = 0, last = performance.now(), ci = 0; showCaps(0.2);
     setInterval(() => { if (!visible) return; ci = (ci + 1) % 3; showCaps(0.2 + ci * 0.28); bar.style.transform = `scaleX(${(ci + 1) / 3})`; }, 3200);
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!visible) return;
+      t += dt * (reduce ? 10 : 1);
+      const p = t < 6 ? t / 6 : 0.72 + 0.28 * Math.cos((t - 6) * 0.45);
+      target = want = Math.max(0, Math.min(N - 1, p * (N - 1))); draw();
+    })(performance.now());
   }
   ScrollTrigger.sort(); ScrollTrigger.refresh();
-
-  // only build the scene when it is about to be seen, and only draw while on screen
-  new IntersectionObserver((en) => { if (en[0].isIntersecting) init(); }, { rootMargin: "100% 0px" }).observe(sec);
-  new IntersectionObserver((en) => (visible = en[0].isIntersecting)).observe(sec);
-  const clock = new THREE.Clock();
-  (function loop() {
-    requestAnimationFrame(loop);
-    if (!k || !visible || RA.leaving) return;
-    const dt = Math.min(0.05, clock.getDelta());
-    st.mx += (st.tmx - st.mx) * 0.05; st.my += (st.tmy - st.my) * 0.05;
-    k.assemble(st.a); k.open(st.open); pose(st.s);
-    if (!desk) { st.orbit += dt * 0.12; tp.x += Math.sin(st.orbit) * 1.2; tp.z += Math.cos(st.orbit) * 0.4 - 0.4; st.open = 0.5 + Math.sin(st.orbit * 1.3) * 0.5; }
-    k.camera.position.set(tp.x + st.mx * 0.5, tp.y - st.my * 0.25, tp.z);
-    k.camera.lookAt(tt);
-    k.render();
-  })();
 }

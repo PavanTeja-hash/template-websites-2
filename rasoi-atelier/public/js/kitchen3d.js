@@ -331,10 +331,10 @@ export class Kitchen {
   constructor(canvas, opts = {}) {
     this.opts = opts;
     this.cfg = Object.assign({ layout: "island", shutter: "noor", top: "statuario", handle: "gola", mood: "evening" }, opts.cfg || {});
-    const lowEnd = matchMedia("(max-width: 900px)").matches || (navigator.hardwareConcurrency || 4) <= 4;
+    const lowEnd = matchMedia("(max-width: 900px), (pointer: coarse)").matches || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 2, alpha: false, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, lowEnd ? 1.5 : 2));
-    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, lowEnd ? 1 : 1.5));
+    this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.scene = new THREE.Scene();

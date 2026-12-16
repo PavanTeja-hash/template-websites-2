@@ -2,7 +2,7 @@
 """Builds public/*.html from src/*.html. Each src file: meta lines, a line with ---, then the <main>."""
 import pathlib, re
 ROOT = pathlib.Path(__file__).parent
-V = "4"
+V = "5"
 NAV_ITEMS = [("collections", "Kitchens"), ("studio", "Design in 3D"), ("materials", "Materials"), ("process", "How it works"), ("projects", "Our work")]
 
 HEAD = """<!doctype html>

@@ -87,5 +87,13 @@ requestAnimationFrame(() => {
   setTimeout(() => $("#studioLoading").remove(), 900);
   gsap.to(a, { v: 1, duration: 2.4, ease: "power2.out", delay: 0.3, onUpdate: () => k.assemble(a.v) });
 });
-k.render(); release();
-(function loop() { requestAnimationFrame(loop); if (window.RA && RA.leaving) return; ctl.update(); k.render(); })();
+// draw only when something changes: the camera moves, a part animates or an option is picked
+let dirty = 240; const poke = (n = 90) => (dirty = Math.max(dirty, n));
+document.addEventListener("click", () => poke()); ctl.addEventListener("start", () => poke(30));
+k.renderer.shadowMap.autoUpdate = false;
+k.renderer.shadowMap.needsUpdate = true; k.render(); release();
+(function loop() {
+  requestAnimationFrame(loop); if (window.RA && RA.leaving) return;
+  const moved = ctl.update();
+  if (dirty > 0) { k.renderer.shadowMap.needsUpdate = true; dirty--; k.render(); } else if (moved) k.render();
+})();
