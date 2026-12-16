@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design in 3D · Rasoi Atelier</title>
+<meta name="description" content="Design your modular kitchen in 3D. Choose a layout, six shutter finishes, four stones and four handle styles, then send the design to a Rasoi Atelier designer.">
+<meta name="theme-color" content="#15110e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="css/site.css?v=4">
+<script>try{var s=sessionStorage,h=document.documentElement;if(s.getItem("ra-tr"))h.classList.add("tr-on");else if(!s.getItem("ra-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("tr-on","is-intro")}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body class="studio-page nav-solid nav-dark" data-page="studio">
+<div class="shutters" id="shutters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>Rasoi <em>Atelier</em></b></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro__in"><p class="intro__word"><span>R</span><span>a</span><span>s</span><span>o</span><span>i</span><span>&nbsp;</span><em><span>A</span><span>t</span><span>e</span><span>l</span><span>i</span><span>e</span><span>r</span></em></p><div class="intro__line"></div><div class="intro__meta"><span>Modular kitchens</span><span id="introPct">000</span></div></div></div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="Rasoi Atelier home">Rasoi <em>Atelier</em></a>
+  <nav class="nav__links" aria-label="Main"><a href="collections.html">Kitchens</a><a href="studio.html" aria-current="page">Design in 3D</a><a href="materials.html">Materials</a><a href="process.html">How it works</a><a href="projects.html">Our work</a></nav>
+  <a class="nav__cta" href="contact.html">Book a visit</a>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <nav><a href="collections.html"><span>01</span>Kitchens</a><a href="studio.html"><span>02</span>Design in 3D</a><a href="materials.html"><span>03</span>Materials</a><a href="process.html"><span>04</span>How it works</a><a href="projects.html"><span>05</span>Our work</a><a href="contact.html"><span>06</span>Book a visit</a></nav>
+  <button class="btn btn--light" data-guide style="align-self:flex-start">Not sure where to start? Find your kitchen</button>
+  <p class="menu__foot">Studios in Mumbai, Bengaluru, Hyderabad and New Delhi<br><a href="tel:+919000000000">090000 00000</a></p>
+</div>
+<main>
+<section class="studio" id="studio">
+  <div class="studio__view">
+    <canvas id="studioCanvas" aria-label="Interactive 3D kitchen. Drag to turn it."></canvas>
+    <div class="studio__loading" id="studioLoading">Setting up your kitchen</div>
+    <div class="studio__hud">
+      <div class="studio__title">Your kitchen<small id="sumLine">Island · Sheesham · Nero Marquina</small></div>
+      <div class="studio__hint">Drag to turn · Scroll or pinch to zoom</div>
+    </div>
+    <div class="studio__tools">
+      <button class="tbtn" data-mood="day">Day</button>
+      <button class="tbtn" data-mood="evening">Evening</button>
+      <button class="tbtn" id="openBtn">Open the doors</button>
+      <button class="tbtn" id="resetBtn">Reset view</button>
+    </div>
+  </div>
+  <aside class="studio__panel" aria-label="Kitchen options">
+    <p class="kicker">Design in 3D</p>
+    <div class="opt"><h3>Layout <span id="v-layout"></span></h3><div class="opt__list" id="o-layout"></div></div>
+    <div class="opt"><h3>Shutter <span id="v-shutter"></span></h3><div class="opt__list" id="o-shutter"></div></div>
+    <div class="opt"><h3>Counter <span id="v-top"></span></h3><div class="opt__list" id="o-top"></div></div>
+    <div class="opt"><h3>Handle <span id="v-handle"></span></h3><div class="opt__list" id="o-handle"></div></div>
+    <p class="studio__sum" id="sumText"></p>
+    <a class="btn btn--fill" id="sendBtn" href="https://wa.me/919000000000" target="_blank" rel="noopener">Send this design on WhatsApp</a>
+    <p class="studio__note">Your designer opens the same layout and finishes, then fits it to your floor plan to the millimetre. The studio visit and the 3D drawings are free.</p>
+  </aside>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot__top">
+    <p class="foot__say">Every kitchen starts with a cup of chai at the studio. <a href="contact.html">Book yours.</a></p>
+    <div class="foot__cols">
+      <div><h4>Explore</h4><a href="collections.html">Kitchens</a><a href="studio.html">Design in 3D</a><a href="materials.html">Materials</a><a href="process.html">How it works</a><a href="projects.html">Our work</a><a href="#" data-guide>Find your kitchen</a></div>
+      <div><h4>Studios</h4><p>Worli, Mumbai</p><p>Indiranagar, Bengaluru</p><p>Jubilee Hills, Hyderabad</p><p>Mehrauli, New Delhi</p></div>
+      <div><h4>Talk to us</h4><a href="tel:+919000000000">090000 00000</a><a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:studio@rasoiatelier.in">studio@rasoiatelier.in</a></div>
+    </div>
+  </div>
+  <p class="foot__word" aria-hidden="true">Rasoi <em>Atelier</em></p>
+  <div class="foot__base"><span>Rasoi Atelier, a template site. Photos from Unsplash, films from Mixkit.</span><button class="totop" data-top>Back to top ↑</button></div>
+</footer>
+<a class="wa" href="https://wa.me/919000000000?text=Hello%20Rasoi%20Atelier%2C%20I%20would%20like%20to%20plan%20a%20kitchen." target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/common.js?v=4"></script>
+<script type="module" src="js/studio.js?v=4"></script>
+
+</body>
+</html>

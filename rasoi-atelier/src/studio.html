@@ -1,0 +1,33 @@
+title: Design in 3D · Rasoi Atelier
+desc: Design your modular kitchen in 3D. Choose a layout, six shutter finishes, four stones and four handle styles, then send the design to a Rasoi Atelier designer.
+js: studio
+body: studio-page nav-solid nav-dark
+---
+<main>
+<section class="studio" id="studio">
+  <div class="studio__view">
+    <canvas id="studioCanvas" aria-label="Interactive 3D kitchen. Drag to turn it."></canvas>
+    <div class="studio__loading" id="studioLoading">Setting up your kitchen</div>
+    <div class="studio__hud">
+      <div class="studio__title">Your kitchen<small id="sumLine">Island · Sheesham · Nero Marquina</small></div>
+      <div class="studio__hint">Drag to turn · Scroll or pinch to zoom</div>
+    </div>
+    <div class="studio__tools">
+      <button class="tbtn" data-mood="day">Day</button>
+      <button class="tbtn" data-mood="evening">Evening</button>
+      <button class="tbtn" id="openBtn">Open the doors</button>
+      <button class="tbtn" id="resetBtn">Reset view</button>
+    </div>
+  </div>
+  <aside class="studio__panel" aria-label="Kitchen options">
+    <p class="kicker">Design in 3D</p>
+    <div class="opt"><h3>Layout <span id="v-layout"></span></h3><div class="opt__list" id="o-layout"></div></div>
+    <div class="opt"><h3>Shutter <span id="v-shutter"></span></h3><div class="opt__list" id="o-shutter"></div></div>
+    <div class="opt"><h3>Counter <span id="v-top"></span></h3><div class="opt__list" id="o-top"></div></div>
+    <div class="opt"><h3>Handle <span id="v-handle"></span></h3><div class="opt__list" id="o-handle"></div></div>
+    <p class="studio__sum" id="sumText"></p>
+    <a class="btn btn--fill" id="sendBtn" href="https://wa.me/919000000000" target="_blank" rel="noopener">Send this design on WhatsApp</a>
+    <p class="studio__note">Your designer opens the same layout and finishes, then fits it to your floor plan to the millimetre. The studio visit and the 3D drawings are free.</p>
+  </aside>
+</section>
+</main>
